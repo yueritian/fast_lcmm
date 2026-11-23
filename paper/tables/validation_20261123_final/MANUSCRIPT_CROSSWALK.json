@@ -1,0 +1,18 @@
+{
+  "version": "Chinese v14, 2026-11-23",
+  "main_tables": 13,
+  "main_figures": 7,
+  "main_original_tables_and_figures_preserved": true,
+  "new_supplement_tables": {
+    "S6": "S6_INDEPENDENT_NUMERIC_SUMMARY.csv",
+    "S7": "S7_INDEPENDENT_SCALE.csv",
+    "S8": "S8_INDEPENDENT_NONLINEAR.csv",
+    "S9": "S9_CURRENT_DEVICE_PAIRS.csv",
+    "S10": "S10_CURRENT_REAL_VALIDATION.csv"
+  },
+  "older_supplement_tables": "S1–S5 retained, with S4 explicitly labeled as the earlier independent run",
+  "model_source_version": "1.1.1.dev1",
+  "independent_result_date": "2026-11-22",
+  "new_model_jobs": 0,
+  "new_R_jobs": 0
+}

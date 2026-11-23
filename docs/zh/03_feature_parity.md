@@ -8,7 +8,7 @@
 |---|---|
 | 已实现 | 当前代码具备对应功能，并有测试或 validation 入口 |
 | 部分实现 | API 或核心路径存在，仍需补充 R 对照或边界条件验证 |
-| 未实现 | 当前代码没有该功能，不纳入 1.0 主结论 |
+| 未实现 | 当前代码没有该功能，不纳入文档声明范围 |
 
 ## 主模型范围
 
@@ -26,8 +26,8 @@
 | `multlcmm` beta link | 已实现 | 连续 + beta link | classification parity + likelihood-formula agreement + optimization status |
 | `multlcmm` splines link | 已实现 | continuous + nonlinear marker link | model/classification/likelihood/runtime |
 | `multlcmm` thresholds link | 已实现 | continuous + ordinal marker link | targeted/supplementary validation |
-| `Jointlcmm` | 未实现 | 纵向-生存联合模型 | 不纳入 1.0 |
-| `mpjlcmm` | 未实现 | joint latent class framework | 不纳入 1.0 |
+| `Jointlcmm` | 未实现 | 纵向-生存联合模型 | 不纳入文档声明范围 |
+| `mpjlcmm` | 未实现 | joint latent class framework | 不纳入文档声明范围 |
 
 ## 后处理与统计工具
 
@@ -57,20 +57,18 @@
 | `optimization_status` | 收敛代码、局部最优、起点敏感性 |
 | `runtime_status` | R time、FastLCMM time、speedup |
 
-非 thresholds 主验证与 K-selection 主结论支持 FastLCMM 的 1.0 定位。高 K 候选和 nonlinear beta 多指标 case 用于呈现 BIC 惩罚、局部最优和分类稳定性。
+非 thresholds 主验证与 K-selection 主结论支持 FastLCMM 的 1.1 定位。高 K 候选和 nonlinear beta 多指标 case 用于呈现 BIC 惩罚、局部最优和分类稳定性。
 
 ## `mult_linear_beta` 优化策略
 
-`mult_linear_beta` 属于 nonlinear beta link + K-class mixture + common latent process 的非凸优化 case。FastLCMM validation runner 会记录固定、可审计的优化路径：
+`mult_linear_beta` 属于 nonlinear beta link + K-class mixture + common latent process 的非凸优化 case。FastLCMM validation runner 使用并记录与其他支持 link 相同的可审计多起点路径：
 
 | 字段 | 含义 |
 |---|---|
 | `optimizer_strategy` | 实际使用的优化器策略，例如 `staged` |
-| `start_strategy` | repeated-start 起点序列，例如 `trajectory_kmeans,residual_quantile,time_slope,link_mean,link_mean` |
-| `optimization_notes.beta_anchor_active` | `maxiter > 10` 时是否启用 beta K-class anchor |
-| `optimization_notes.effective_start_maxiter` | K-class repeated-start 阶段实际使用的迭代预算；beta anchor 情况下为 `10` |
-| `optimization_notes.beta_refinement_active` | 是否进入 hard-class、beta-link shape 和 latent-scale refinement |
-| `rep_loglik_trace.csv` | 每个起点和 refinement 的 loglik、收敛状态、class proportion 和 selectable 状态 |
+| `start_strategy` | repeated-start 起点序列，例如 `trajectory_kmeans,residual_quantile,time_slope,link_mean,random_minit` |
+| `optimization_notes.effective_start_maxiter` | repeated-start 实际迭代预算，与请求的 `maxiter` 一致 |
+| `rep_loglik_trace.csv` | 每个起点的 loglik、收敛状态、class proportion 和 selectable 状态 |
 
 当分类一致、R 参数代入 FastLCMM likelihood 接近，但 Fast/R 任一侧存在 `conv=2` 或相邻局部最优时，结果会归入 optimization-status review，而不是归入公式层面的差异。
 
@@ -88,18 +86,18 @@
 
 | 指标 | FastLCMM | R `lcmm` |
 |---|---:|---:|
-| loglik | `-13883.181641` | `-13883.141128` |
-| BIC | `27828.509362` | `27828.428338` |
+| loglik | `-13883.182617` | `-13883.141128` |
+| BIC | `27828.511315` | `27828.428338` |
 | conv | `1` | `1` |
-| runtime | `83.83 s` | `780.53 s` |
-| speedup | `9.31x` |  |
+| runtime | `62.03 s` | `780.53 s` |
+| speedup | `12.58x` |  |
 | R-vs-Fast ARI/aligned | `1.0 / 1.0` |  |
-| BIC diff Fast-R | `0.081024` |  |
+| BIC diff Fast-R | `0.082977` |  |
 
 分层结论：`model_parity=same_model_family`、`classification_parity=classification_parity`、`likelihood_agreement=likelihood_agreement`、`optimization_status=converged`、`runtime_status=faster_than_R`。
 
 ## `mult_linear_thresholds` 验证范围
 
-`mult_linear_thresholds` 是多指标 common latent process + thresholds link。由于 R `multlcmm` thresholds reference 的积分和 gridsearch 耗时较高，该 case 在 1.0 文档中作为 targeted/supplementary validation 呈现。需要补充证据时，可优先使用 `n=20, rep=5, maxiter=50, r_thresholds_nmc=100` 等有明确边界的 targeted 配置，再扩展到更大规模运行。
+`mult_linear_thresholds` 是多指标 common latent process + thresholds link。由于 R `multlcmm` thresholds reference 的积分和 gridsearch 耗时较高，该 case 作为 targeted/supplementary validation 呈现。需要补充证据时，可优先使用 `n=20, rep=5, maxiter=50, r_thresholds_nmc=100` 等有明确边界的 targeted 配置，再扩展到更大规模运行。
 
 

@@ -1,0 +1,523 @@
+{
+  "public_cases": [
+    {
+      "name": "n50_hlme_random_intercept",
+      "directory": "public_synthetic/n50_hlme_random_intercept",
+      "method": "hlme_random_intercept",
+      "suite": "synthetic_method_suite",
+      "N": 50,
+      "L": 1177,
+      "K": 2,
+      "rep": 5,
+      "maxiter": 50,
+      "source_snapshot": "frozen_20261005",
+      "expected_note": "8/9 strict pass; multi-beta R conv2 excluded",
+      "M": 1,
+      "seed": 13
+    },
+    {
+      "name": "n50_hlme_random_slope",
+      "directory": "public_synthetic/n50_hlme_random_slope",
+      "method": "hlme_random_slope",
+      "suite": "synthetic_method_suite",
+      "N": 50,
+      "L": 1177,
+      "K": 2,
+      "rep": 5,
+      "maxiter": 50,
+      "source_snapshot": "frozen_20261005",
+      "expected_note": "8/9 strict pass; multi-beta R conv2 excluded",
+      "M": 1,
+      "seed": 13
+    },
+    {
+      "name": "n50_hlme_classmb",
+      "directory": "public_synthetic/n50_hlme_classmb",
+      "method": "hlme_classmb",
+      "suite": "synthetic_method_suite",
+      "N": 50,
+      "L": 1177,
+      "K": 2,
+      "rep": 5,
+      "maxiter": 50,
+      "source_snapshot": "frozen_20261005",
+      "expected_note": "8/9 strict pass; multi-beta R conv2 excluded",
+      "M": 1,
+      "seed": 13
+    },
+    {
+      "name": "n50_lcmm_linear",
+      "directory": "public_synthetic/n50_lcmm_linear",
+      "method": "lcmm_linear",
+      "suite": "synthetic_method_suite",
+      "N": 50,
+      "L": 1177,
+      "K": 2,
+      "rep": 5,
+      "maxiter": 50,
+      "source_snapshot": "frozen_20261005",
+      "expected_note": "8/9 strict pass; multi-beta R conv2 excluded",
+      "M": 1,
+      "seed": 13
+    },
+    {
+      "name": "n50_lcmm_beta",
+      "directory": "public_synthetic/n50_lcmm_beta",
+      "method": "lcmm_beta",
+      "suite": "synthetic_method_suite",
+      "N": 50,
+      "L": 1177,
+      "K": 2,
+      "rep": 5,
+      "maxiter": 50,
+      "source_snapshot": "frozen_20261005",
+      "expected_note": "8/9 strict pass; multi-beta R conv2 excluded",
+      "M": 1,
+      "seed": 13
+    },
+    {
+      "name": "n50_lcmm_splines",
+      "directory": "public_synthetic/n50_lcmm_splines",
+      "method": "lcmm_splines",
+      "suite": "synthetic_method_suite",
+      "N": 50,
+      "L": 1177,
+      "K": 2,
+      "rep": 5,
+      "maxiter": 50,
+      "source_snapshot": "frozen_20261005",
+      "expected_note": "8/9 strict pass; multi-beta R conv2 excluded",
+      "M": 1,
+      "seed": 13
+    },
+    {
+      "name": "n50_mult_linear_linear",
+      "directory": "public_synthetic/n50_mult_linear_linear",
+      "method": "mult_linear_linear",
+      "suite": "multi_marker_suite",
+      "N": 50,
+      "L": 1177,
+      "K": 2,
+      "rep": 5,
+      "maxiter": 50,
+      "source_snapshot": "frozen_20261005",
+      "expected_note": "8/9 strict pass; multi-beta R conv2 excluded",
+      "M": 2,
+      "seed": 20260703
+    },
+    {
+      "name": "n50_mult_linear_splines",
+      "directory": "public_synthetic/n50_mult_linear_splines",
+      "method": "mult_linear_splines",
+      "suite": "multi_marker_suite",
+      "N": 50,
+      "L": 1177,
+      "K": 2,
+      "rep": 5,
+      "maxiter": 50,
+      "source_snapshot": "frozen_20261005",
+      "expected_note": "8/9 strict pass; multi-beta R conv2 excluded",
+      "M": 2,
+      "seed": 20260703
+    },
+    {
+      "name": "n50_mult_linear_beta",
+      "directory": "public_synthetic/n50_mult_linear_beta",
+      "method": "mult_linear_beta",
+      "suite": "multi_marker_suite",
+      "N": 50,
+      "L": 1177,
+      "K": 2,
+      "rep": 5,
+      "maxiter": 50,
+      "source_snapshot": "frozen_20261005",
+      "expected_note": "8/9 strict pass; multi-beta R conv2 excluded",
+      "M": 2,
+      "seed": 20260703
+    },
+    {
+      "name": "n500_lcmm_linear",
+      "directory": "public_synthetic/n500_lcmm_linear",
+      "method": "lcmm_linear",
+      "suite": "synthetic_method_suite",
+      "N": 500,
+      "L": 11752,
+      "K": 2,
+      "rep": 50,
+      "maxiter": 10,
+      "source_snapshot": "integrated_20261005",
+      "expected_note": "5/5 conv1 and ARI_R1; BIC differences <0.001",
+      "M": 1,
+      "seed": 13
+    },
+    {
+      "name": "n500_lcmm_beta",
+      "directory": "public_synthetic/n500_lcmm_beta",
+      "method": "lcmm_beta",
+      "suite": "synthetic_method_suite",
+      "N": 500,
+      "L": 11752,
+      "K": 2,
+      "rep": 50,
+      "maxiter": 10,
+      "source_snapshot": "integrated_20261005",
+      "expected_note": "5/5 conv1 and ARI_R1; BIC differences <0.001",
+      "M": 1,
+      "seed": 13
+    },
+    {
+      "name": "n500_lcmm_splines",
+      "directory": "public_synthetic/n500_lcmm_splines",
+      "method": "lcmm_splines",
+      "suite": "synthetic_method_suite",
+      "N": 500,
+      "L": 11752,
+      "K": 2,
+      "rep": 50,
+      "maxiter": 10,
+      "source_snapshot": "integrated_20261005",
+      "expected_note": "5/5 conv1 and ARI_R1; BIC differences <0.001",
+      "M": 1,
+      "seed": 13
+    },
+    {
+      "name": "n500_mult_linear_splines",
+      "directory": "public_synthetic/n500_mult_linear_splines",
+      "method": "mult_linear_splines",
+      "suite": "multi_marker_suite",
+      "N": 500,
+      "L": 11766,
+      "K": 2,
+      "rep": 50,
+      "maxiter": 10,
+      "source_snapshot": "integrated_20261005",
+      "expected_note": "5/5 conv1 and ARI_R1; BIC differences <0.001",
+      "M": 2,
+      "seed": 13
+    },
+    {
+      "name": "n500_mult_linear_linear",
+      "directory": "public_synthetic/n500_mult_linear_linear",
+      "method": "mult_linear_linear",
+      "suite": "multi_marker_suite",
+      "N": 500,
+      "L": 11766,
+      "K": 2,
+      "rep": 50,
+      "maxiter": 10,
+      "source_snapshot": "integrated_20261005",
+      "expected_note": "5/5 conv1 and ARI_R1; BIC differences <0.001",
+      "M": 2,
+      "seed": 13
+    }
+  ],
+  "truth_cases": [
+    {
+      "name": "truth_clean_k2_core4_n300_t12",
+      "directory": "public_synthetic/truth_clean_k2_core4_n300_t12",
+      "N": 300,
+      "L": 3541,
+      "M": 4,
+      "true_K": 2,
+      "candidate_K": [
+        2,
+        3,
+        4
+      ],
+      "seed": 20260720,
+      "source_snapshot": "frozen_20261005",
+      "rep": 10,
+      "maxiter": 20,
+      "minit_maxiter": 30,
+      "start_strategies": "random_minit"
+    },
+    {
+      "name": "truth_clean_k2_seed20260723_core4_n300_t12",
+      "directory": "public_synthetic/truth_clean_k2_seed20260723_core4_n300_t12",
+      "N": 300,
+      "L": 3511,
+      "M": 4,
+      "true_K": 2,
+      "candidate_K": [
+        2,
+        3,
+        4
+      ],
+      "seed": 20260723,
+      "source_snapshot": "frozen_20261005",
+      "rep": 10,
+      "maxiter": 20,
+      "minit_maxiter": 30,
+      "start_strategies": "random_minit"
+    },
+    {
+      "name": "truth_clean_k2_seed20260724_core4_n300_t12",
+      "directory": "public_synthetic/truth_clean_k2_seed20260724_core4_n300_t12",
+      "N": 300,
+      "L": 3529,
+      "M": 4,
+      "true_K": 2,
+      "candidate_K": [
+        2,
+        3,
+        4
+      ],
+      "seed": 20260724,
+      "source_snapshot": "frozen_20261005",
+      "rep": 10,
+      "maxiter": 20,
+      "minit_maxiter": 30,
+      "start_strategies": "random_minit"
+    },
+    {
+      "name": "truth_clean_k3_core4_n300_t12",
+      "directory": "public_synthetic/truth_clean_k3_core4_n300_t12",
+      "N": 300,
+      "L": 3514,
+      "M": 4,
+      "true_K": 3,
+      "candidate_K": [
+        2,
+        3,
+        4
+      ],
+      "seed": 20260721,
+      "source_snapshot": "frozen_20261005",
+      "rep": 10,
+      "maxiter": 20,
+      "minit_maxiter": 30,
+      "start_strategies": "random_minit"
+    },
+    {
+      "name": "truth_clean_k3_seed20260725_core4_n300_t12",
+      "directory": "public_synthetic/truth_clean_k3_seed20260725_core4_n300_t12",
+      "N": 300,
+      "L": 3536,
+      "M": 4,
+      "true_K": 3,
+      "candidate_K": [
+        2,
+        3,
+        4
+      ],
+      "seed": 20260725,
+      "source_snapshot": "frozen_20261005",
+      "rep": 10,
+      "maxiter": 20,
+      "minit_maxiter": 30,
+      "start_strategies": "random_minit"
+    },
+    {
+      "name": "truth_clean_k3_seed20260726_core4_n300_t12",
+      "directory": "public_synthetic/truth_clean_k3_seed20260726_core4_n300_t12",
+      "N": 300,
+      "L": 3531,
+      "M": 4,
+      "true_K": 3,
+      "candidate_K": [
+        2,
+        3,
+        4
+      ],
+      "seed": 20260726,
+      "source_snapshot": "frozen_20261005",
+      "rep": 10,
+      "maxiter": 20,
+      "minit_maxiter": 30,
+      "start_strategies": "random_minit"
+    },
+    {
+      "name": "truth_clean_k4_core4_n300_t12",
+      "directory": "public_synthetic/truth_clean_k4_core4_n300_t12",
+      "N": 300,
+      "L": 3530,
+      "M": 4,
+      "true_K": 4,
+      "candidate_K": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "seed": 20260722,
+      "source_snapshot": "frozen_20261005",
+      "rep": 10,
+      "maxiter": 20,
+      "minit_maxiter": 30,
+      "start_strategies": "random_minit"
+    },
+    {
+      "name": "truth_clean_k4_seed20260727_core4_n300_t12",
+      "directory": "public_synthetic/truth_clean_k4_seed20260727_core4_n300_t12",
+      "N": 300,
+      "L": 3518,
+      "M": 4,
+      "true_K": 4,
+      "candidate_K": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "seed": 20260727,
+      "source_snapshot": "frozen_20261005",
+      "rep": 10,
+      "maxiter": 20,
+      "minit_maxiter": 30,
+      "start_strategies": "random_minit"
+    },
+    {
+      "name": "truth_clean_k4_seed20260728_core4_n300_t12",
+      "directory": "public_synthetic/truth_clean_k4_seed20260728_core4_n300_t12",
+      "N": 300,
+      "L": 3514,
+      "M": 4,
+      "true_K": 4,
+      "candidate_K": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "seed": 20260728,
+      "source_snapshot": "frozen_20261005",
+      "rep": 10,
+      "maxiter": 20,
+      "minit_maxiter": 30,
+      "start_strategies": "random_minit"
+    }
+  ],
+  "restricted_subsets": {
+    "subset50": {
+      "expected_sha256": "bb0cde2a726a7af0ff20ded84c6998ed7aaa841a9021ddc54853bf5268b3085f",
+      "N": 50,
+      "L": 1872,
+      "columns": [
+        "ID",
+        "Time",
+        "log_lactate",
+        "log_creatinine"
+      ],
+      "scale": {
+        "log_lactate": {
+          "mean": 1.1100382427521711,
+          "sd": 0.6226914541105256
+        },
+        "log_creatinine": {
+          "mean": 0.12276978166140246,
+          "sd": 0.6390983454048216
+        }
+      },
+      "time_divisor": 72,
+      "redistributed": false,
+      "access": "Independent SICdb 1.0.8 approval required",
+      "raw_to_frozen_reconstruction": "Use the historical rules only; independent regeneration not yet verified. No clinical cohort revision required for this computational benchmark."
+    },
+    "subset300": {
+      "expected_sha256": "d53c260efcf41d1de853b8373fea76e680ea3f801378e669634a7bbb6d7df90e",
+      "N": 300,
+      "L": 11433,
+      "columns": [
+        "ID",
+        "Time",
+        "log_lactate",
+        "log_creatinine",
+        "neg_platelets",
+        "neg_pf_ratio"
+      ],
+      "scale": {
+        "log_lactate": {
+          "mean": 1.0348258107460457,
+          "sd": 0.5491048600434009
+        },
+        "log_creatinine": {
+          "mean": 0.11786030233090736,
+          "sd": 0.5278497705213737
+        },
+        "neg_platelets": {
+          "mean": -165.43348202571502,
+          "sd": 83.13543781212368
+        },
+        "neg_pf_ratio": {
+          "mean": -185.9927453719705,
+          "sd": 89.82298950028405
+        }
+      },
+      "time_divisor": 72,
+      "redistributed": false,
+      "access": "Independent SICdb 1.0.8 approval required",
+      "raw_to_frozen_reconstruction": "Use the historical rules only; independent regeneration not yet verified. No clinical cohort revision required for this computational benchmark."
+    }
+  },
+  "restricted_input": {
+    "expected_sha256": "3a57550a71e082d73adb2ac82f2cda86d2272043061a0fbbfa1be6c992b8c479",
+    "N": 6017,
+    "L": 237249,
+    "columns": [
+      "ID",
+      "Time",
+      "log_lactate",
+      "log_creatinine",
+      "neg_platelets",
+      "neg_pf_ratio"
+    ],
+    "scale": {
+      "log_lactate": {
+        "mean": 1.056558737051334,
+        "sd": 0.547208837221939
+      },
+      "log_creatinine": {
+        "mean": 0.10892348520816365,
+        "sd": 0.4961389641983118
+      },
+      "neg_platelets": {
+        "mean": -165.63348043616622,
+        "sd": 86.42741364493331
+      },
+      "neg_pf_ratio": {
+        "mean": -188.87009638261424,
+        "sd": 92.19546074159398
+      }
+    },
+    "time_divisor": 72,
+    "redistributed": false,
+    "access": "Independent SICdb 1.0.8 approval required",
+    "raw_to_frozen_reconstruction": "Use the historical rules only; independent regeneration not yet verified. No clinical cohort revision required for this computational benchmark."
+  },
+  "source_snapshots": [
+    {
+      "name": "frozen_20261005",
+      "archive_sha256": "6a2f355b0731bd3a2361039c89487829e5a4cad2b3b07fff340817a4086e0921",
+      "source_files": 19,
+      "note": "Metadata copied from current package solely for installing archived src; source bytes unchanged."
+    },
+    {
+      "name": "integrated_20261005",
+      "archive_sha256": "001d7faba03ed07b8cb9f13c70558ac855135f8e646dea6b6f7eab823af7c477",
+      "source_files": 16,
+      "note": "Metadata copied from current package solely for installing archived src; source bytes unchanged."
+    }
+  ],
+  "entrypoint_status": "For independent device acceptance; full numerical replication not run during package preparation",
+  "mode_meaning": {
+    "verify": "Checksums only, no model execution",
+    "figures": "Render supplied aggregate results; not re-fit models",
+    "demo": "Public CPU tutorial; no R",
+    "public": "Actual synthetic fits versus public frozen R references; --with-r opt-in",
+    "sicdb": "Actual local authorized frozen inputs required; exact raw reconstruction is still unresolved",
+    "truth": "Nine hidden-label truth datasets; actual fits; no R"
+  },
+  "source_selection_default": "auto: frozen source for n50/truth/default SICdb; integrated source for n500/paired SICdb",
+  "upstream_raw_pipeline": {
+    "source_archive_sha256": "0b7115262b60375188af9c5595330591d63f29232ce0be16010ad18c598f3b0b",
+    "synthetic_tests_passed": 11,
+    "real_raw_rebuild_executed": false,
+    "candidate_frozen_equivalence_verified": false
+  },
+  "acceptance": {
+    "absolute_BIC_tolerance": 0.001,
+    "ARI_tolerance": 1e-12,
+    "strict_convergence": "conv=1; process exit zero alone is insufficient",
+    "timing": "New hardware timings are descriptive and need not equal published seconds"
+  }
+}

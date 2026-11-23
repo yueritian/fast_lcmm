@@ -1,0 +1,33 @@
+{
+  "cpu_sec": 126.45301220007241,
+  "gpu_sec": 65.12899900006596,
+  "cpu_over_gpu": 1.9415777018151983,
+  "absolute_BIC_difference": 2.3283064365386963e-10,
+  "ARI": 1.0,
+  "identical_starts": true,
+  "both_audits_pass": true,
+  "repeats": 1,
+  "order": "CPU then GPU",
+  "shared_K1_excluded": true,
+  "reused_cpu": false,
+  "same_session_measurement": true,
+  "timing_interpretation": "single-session CPU then GPU paired workflow",
+  "source_run": "replication_results/current_release_device_paired_20261122",
+  "comparison_sha256": "88ca2f94476a329c065330ceba2b10ed5ba0533ccbc2161a8e057e2a60eeb3a3",
+  "input_sha256": "0cd3bb08197ab4ee056d70f04d791bb3253adc88f353bc7bdcf6e40f668658ea",
+  "seed": 20261023,
+  "software_versions": {
+    "python": "3.11.14 | packaged by conda-forge | (main, Jan 26 2026, 23:39:55) [MSC v.1944 64 bit (AMD64)]",
+    "executable": "C:\\Users\\32541\\.conda\\envs\\bio_kiss\\python.exe",
+    "fast-lcmm": "0.1.0",
+    "torch": "2.11.0+cu130",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.8.0",
+    "psutil": "7.2.2",
+    "repository_source_version": "1.1.1.dev1",
+    "fast-lcmm_distribution_note": "Installed distribution metadata is diagnostic; each worker records the actually imported engine version, path and hashes"
+  },
+  "R_jobs": 0
+}

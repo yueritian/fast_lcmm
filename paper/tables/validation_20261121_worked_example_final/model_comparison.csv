@@ -1,0 +1,4 @@
+g,loglik,conv,npm,AIC,BIC,entropy,avg.postprob,%class,fit_status,fit_warnings,class_support_satisfied,class_support_constraint_satisfied,selection_policy,unconverged_loglik_gap,BIC_best
+1,-1232.05,1,10,2484.1,2505.05,1.0,1.0,100.0%,converged,,True,True,converged,0.0,← best converged
+2,-1230.41,1,14,2488.82,2518.14,0.6436,0.9004,66.7%  33.3%,converged,,True,True,converged,0.0,
+3,-1228.42,1,18,2492.84,2530.54,0.6723,0.8632,68.3%  13.3%  18.3%,converged,,True,True,converged,0.0,

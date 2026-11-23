@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="523.596724pt" height="180.96192pt" viewBox="0 0 523.596724 180.96192" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-07-16T10:25:14.270619</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 180.96192 
+L 523.596724 180.96192 
+L 523.596724 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 31.717862 79.993728 
+L 155.421621 79.993728 
+Q 157.929129 79.993728 157.929129 77.217696 
+L 157.929129 40.512384 
+Q 157.929129 37.736352 155.421621 37.736352 
+L 31.717862 37.736352 
+Q 29.210353 37.736352 29.210353 40.512384 
+L 29.210353 77.217696 
+Q 29.210353 79.993728 31.717862 79.993728 
+z
+" clip-path="url(#pb3e7c973c2)" style="fill: #ffffff; stroke: #607d8b; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 31.717862 141.683328 
+L 155.421621 141.683328 
+Q 157.929129 141.683328 157.929129 138.907296 
+L 157.929129 102.201984 
+Q 157.929129 99.425952 155.421621 99.425952 
+L 31.717862 99.425952 
+Q 29.210353 99.425952 29.210353 102.201984 
+L 29.210353 138.907296 
+Q 29.210353 141.683328 31.717862 141.683328 
+z
+" clip-path="url(#pb3e7c973c2)" style="fill: #ffffff; stroke: #2878b5; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start" x="7.2" y="13.642031" transform="rotate(-0 7.2 13.642031)">a</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #607d8b" x="34.364677" y="53.79561" transform="rotate(-0 34.364677 53.79561)">Longitudinal input</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 5.8px; font-family: 'Arial', 'DejaVu Sans', sans-serif; fill: #263238" transform="translate(34.364677 62.245451)">Irregular repeated measures</text>
+    <text style="font-size: 5.8px; font-family: 'Arial', 'DejaVu Sans', sans-serif; fill: #263238" transform="translate(34.364677 68.115885)">subject ID + time + markers</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #2878b5" x="34.364677" y="115.48521" transform="rotate(-0 34.364677 115.48521)">Likelihood-based LCMM</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 5.8px; font-family: 'Arial', 'DejaVu Sans', sans-serif; fill: #263238" transform="translate(34.364677 124.005739)">Class-specific fixed effects</text>
+    <text style="font-size: 5.8px; font-family: 'Arial', 'DejaVu Sans', sans-serif; fill: #263238" transform="translate(34.364677 129.887374)">random effects + posterior classes</text>
+   </g>
+   <g id="patch_4">
+    <path d="M 93.569741 81.688008 
+Q 93.569741 86.627756 93.569741 90.449469 
+" style="fill: none; stroke: #263238; stroke-linecap: round"/>
+    <path d="M 94.969741 87.649469 
+L 93.569741 90.449469 
+L 92.169741 87.649469 
+z
+" style="fill: #263238; stroke: #263238; stroke-linecap: round"/>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_5">
+    <path d="M 224.716422 67.655808 
+L 335.497888 67.655808 
+Q 338.483017 67.655808 338.483017 64.879776 
+L 338.483017 35.885664 
+Q 338.483017 33.109632 335.497888 33.109632 
+L 224.716422 33.109632 
+Q 221.731293 33.109632 221.731293 35.885664 
+L 221.731293 64.879776 
+Q 221.731293 67.655808 224.716422 67.655808 
+z
+" clip-path="url(#pdbdb90a59f)" style="fill: #ffffff; stroke: #4c956c; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 224.716422 113.923008 
+L 335.497888 113.923008 
+Q 338.483017 113.923008 338.483017 111.146976 
+L 338.483017 82.152864 
+Q 338.483017 79.376832 335.497888 79.376832 
+L 224.716422 79.376832 
+Q 221.731293 79.376832 221.731293 82.152864 
+L 221.731293 111.146976 
+Q 221.731293 113.923008 224.716422 113.923008 
+z
+" clip-path="url(#pdbdb90a59f)" style="fill: #ffffff; stroke: #2878b5; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 224.716422 160.190208 
+L 335.497888 160.190208 
+Q 338.483017 160.190208 338.483017 157.414176 
+L 338.483017 128.420064 
+Q 338.483017 125.644032 335.497888 125.644032 
+L 224.716422 125.644032 
+Q 221.731293 125.644032 221.731293 128.420064 
+L 221.731293 157.414176 
+Q 221.731293 160.190208 224.716422 160.190208 
+z
+" clip-path="url(#pdbdb90a59f)" style="fill: #ffffff; stroke: #e07a5f; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start" x="177.286034" y="13.642031" transform="rotate(-0 177.286034 13.642031)">b</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4c956c" x="227.867392" y="49.16889" transform="rotate(-0 227.867392 49.16889)">Reproducible starts</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 5.8px; font-family: 'Arial', 'DejaVu Sans', sans-serif; fill: #263238" transform="translate(227.867392 57.618731)">Seeded CPU float64 stream</text>
+    <text style="font-size: 5.8px; font-family: 'Arial', 'DejaVu Sans', sans-serif; fill: #263238" transform="translate(227.867392 63.500366)">5-strategy diversified cycle</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #2878b5" x="227.867392" y="95.43609" transform="rotate(-0 227.867392 95.43609)">Tensor likelihood</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 5.8px; font-family: 'Arial', 'DejaVu Sans', sans-serif; fill: #263238" transform="translate(227.867392 103.956619)">Vectorized subjects/classes</text>
+    <text style="font-size: 5.8px; font-family: 'Arial', 'DejaVu Sans', sans-serif; fill: #263238" transform="translate(227.867392 109.827052)">autodiff on CPU or CUDA</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #e07a5f" x="227.867392" y="141.70329" transform="rotate(-0 227.867392 141.70329)">Auditable selection</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 5.8px; font-family: 'Arial', 'DejaVu Sans', sans-serif; fill: #263238" transform="translate(227.867392 150.153131)">Per-start logLik and convergence</text>
+    <text style="font-size: 5.8px; font-family: 'Arial', 'DejaVu Sans', sans-serif; fill: #263238" transform="translate(227.867392 156.023565)">class proportions and errors</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 280.107155 69.34444 
+Q 280.107155 73.513849 280.107155 76.565223 
+" style="fill: none; stroke: #263238; stroke-linecap: round"/>
+    <path d="M 281.507155 73.765223 
+L 280.107155 76.565223 
+L 278.707155 73.765223 
+z
+" style="fill: #263238; stroke: #263238; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 280.107155 115.61164 
+Q 280.107155 119.781049 280.107155 122.832423 
+" style="fill: none; stroke: #263238; stroke-linecap: round"/>
+    <path d="M 281.507155 120.032423 
+L 280.107155 122.832423 
+L 278.707155 120.032423 
+z
+" style="fill: #263238; stroke: #263238; stroke-linecap: round"/>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="line2d_1">
+    <path d="M 402.96181 139.83264 
+L 510.426466 139.83264 
+" clip-path="url(#p76686bf54f)" style="fill: none; stroke: #eaf1f5; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start" x="382.662931" y="13.642031" transform="rotate(-0 382.662931 13.642031)">c</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #2878b5" x="402.96181" y="45.756" transform="rotate(-0 402.96181 45.756)">Implemented scope</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 6.8px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #263238" x="406.543966" y="65.80512" transform="rotate(-0 406.543966 65.80512)">• Gaussian HLME</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 6.8px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #263238" x="406.543966" y="81.99864" transform="rotate(-0 406.543966 81.99864)">• single-marker LCMM links</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 6.8px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #263238" x="406.543966" y="98.19216" transform="rotate(-0 406.543966 98.19216)">• continuous multivariate LCMM</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 6.8px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #263238" x="406.543966" y="114.38568" transform="rotate(-0 406.543966 114.38568)">• CPU/CUDA + explicit dtype</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 6.8px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #263238" x="406.543966" y="130.5792" transform="rotate(-0 406.543966 130.5792)">• posterior probabilities</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 6.8px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #e07a5f" x="402.96181" y="152.17056" transform="rotate(-0 402.96181 152.17056)">Not the full R lcmm feature set</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pb3e7c973c2">
+   <rect x="23.916724" y="19.53792" width="139.306034" height="154.224"/>
+  </clipPath>
+  <clipPath id="pdbdb90a59f">
+   <rect x="197.186897" y="19.53792" width="165.840517" height="154.224"/>
+  </clipPath>
+  <clipPath id="p76686bf54f">
+   <rect x="396.991552" y="19.53792" width="119.405172" height="154.224"/>
+  </clipPath>
+ </defs>
+</svg>

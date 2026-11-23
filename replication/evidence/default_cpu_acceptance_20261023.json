@@ -1,0 +1,16 @@
+{
+  "state": "completed",
+  "actual_elapsed_sec": 208.24337030004244,
+  "completed_tasks": 12,
+  "covered": [
+    "Section 2.3 CPU tutorial",
+    "Table 3/4 subset: 9 model rows",
+    "Figure 3 numerical inputs: 1/9 datasets, 3/30 candidates"
+  ],
+  "CUDA_VISIBLE_DEVICES": "-1",
+  "R_executed": false,
+  "model_source_unchanged": true,
+  "installation_time_included": false,
+  "peak_process_tree_RSS_GiB": 1.2678031921386719,
+  "new_device_or_clean_CPU_wheel_install": false
+}

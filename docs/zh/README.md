@@ -1,6 +1,6 @@
 # FastLCMM 中文文档
 
-本目录是 FastLCMM 1.0 阶段的中文主文档。FastLCMM 面向大规模纵向医学轨迹建模，提供基于 PyTorch 的 latent class mixed model / latent process mixed model 实现，并使用 R `lcmm` 作为主要参考实现进行公开验证。
+本目录对应已验证的 `v1.1.1.dev1` 论文基准版。FastLCMM 提供基于 Python/PyTorch 的潜在类别及潜在过程混合模型，R `lcmm` 为独立数值参照。版本和证据范围见[发布记录](../../RELEASE.md)。
 
 建议阅读顺序：
 
@@ -11,12 +11,11 @@
 5. [对标验证协议](05_validation_protocol.md)：单指标、多指标、K-selection 和 thresholds 的运行方式。
 6. [项目结构](06_project_structure.md)：仓库目录和提交边界。
 7. [R 接口](07_r_interface.md)：通过 `reticulate` 从 R 调用 FastLCMM。
+8. [参数化](08_parameterization.md)：模型尺度、约束优化和可复现起点向量变换。
 
 ## 当前状态摘要
 
-非 thresholds 的单指标和多指标主线支持 FastLCMM 1.0 的主要验证结论。单指标 `lcmm_thresholds` 已具备正式规模验证结果；多指标 `mult_linear_thresholds` 作为 targeted/supplementary validation 管理。
-
-`mult_linear_beta` 的结果按分类一致性、likelihood/link 公式一致性和优化状态分别解释。验证报告使用 `model_parity`、`classification_parity`、`likelihood_agreement`、`optimization_status` 和 `runtime_status` 等分层字段。
+现版连续结果验证包括13项数值参照、30个模拟候选、12项非线性协议，以及公开规模和同起点设备实验。独立设备复现及16项交付测试均已通过。有序接口的实现与本篇连续结果验证范围分别说明；历史套件保留原协议和来源，不混记为现版新实验。
 
 ## 文档范围
 

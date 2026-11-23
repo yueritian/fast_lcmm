@@ -1,0 +1,10 @@
+method,fast_conv,r_conv,ARI_vs_R,aligned_vs_R,delta_BIC,strict_pass,fast_sec,R_historical_sec,historical_R_over_current_Fast,timing_reference
+hlme_random_intercept,1,1,1.0,1.0,-3.275302151450887e-05,True,8.519330499926582,3.49,0.4096566038880727,archived_R_environment; not contemporaneous paired R timing
+hlme_random_slope,1,1,1.0,1.0,-3.168869898217963e-05,True,11.606162699870763,4.33,0.37307765813486443,archived_R_environment; not contemporaneous paired R timing
+hlme_classmb,1,1,1.0,1.0,-3.275300423410954e-05,True,8.67854870017618,5.22,0.6014830567113175,archived_R_environment; not contemporaneous paired R timing
+lcmm_linear,1,1,1.0,1.0,-3.27531897710287e-05,True,12.196931699989364,1.99,0.16315578777912934,archived_R_environment; not contemporaneous paired R timing
+lcmm_beta,1,1,1.0,1.0,-0.0005886117889986,True,24.814734200015664,8.56,0.3449563445251248,archived_R_environment; not contemporaneous paired R timing
+lcmm_splines,1,1,1.0,1.0,-3.275478957220912e-05,True,11.621059799799696,4.24,0.3648548474101374,archived_R_environment; not contemporaneous paired R timing
+mult_linear_linear,1,1,1.0,1.0,-6.550867146870587e-05,True,13.221394099993631,108.43,8.201101879267954,archived_R_environment; not contemporaneous paired R timing
+mult_linear_splines,1,1,1.0,1.0,-6.550507714564446e-05,True,30.51316950004548,174.43,5.716548062951639,archived_R_environment; not contemporaneous paired R timing
+mult_linear_beta,1,2,1.0,1.0,915.1506668957836,False,49.11621790006757,234.14,4.767060861167771,archived_R_environment; not contemporaneous paired R timing

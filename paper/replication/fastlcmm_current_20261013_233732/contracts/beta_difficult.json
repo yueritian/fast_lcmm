@@ -1,0 +1,29 @@
+{
+  "input_sha256": "21d50cfe61390c2b19e58b49f960aae4857df4df2b2c6b0d0a37d26f72900eff",
+  "formula": "Y_cont1 + Y_beta ~ Time + I(Time^2)",
+  "markers": [
+    "Y_cont1",
+    "Y_beta"
+  ],
+  "scale": {
+    "Y_cont1": {
+      "mean": 0.0,
+      "sd": 1.0
+    },
+    "Y_beta": {
+      "mean": 0.0,
+      "sd": 1.0
+    }
+  },
+  "time_divisor": 1.0,
+  "subjects": 50,
+  "rows": 1177,
+  "links": [
+    "linear",
+    "beta"
+  ],
+  "intnodes": 5,
+  "node_type": "quant",
+  "epsY": 0.5,
+  "input": "public_current/beta_difficult/input.csv"
+}

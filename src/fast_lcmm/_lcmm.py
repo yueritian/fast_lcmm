@@ -13,11 +13,12 @@ import torch.nn as nn
 from ._core   import FastLCMM, _scatter_sum, LOG2PI
 from ._result import FastLCMMResult
 from ._link   import LinkFunction, make_link
-from ._fit    import (hlme, _prepare, _outcome_and_time,
-                      _parse_degree, _parse_random_slope,
+from ._fit    import (_prepare,
                       _parse_classmb_cols, _destandardize,
                       _init_random, _init_from_prev,
-                      _bootstrap_se)
+                      _bootstrap_se, _fit_one, _covariance_original,
+                      _resolve_single_dtype, _record_candidate)
+from ._spec import validate_formula, validate_fit_controls
 
 
 # ══════════════════════════════════════════════════════════
@@ -32,6 +33,35 @@ class FastLCMMLink(FastLCMM):
         super().__init__(K=K, p=p, q=q, nwg=nwg, idiag=idiag, n_classmb=n_classmb)
         self.link_fn   = make_link(link, **link_kwargs)
         self.link_name = link
+        self.configure_constraints()
+
+    def configure_constraints(self):
+        """Fix the latent measurement-error scale; estimate default class priors."""
+        with torch.no_grad():
+            self.log_sigma.zero_()
+        self.log_sigma.requires_grad_(False)
+        if hasattr(self, "pi_logits"):
+            self.pi_logits.requires_grad_(self.K > 1)
+
+    def _latent_beta(self):
+        beta = self.beta.clone()
+        beta[0, 0] = 0.0
+        return beta
+
+    def canonicalize_location(self):
+        """Move an initialization's first intercept into its marker link."""
+        with torch.no_grad():
+            shift = self.beta[0, 0].clone()
+            self.beta[:, 0].sub_(shift)
+            if self.link_name == "linear":
+                self.link_fn.intercept.add_(shift * self.link_fn._scale())
+            elif self.link_name == "beta":
+                self.link_fn.beta3.add_(shift * self.link_fn._scale())
+            elif self.link_name == "splines":
+                self.link_fn.raw_coef[0].sub_(shift)
+            elif self.link_name == "thresholds":
+                self.link_fn.first_threshold.sub_(shift)
+        self.configure_constraints()
 
     def _ll_rand_intercept_link(self,
                                  resid:       torch.Tensor,
@@ -84,7 +114,7 @@ class FastLCMMLink(FastLCMM):
         return torch.logsumexp(ll_subject + log_weights.unsqueeze(1), dim=0)
 
     def compute_loglik(self, X, Z, y, time_obs,
-                       subject_idx, N, W=None):
+                       subject_idx, N, W=None, cor_time_obs=None):
         """Compute linked-outcome marginal log-likelihood."""
         dev = y.device
         pi  = self._pi(N, W, dev)
@@ -98,17 +128,16 @@ class FastLCMMLink(FastLCMM):
 
         ll_list = []
         for k in range(self.K):
-            resid = gy - X @ self.beta[k]
+            resid = gy - X @ self._latent_beta()[k]
 
             if self.link_name == "thresholds":
                 # Internal implementation note
-                eta    = X @ self.beta[k]
+                eta    = X @ self._latent_beta()[k]
                 if self.q == 1:
                     ll_k = self._ll_thresholds_rand_intercept(
                         y, eta, subject_idx, N, k)
                 else:
-                    ll_k_obs = self.link_fn.log_prob_ordinal(y, eta)
-                    ll_k   = _scatter_sum(ll_k_obs, subject_idx, N)
+                    raise ValueError("thresholds currently supports only a random intercept")
             elif self.q == 1:
                 ll_k = self._ll_rand_intercept_link(
                     resid, subject_idx, log_jac, N, k, sum_lj=sum_lj)
@@ -128,7 +157,7 @@ class FastLCMMLink(FastLCMM):
         return torch.logsumexp(log_joint, dim=1).sum()
 
     @torch.no_grad()
-    def posterior_probs(self, X, Z, y, time_obs, subject_idx, N, W=None):
+    def posterior_probs(self, X, Z, y, time_obs, subject_idx, N, W=None, cor_time_obs=None):
         """Posterior class probabilities using the same link likelihood as fitting."""
         dev = y.device
         pi = self._pi(N, W, dev)
@@ -141,16 +170,15 @@ class FastLCMMLink(FastLCMM):
 
         ll_list = []
         for k in range(self.K):
-            resid = gy - X @ self.beta[k]
+            resid = gy - X @ self._latent_beta()[k]
 
             if self.link_name == "thresholds":
-                eta = X @ self.beta[k]
+                eta = X @ self._latent_beta()[k]
                 if self.q == 1:
                     ll_k = self._ll_thresholds_rand_intercept(
                         y, eta, subject_idx, N, k)
                 else:
-                    ll_k_obs = self.link_fn.log_prob_ordinal(y, eta)
-                    ll_k = _scatter_sum(ll_k_obs, subject_idx, N)
+                    raise ValueError("thresholds currently supports only a random intercept")
             elif self.q == 1:
                 ll_k = self._ll_rand_intercept_link(
                     resid, subject_idx, log_jac, N, k, sum_lj=sum_lj)
@@ -171,7 +199,7 @@ class FastLCMMLink(FastLCMM):
         log_post = log_joint - torch.logsumexp(log_joint, dim=1, keepdim=True)
         return torch.exp(log_post)
 
-    def forward(self, X, Z, y, time_obs, subject_idx, N, W=None):
+    def forward(self, X, Z, y, time_obs, subject_idx, N, W=None, cor_time_obs=None):
         return -self.compute_loglik(X, Z, y, time_obs,
                                      subject_idx, N, W)
 
@@ -180,12 +208,15 @@ class FastLCMMLink(FastLCMM):
 # Internal implementation note
 # ══════════════════════════════════════════════════════════
 
+
+from ._selection import CandidateBank, validate_selection_controls, warn_fit
+
 def lcmm(
     data:          pd.DataFrame,
     fixed:         str,
     subject:       str,
     ng:            int   = 1,
-    mixture:       str   = "~ time",
+    mixture:       Optional[str] = None,
     random:        str   = "~ 1",
     classmb:       str   = "",
     nwg:           bool  = False,
@@ -201,10 +232,23 @@ def lcmm(
     tol:           float = 1e-5,
     B:             Optional[FastLCMMResult] = None,
     device:        str   = "cuda",
+    seed:          int   = 13,
     n_bootstrap:   int   = 0,
     verbose:       bool  = True,
+    dtype:         str   = "auto",
+    selection_policy: str = 'converged',
+    class_support_policy: str = 'warn',
+    min_class_prop: float = 0.01,
 ) -> FastLCMMResult:
     """Fit a single-marker latent process mixed model with a link function."""
+
+    validate_fit_controls(ng, rep, maxiter, tol)
+    validate_selection_controls(ng, selection_policy, class_support_policy, min_class_prop)
+    torch_dtype = _resolve_single_dtype(dtype)
+    if isinstance(n_bootstrap, bool) or not isinstance(n_bootstrap, int) or n_bootstrap < 0:
+        raise ValueError("n_bootstrap must be a nonnegative integer")
+    if cor not in (None, "", False):
+        raise ValueError("lcmm residual correlation is not implemented; use Gaussian hlme(cor=...)")
 
     # Internal implementation note
     link = link.lower()
@@ -218,20 +262,24 @@ def lcmm(
     if verbose:
         gpu = (torch.cuda.get_device_name(0)
                if dev.type == "cuda" else "CPU")
-        print(f"\n── fastlcmm::lcmm ── link={link}"
+        print(f"\n-- fastlcmm::lcmm -- link={link}"
               f"  device={gpu}")
         print(f"   ng={ng}, rep={rep}, maxiter={maxiter}")
 
     # Internal implementation note
-    outcome_col, time_col = _outcome_and_time(fixed, data)
-    mix_rhs  = mixture.split("~", 1)[-1].strip()
-    degree   = _parse_degree(mix_rhs)
-    rand_sl  = _parse_random_slope(random)
+    outcomes, time_col, degree, rand_sl = validate_formula(fixed, mixture, random, data, ng)
+    if len(outcomes) != 1:
+        raise ValueError("lcmm requires exactly one outcome")
+    outcome_col = outcomes[0]
+    if link == "thresholds" and rand_sl:
+        raise ValueError("lcmm thresholds supports random='~ 1' only")
     cmb_cols = _parse_classmb_cols(classmb, data)
 
     # Ordinal threshold-link path
+    category_values = None
     if link == "thresholds":
         unique_vals = sorted(data[outcome_col].dropna().unique())
+        category_values = np.asarray(unique_vals)
         n_categories = len(unique_vals)
         if verbose:
             print(f"   Ordered outcome: {n_categories} categories"
@@ -248,7 +296,7 @@ def lcmm(
     # degenerate one-class solutions.
     tens = _prepare(data, subject, time_col, outcome_col,
                     degree, rand_sl, cmb_cols, dev,
-                    y_mean=0.0, y_std=1.0)
+                    y_mean=0.0, y_std=1.0, dtype=torch_dtype)
 
     p  = tens["n_fixed"]
     q  = tens["n_random"]
@@ -274,77 +322,23 @@ def lcmm(
     init_kw = dict(K=ng, p=p, q=q, nwg=nwg, idiag=idiag,
                    n_classmb=mb, link=link, **link_kwargs)
     total_rep   = 1 if ng <= 1 else rep + (1 if B is not None else 0)
-    best_ll     = -np.inf
-    best_state  = None
-    best_conv   = False
-    best_niter  = maxiter
-    best_any_ll = -np.inf
-    best_any_state = None
-    best_any_conv = False
-    best_any_niter = maxiter
+    bank = CandidateBank(selection_policy, class_support_policy)
     rep_logliks = []
+    rep_diagnostics = []
 
     if verbose:
         print(f"\n   Running {total_rep} reps ...")
 
     def _fix_nonlinear_residual_scale(model):
-        if link != "thresholds":
-            with torch.no_grad():
-                model.log_sigma.zero_()
-            model.log_sigma.requires_grad_(False)
+        model.configure_constraints()
 
     def _fix_lcmm_class_prior(model):
-        if mb == 0 and ng > 1 and hasattr(model, "pi_logits"):
-            with torch.no_grad():
-                model.pi_logits.zero_()
-            model.pi_logits.requires_grad_(False)
+        # Default classmb=~1 estimates unconditional K-1 class logits.
+        model.configure_constraints()
 
     def _fit_one_lcmm(model, it, n_rep):
         """Run one LCMM optimizer start and return fit diagnostics."""
-        def closure():
-            optimizer.zero_grad()
-            loss = model(tens["X"], tens["Z"], tens["y"],
-                         tens["time_obs"], tens["subject_idx"],
-                         N, tens["W"])
-            loss.backward()
-            return loss
-
-        optimizer = torch.optim.LBFGS(
-            model.parameters(), lr=0.3, max_iter=20,
-            history_size=20, line_search_fn="strong_wolfe",
-            tolerance_grad=1e-6, tolerance_change=tol)
-
-        prev_ll = -np.inf
-        final_ll = -np.inf
-        converged = False
-
-        for step in range(maxiter):
-            try:
-                optimizer.step(closure)
-                with torch.no_grad():
-                    loss = model(tens["X"], tens["Z"], tens["y"],
-                                 tens["time_obs"], tens["subject_idx"],
-                                 N, tens["W"])
-            except Exception:
-                break
-            ll = -loss.item()
-            if not math.isfinite(ll): break
-            if step > 5 and abs(ll - prev_ll) < tol:
-                converged = True
-                final_ll  = ll
-                if verbose:
-                    print(f"  rep {it+1:3d}/{n_rep}"
-                          f" | iter {step+1:4d}"
-                          f" | loglik {ll:>12.4f} | ✓")
-                break
-            prev_ll  = ll
-            final_ll = ll
-
-        if not converged and verbose and math.isfinite(final_ll):
-            print(f"  rep {it+1:3d}/{n_rep}"
-                  f" | iter {maxiter:4d}"
-                  f" | loglik {final_ll:>12.4f} | maxiter")
-        return final_ll, converged, step + 1
+        return _fit_one(model, tens, maxiter, tol, verbose, it, n_rep, learning_rate=0.3)
 
     def _extract_link_params(model):
         link_fn = model.link_fn
@@ -359,7 +353,7 @@ def lcmm(
                 "beta1": float(link_fn.beta1.detach().cpu()),
                 "beta2": float(link_fn.beta2.detach().cpu()),
                 "beta3": float(link_fn.beta3.detach().cpu()),
-                "beta4": float(torch.exp(link_fn.log_beta4).detach().cpu()),
+                "beta4": float(link_fn._scale().detach().cpu()),
             })
         if hasattr(link_fn, "raw_coef"):
             params["raw_coef"] = link_fn.raw_coef.detach().cpu().numpy().copy()
@@ -383,7 +377,9 @@ def lcmm(
                     float(params["beta2"]), dtype=link_fn.beta2.dtype, device=link_fn.beta2.device))
                 link_fn.beta3.data.copy_(torch.as_tensor(
                     float(params["beta3"]), dtype=link_fn.beta3.dtype, device=link_fn.beta3.device))
-                beta4 = max(abs(float(params.get("beta4", 1.0))), 1e-6)
+                beta4 = abs(float(params.get("beta4", 1.0)))
+                if not math.isfinite(beta4) or beta4 <= 0:
+                    raise ValueError('Initialization beta4 must be finite and nonzero')
                 link_fn.log_beta4.data.copy_(torch.as_tensor(
                     math.log(beta4), dtype=link_fn.log_beta4.dtype, device=link_fn.log_beta4.device))
             if hasattr(link_fn, "raw_coef") and "raw_coef" in params:
@@ -392,8 +388,9 @@ def lcmm(
                 n = min(coef.numel(), link_fn.raw_coef.numel())
                 link_fn.raw_coef.data[:n] = coef[:n]
 
+    torch.manual_seed(int(seed))
     for r in range(total_rep):
-        model = FastLCMMLink(**init_kw).to(dev)
+        model = FastLCMMLink(**init_kw).to(device=dev, dtype=torch_dtype)
         _fix_nonlinear_residual_scale(model)
         _fix_lcmm_class_prior(model)
 
@@ -406,54 +403,67 @@ def lcmm(
 
         if r == rep and B is not None:
             _copy_link_params(model, getattr(B, "_link_params", None))
-            _init_from_prev(model, B, tens)
+            with torch.no_grad():
+                linked_y = model.link_fn(tens["y"])
+            _init_from_prev(model, B, tens, y_for_grouping=linked_y)
         else:
-            _init_random(model, seed=r * 137 + 13)
+            _init_random(model)
+
+        model.canonicalize_location()
 
         ll, conv, nit = _fit_one_lcmm(model, r, total_rep)
-        rep_logliks.append(ll if math.isfinite(ll) else -np.inf)
+        args = (tens["X"], tens["Z"], tens["y"], tens["time_obs"], tens["subject_idx"], N, tens["W"])
+        certified = _record_candidate(bank, model, args, lambda: model.posterior_probs(*args),
+                                      ll, conv, nit, r+1, ng, min_class_prop)
+        rep_logliks.append(certified.get('evaluated_loglik', -np.inf))
+        rep_diagnostics.append(dict(getattr(model, '_optimization_diagnostics', {}),
+                                    loglik=ll, conv=conv, niter=nit, **certified))
 
-        if math.isfinite(ll):
-            state = deepcopy(model.state_dict())
-            if all(torch.isfinite(v).all().item()
-                   for v in state.values()):
-                if ll > best_any_ll:
-                    best_any_ll = ll
-                    best_any_state = state
-                    best_any_conv = conv
-                    best_any_niter = nit
-                selectable = True
-                if ng > 1:
-                    with torch.no_grad():
-                        pp_tmp = model.posterior_probs(
-                            tens["X"], tens["Z"], tens["y"],
-                            tens["time_obs"], tens["subject_idx"],
-                            N, tens["W"])
-                        selectable = bool(torch.mean(pp_tmp, dim=0).min().item() >= 0.01)
-                if selectable and ll > best_ll:
-                    best_ll    = ll
-                    best_state = state
-                    best_conv  = conv
-                    best_niter = nit
-
-    if best_state is None:
-        if best_any_state is None:
-            raise RuntimeError("All lcmm starting points failed; try increasing rep or simplifying the link/model.")
-        best_ll = best_any_ll
-        best_state = best_any_state
-        best_conv = best_any_conv
-        best_niter = best_any_niter
+    chosen, selection_status, constraint_satisfied = bank.choose()
+    best_ll, best_state = chosen.loglik, chosen.state
+    best_conv, best_niter = chosen.converged, chosen.niter
 
     # Internal implementation note
-    bm = FastLCMMLink(**init_kw).to(dev)
+    bm = FastLCMMLink(**init_kw).to(device=dev, dtype=torch_dtype)
     _fix_nonlinear_residual_scale(bm)
     _fix_lcmm_class_prior(bm)
     bm.load_state_dict(best_state)
     bm.eval()
 
+    # Fit-time link buffers are already part of the selected state. Prevent
+    # rebuilding their data-dependent ranges/knots during curvature evaluation.
+    for flag in ('_range_fitted', '_knots_fitted'):
+        if hasattr(bm.link_fn, flag):
+            setattr(bm.link_fn, flag, True)
+    args = (tens["X"], tens["Z"], tens["y"], tens["time_obs"], tens["subject_idx"], N, tens["W"])
+    for finalist in bank.finalists(3):
+        if finalist.converged:
+            continue
+        bm.load_state_dict(finalist.state)
+        from ._stationarity import polish_stationarity
+        precision = polish_stationarity(bm, tens, tol)
+        if precision is None or 'loglik' not in precision:
+            if precision is not None:
+                rep_diagnostics.append(dict(precision, start_strategy='polish_finalist',
+                                            source_rep=finalist.source_rep))
+            continue
+        certified = _record_candidate(bank, bm, args, lambda: bm.posterior_probs(*args),
+            precision['loglik'], precision['converged'],
+            finalist.niter + precision['iterations'], finalist.source_rep, ng, min_class_prop,
+            {'precision': precision})
+        rep_diagnostics.append(dict(precision.get('diagnostics', {}),
+            start_strategy='polish_finalist', source_rep=finalist.source_rep,
+            loglik=precision['loglik'], conv=precision['converged'],
+            niter=precision['iterations'], **certified))
+    chosen, selection_status, constraint_satisfied = bank.choose()
+    best_ll, best_state = chosen.loglik, chosen.state
+    best_conv, best_niter = chosen.converged, chosen.niter
+    precision = chosen.metadata.get('precision')
+    bm.load_state_dict(best_state)
+
     with torch.no_grad():
         pi_raw   = bm._pi(N, tens["W"], dev).cpu().numpy()
-        beta_raw = bm.beta.cpu().numpy()
+        beta_raw = bm._latent_beta().cpu().numpy()
         sig_raw  = torch.exp(bm.log_sigma).cpu().numpy()
         rv_list  = []
         for k in range(ng):
@@ -462,7 +472,7 @@ def lcmm(
                     float(bm._d2(k).cpu()) * tens["y_std"]**2]]))
             else:
                 rv_list.append(
-                    bm._D2x2(k).cpu().numpy() * tens["y_std"]**2)
+                    _covariance_original(bm._D2x2(k).cpu().numpy(), tens["y_std"], tens["time_scale"]))
         ranef_var = np.stack(rv_list)
         pprob_t   = bm.posterior_probs(
             tens["X"], tens["Z"], tens["y"],
@@ -478,17 +488,13 @@ def lcmm(
                   if pi_raw.ndim == 2 else pi_raw)
 
     # Internal implementation note
-    n_pi = (ng-1)*mb if mb > 0 else 0
+    n_pi = (ng - 1) * mb if mb > 0 else ng - 1
     n_sigma = 0
-    n_beta  = ng*p
+    n_beta  = ng*p - 1
     n_D     = q if idiag else q*(q+1)//2
     n_link  = bm.link_fn.n_params
-    if link in {"beta", "splines"} and n_pi > 0:
-        # R lcmm reports one less identifiable link degree of freedom for
-        # single-marker nonlinear links.  The full parameterization is still
-        # optimized above; this affects only information-criterion accounting.
-        n_link = max(n_link - 1, 0)
-    npm     = n_pi + n_beta + n_sigma + n_D + n_link
+    n_nwg = ng - 1 if nwg and ng > 1 else 0
+    npm     = n_pi + n_beta + n_sigma + n_D + n_link + n_nwg
 
     bic      = -2*best_ll + npm*math.log(N)
     aic      = -2*best_ll + 2*npm
@@ -502,25 +508,30 @@ def lcmm(
     pprob_df.insert(1, "class", assigned + 1)
 
     if verbose:
-        print(f"\n── Best ── loglik={best_ll:.4f}"
+        print(f"\n-- Best -- loglik={best_ll:.4f}"
               f"  BIC={bic:.4f}")
         for k in range(ng):
             n_k = int((assigned==k).sum())
-            print(f"   Class {k+1}: π={pi_global[k]:.3f}  n={n_k}")
+            print(f"   Class {k+1}: pi={pi_global[k]:.3f}  n={n_k}")
 
     # Bootstrap standard-error calculation
     model_cfg = dict(degree=degree, random_slope=rand_sl,
                      classmb_cols=cmb_cols, init_kwargs=init_kw)
     fixef_se = None
-    if n_bootstrap > 0 and verbose:
-        print(f"\n   Bootstrap SE (B={n_bootstrap}) ...")
+    if n_bootstrap > 0 and best_conv:
+        if verbose:
+            print(f"\n   Bootstrap SE (B={n_bootstrap}) ...")
         # Bootstrap standard-error calculation
         fixef_se = _bootstrap_se(
             data, subject, time_col, outcome_col,
             best_state, tens, model_cfg,
-            n_bootstrap, 50, tol, dev, verbose)
+            n_bootstrap, 50, tol, dev, verbose, model_factory=FastLCMMLink, seed=seed)
 
+    diagnostics = bank.report(chosen, selection_status, constraint_satisfied, chosen.metadata['score'])
+    diagnostics['min_class_prop_threshold'] = float(min_class_prop)
+    diagnostics['bootstrap_skipped_unconverged'] = bool(n_bootstrap > 0 and not best_conv)
     result = FastLCMMResult(
+        fit_diagnostics=diagnostics,
         ng=ng, loglik=best_ll, BIC=bic, AIC=aic,
         npm=npm, conv=1 if best_conv else 2,
         niter=best_niter,
@@ -539,4 +550,26 @@ def lcmm(
         _degree=degree, _n_fixed=p,
     )
     result._link_params = _extract_link_params(bm)
+    result._model_kind = "lcmm"
+    result._model_config = init_kw
+    result._model_state = {name: value.detach().cpu().clone() for name, value in bm.state_dict().items()}
+    result._loglik_scaled = best_ll
+    result._loglik_scale = "original"
+    result._covariance_time_scale_corrected = True
+    result._category_values = category_values
+    result.rep_diagnostics = rep_diagnostics
+    result.bootstrap_diagnostics = model_cfg.get("bootstrap_diagnostics", {})
+    result.optimization_notes = {
+        **diagnostics,
+        "seed": int(seed),
+        "seed_strategy": "single_cpu_rng_stream",
+        "rep": int(rep),
+        "maxiter": int(maxiter),
+        "link": link,
+        "precision_polish": (
+            precision.get('diagnostics', precision).get('precision_polish', 'none')
+            if precision is not None else 'none'
+        ),
+    }
+    warn_fit(diagnostics, 'lcmm')
     return result

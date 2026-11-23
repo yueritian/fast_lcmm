@@ -1,0 +1,18 @@
+{
+  "dataset_version": "1.0.8",
+  "profile": "historical_20260702_candidate",
+  "duckdb_memory_mb": 1024,
+  "process_rss_limit_mb": 2048,
+  "threads": 1,
+  "workspace_limit_mb": 16384,
+  "spill_limit_mb": 8192,
+  "minimum_free_disk_mb": 2048,
+  "wall_time_limit_sec": 7200,
+  "progress_interval_sec": 10,
+  "max_stage_rows": 50000000,
+  "subset_sizes": [
+    50,
+    300
+  ],
+  "subset_seed": 20260702
+}

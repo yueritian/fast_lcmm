@@ -64,6 +64,7 @@ fastlcmm_hlme <- function(data,
                           rep = 20,
                           maxiter = 10,
                           device = "cpu",
+                          seed = 13,
                           verbose = FALSE,
                           ...) {
   mod <- fastlcmm_module()
@@ -76,6 +77,7 @@ fastlcmm_hlme <- function(data,
     rep = as.integer(rep),
     maxiter = as.integer(maxiter),
     device = device,
+    seed = as.integer(seed),
     verbose = verbose
   )
   if (!is.null(mixture)) kwargs$mixture <- mixture
@@ -95,6 +97,7 @@ fastlcmm_lcmm <- function(data,
                           rep = 20,
                           maxiter = 10,
                           device = "cpu",
+                          seed = 13,
                           verbose = FALSE,
                           ...) {
   mod <- fastlcmm_module()
@@ -108,6 +111,7 @@ fastlcmm_lcmm <- function(data,
     rep = as.integer(rep),
     maxiter = as.integer(maxiter),
     device = device,
+    seed = as.integer(seed),
     verbose = verbose
   )
   if (!is.null(mixture)) kwargs$mixture <- mixture
@@ -125,7 +129,13 @@ fastlcmm_multlcmm <- function(data,
                               link = "linear",
                               rep = 20,
                               maxiter = 10,
+                              B = NULL,
+                              optimizer_strategy = "staged",
+                              start_strategies = NULL,
+                              gh_nodes = 20,
                               device = "cpu",
+                              dtype = "auto",
+                              seed = 917,
                               verbose = FALSE,
                               ...) {
   mod <- fastlcmm_module()
@@ -138,10 +148,16 @@ fastlcmm_multlcmm <- function(data,
     link = link,
     rep = as.integer(rep),
     maxiter = as.integer(maxiter),
+    optimizer_strategy = optimizer_strategy,
+    gh_nodes = as.integer(gh_nodes),
     device = device,
+    dtype = dtype,
+    seed = as.integer(seed),
     verbose = verbose
   )
   if (!is.null(mixture)) kwargs$mixture <- mixture
+  if (!is.null(B)) kwargs$B <- B
+  if (!is.null(start_strategies)) kwargs$start_strategies <- start_strategies
   extra <- list(...)
   kwargs <- c(kwargs, extra)
   do.call(mod$multlcmm, kwargs)

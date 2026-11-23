@@ -1,0 +1,16 @@
+================================================================
+  Multivariate LCMM (common latent process, fast_lcmm)
+================================================================
+  Outcomes         : Y, Y2
+  Classes (ng)     : 2
+  Subjects         : 60
+  Observations     : 300
+  Parameters       : 14
+  Convergence code : 1
+  Fit status       : converged
+  Class support    : True (minimum posterior proportion >= 0.01)
+  loglik / BIC     : -1230.4101 / 2518.1409
+  Outcome measurement model:
+    Y: intercept=0.0000, loading=1.0000, sigma=0.5504
+    Y2: intercept=0.0000, loading=1.0000, sigma=0.5191
+================================================================

@@ -1,0 +1,8 @@
+{
+  "wheel_sha256": "2ff4bd9cfaade007d54ad85b30897257db6482c9230a7cc5614169c9b721b026",
+  "model_files": 20,
+  "all_model_hashes_match": true,
+  "installed_to_target": true,
+  "import_probe": "1.1.1.dev1 C:\\chenph\\python\\fast_lcmm\\replication_results\\release_integration_20261024\\installed_wheel\\fast_lcmm\\__init__.py",
+  "elapsed_sec": 4.222488099941984
+}

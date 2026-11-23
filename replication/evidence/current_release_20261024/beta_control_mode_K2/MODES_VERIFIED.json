@@ -1,0 +1,46 @@
+{
+  "audit_pass": true,
+  "retained_count": 1,
+  "modes": [
+    {
+      "audit_pass": true,
+      "loglik": -1230.7850009162178,
+      "max_abs_original_total_score": 8.119968202890959e-05,
+      "min_information_eigenvalue": 0.001999201533555181,
+      "information_threshold": 1e-10,
+      "information_certificate": {
+        "positive": true,
+        "min_eigenvalue": 0.001999201533555181,
+        "threshold": 1e-10,
+        "raw_min_eigenvalue": 0.5050928552182428,
+        "raw_max_eigenvalue": 108685.40662134021,
+        "scales": [
+          0.47164879191562603,
+          0.07547893072864878,
+          0.07622715205570439,
+          0.1974425493113313,
+          0.05911498149652481,
+          0.05933523259676094,
+          0.04507084464831561,
+          0.04618800475171188,
+          0.02700693892491135,
+          0.021224216664873428,
+          0.012697218778172448,
+          0.029668200004951295,
+          0.0031505226260470165,
+          0.02121854530391991
+        ],
+        "method": "positive_diagonal_congruence_of_original_information",
+        "ridge": 0.0,
+        "damping": 0.0
+      },
+      "free_parameters": 14,
+      "source_branch": "primary",
+      "state_sha256": "ffe995eb50f028e2aa87e4f7b38baa8748be1a96faca0ca16e52afdeb9ad5244",
+      "guards": []
+    }
+  ],
+  "full_original_row_objective": true,
+  "optimizer_or_precision_called": false,
+  "R_execution": false
+}

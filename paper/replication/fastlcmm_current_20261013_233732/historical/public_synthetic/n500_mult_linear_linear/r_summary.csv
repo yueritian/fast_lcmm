@@ -1,0 +1,2 @@
+"method","ng","status","loglik","BIC","AIC","npm","conv","runtime_sec","r_workers","r_parallel_backend","minit_status","minit_conv","minit_loglik","minit_BIC","minit_AIC","minit_npm","minit_runtime_sec","error"
+"mult_linear_linear",2,"PASS",-67914.8078016235,135904.190900428,135853.615603247,12,1,1349.45,4,"parallel::makeCluster","PASS",1,-69778.9295664476,139607.575997683,139573.859132895,8,28.39,NA

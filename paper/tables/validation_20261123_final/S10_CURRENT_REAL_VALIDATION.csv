@@ -1,0 +1,3 @@
+group,N,L,M,K,cases,max_abs_historical_BIC_difference
+小规模双指标,50,1872,2,1–5,21,0.0
+全量四指标,6017,237249,4,1–5，含两种K2,6,5.587935447692871e-09

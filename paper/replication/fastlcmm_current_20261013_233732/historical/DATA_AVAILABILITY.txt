@@ -1,0 +1,1 @@
+SICdb 1.0.8 data require each reader's own authorized access. No raw/individual-level clinical inputs, probabilities, fitted objects or clinical logs are distributed. Independent raw reconstruction is a candidate tested on fabricated data; equivalence to frozen manuscript inputs must be checked locally before numerical replication.

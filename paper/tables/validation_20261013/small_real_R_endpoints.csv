@@ -1,0 +1,7 @@
+K,budget,R_BIC,Fast_BIC,delta_BIC,ARI_R,Fast_conv,R_conv,rep,maxiter,source,fit_sec,interpretation
+3,low,3295.18507443247,3117.006924486514,-178.1781499459562,0.5057079825786243,1,1,5,10,mode_numeric_20261013,7.737223300035112,endpoint comparison; unequal search workflows; no speed ratio
+3,regular,3295.18507443247,3117.006924486383,-178.17814994608716,0.5057079825786243,1,1,20,50,mode_numeric_20261013,24.57415180001408,endpoint comparison; unequal search workflows; no speed ratio
+4,low,2981.34396541402,2937.273683268085,-44.07028214593538,0.4541315509057445,1,1,5,10,mode_numeric_20261013,9.220099699974526,endpoint comparison; unequal search workflows; no speed ratio
+4,regular,2981.34396541402,2933.508495901919,-47.8354695121011,0.3379340636373582,1,1,20,50,mode_numeric_20261013,46.36029189999681,endpoint comparison; unequal search workflows; no speed ratio
+5,low,2847.06049366613,2787.254864971314,-59.80562869481582,0.38615912774002786,1,1,5,10,mode_numeric_20261013,13.204904499987606,endpoint comparison; unequal search workflows; no speed ratio
+5,regular,2847.06049366613,2786.8027686077908,-60.25772505833902,0.31090427574186613,1,1,20,50,mode_numeric_20261013,69.20222059998196,endpoint comparison; unequal search workflows; no speed ratio

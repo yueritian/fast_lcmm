@@ -1,6 +1,6 @@
 # 06 Project Structure
 
-Target 1.0 repository layout:
+Repository layout:
 
 ```text
 fast_lcmm/
@@ -20,6 +20,15 @@ fast_lcmm/
       generated_data/
       synthetic_method_suite/
       multi_marker_suite/
+      r_lcmm_reference/
+      full_model_matrix/
+      simulation_truth_recovery/
+      scalability/
+      sicdb_showcase/
+  paper/
+    manuscript/
+    scripts/
+    tables/
   docs/
     assets/
       logo.png
@@ -31,6 +40,7 @@ fast_lcmm/
       05_validation_protocol.md
       06_project_structure.md
       07_r_interface.md
+      08_parameterization.md
     zh/
       01_quickstart.md
       02_api_reference.md
@@ -39,6 +49,7 @@ fast_lcmm/
       05_validation_protocol.md
       06_project_structure.md
       07_r_interface.md
+      08_parameterization.md
   data/
     README.md
     generated/        # ignored
@@ -83,3 +94,12 @@ fast_lcmm/
 | `validation/benchmarks/synthetic_method_suite/run_fast_lcmm.py` | single-marker FastLCMM runner |
 | `validation/benchmarks/multi_marker_suite/reference.R` | multivariate R reference |
 | `validation/benchmarks/multi_marker_suite/run_fast_lcmm.py` | multivariate FastLCMM runner |
+| `validation/benchmarks/full_model_matrix/` | true-K K2-K5 model-family checks |
+| `validation/benchmarks/simulation_truth_recovery/` | four-marker hidden-label truth recovery |
+| `validation/benchmarks/sicdb_showcase/` | ICU-scale benchmark scripts; no patient-level data in Git |
+
+## Paper Assembly
+
+`paper/` contains manuscript text, machine-generated tables, and assembly
+scripts. Primary runs and large outputs remain under ignored `validation/`
+paths. Generated reports and local run logs remain outside the tracked source tree.

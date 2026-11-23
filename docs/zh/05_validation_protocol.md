@@ -63,7 +63,7 @@ python validation/run_validation.py --suite single --single-methods lcmm_thresho
 python validation/run_validation.py --suite multi --subjects 500 --timepoints 24 --ng 2 --rep 50 --maxiter 10 --r-workers 4
 ```
 
-该命令运行 3 个非 thresholds 方法：
+该命令运行 3 个非 thresholds 方法，并列出单独运行的 thresholds 专项方法：
 
 | method | R 模型 | 说明 |
 |---|---|---|
@@ -75,7 +75,7 @@ python validation/run_validation.py --suite multi --subjects 500 --timepoints 24
 多指标 FastLCMM runner 会记录：
 
 - `--optimizer-strategy staged`
-- `--start-strategies trajectory_kmeans,residual_quantile,time_slope,link_mean,link_mean`
+- `--start-strategies trajectory_kmeans,residual_quantile,time_slope,link_mean,random_minit`
 - `rep_loglik_trace.csv`：每个起点的初始 loglik、分阶段 loglik、最终 loglik、类别比例和可选状态
 
 ## K-selection
@@ -151,6 +151,21 @@ python validation/collect_validation_summaries.py validation/reports/benchmarks 
 
 正式论文和 README 引用 `validation_summary.csv` 的分层结论，并结合 `comparison_summary.csv` 查看原始数值。
 
+## true-K 验证
+
+R reference 协议仍以 K2 为数值锚点。更高 K 的软件功能通过生成真值评估：
+
+```powershell
+python validation/benchmarks/full_model_matrix/scripts/run_matrix.py --single-input <single.csv> --multi-input <multi.csv> --out validation/reports/full_model_matrix/true_k_n100_nonthreshold --k-values 2,3,4,5 --rep 5 --single-maxiter 30 --multi-maxiter 30 --device cuda --dtype float64 --seed 20260710
+```
+
+保留的正式协议对所有单指标和多指标 K2-K5 单元统一使用 30 次迭代预算。
+这会替代原来的单指标 10 次迭代 gate，而不是把 K3 `lcmm_beta` 作为模型特例。
+
+四指标 K-selection 真值恢复位于
+`validation/benchmarks/simulation_truth_recovery/`。拟合前删除生成标签，拟合后
+再按 subject ID 回接评价。
+
 ## 轻量回归检查
 
 ```powershell
@@ -167,12 +182,7 @@ Python smoke 验证 import、generated data、小规模 CPU `hlme()` 和 posteri
 python validation/run_validation.py --suite multi --multi-methods mult_linear_beta --subjects 20 --timepoints 8 --ng 2 --rep 1 --maxiter 12 --skip-r --device cpu --gh-nodes 5 --timeout-sec 600 --out-root <scratch-output-root>
 ```
 
-该检查用于确认 validation runner 路径和输出结构：
-
-- `comparison_summary.csv`、`validation_summary.csv`、`fit_statistics_summary.csv`、`rep_loglik_trace.csv` 正常生成；
-- `optimization_notes.beta_anchor_active=true`；
-- `optimization_notes.effective_start_maxiter=10`；
-- beta refinement trace 被记录。
+该检查用于确认 validation runner 路径和输出结构，而不是正式 R-vs-FastLCMM 结论。应确认 `comparison_summary.csv`、`validation_summary.csv`、`fit_statistics_summary.csv` 和 `rep_loglik_trace.csv` 正常生成，且 `optimization_notes.effective_start_maxiter` 与请求的 `maxiter` 一致。
 
 ## thresholds 分层运行策略
 
@@ -188,13 +198,13 @@ python validation/run_validation.py --suite multi --multi-methods mult_linear_be
 
 | 指标 | FastLCMM | R `lcmm` |
 |---|---:|---:|
-| loglik | `-13883.181641` | `-13883.141128` |
-| BIC | `27828.509362` | `27828.428338` |
+| loglik | `-13883.182319` | `-13883.141128` |
+| BIC | `27828.511315` | `27828.428338` |
 | conv | `1` | `1` |
-| runtime | `83.83 s` | `780.53 s` |
-| speedup | `9.31x` |  |
+| runtime | `62.03 s` | `780.53 s` |
+| speedup | `12.58x` |  |
 | R-vs-Fast ARI/aligned | `1.0 / 1.0` |  |
-| BIC diff Fast-R | `0.081024` |  |
+| BIC diff Fast-R | `0.082977` |  |
 
 分层结论：`model_parity=same_model_family`、`classification_parity=classification_parity`、`likelihood_agreement=likelihood_agreement`、`optimization_status=converged`、`runtime_status=faster_than_R`。
 

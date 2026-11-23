@@ -86,6 +86,16 @@ R `lcmm` 仍然是 validation 里的参考实现；这里的 R wrapper 是为了
 
 当前 R wrapper 已通过 `r/smoke_test.R` 检查：在安装 `reticulate` 后，指定 Python 并通过 `PYTHONPATH` 指向本地 `src` 时，可完成小规模 `hlme()` 端到端拟合。正式发布前建议在安装后的 Python 环境中再跑一次同一 smoke。
 
+`fastlcmm_multlcmm()` 会显式透传 `B`、`start_strategies`、
+`optimizer_strategy`、`gh_nodes`、`device`、`dtype` 和 `seed`。不传 `B`
+时，Python 引擎使用带 seed 的独立随机起点；传入 `ng=1` 的 `B` 时，默认按
+`trajectory_kmeans`、`residual_quantile`、`time_slope`、`link_mean` 和
+`random_minit` 循环生成多样化起点。smoke test 同时检查 `dtype` 和 `seed`
+是否正确透传。
+
+`fastlcmm_hlme()` 与 `fastlcmm_lcmm()` 同样透传 `seed`，其多起点顺序消费
+一个共享 CPU 随机流。
+
 ## 已完成的 R wrapper smoke 结果
 
 当前已验证 R 包 `reticulate` 路径可完成源码树 smoke；通用命令如下：

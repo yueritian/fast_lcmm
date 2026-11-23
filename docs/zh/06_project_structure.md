@@ -1,6 +1,6 @@
 # 06 项目结构
 
-1.0 目标目录结构：
+项目目录结构：
 
 ```text
 fast_lcmm/
@@ -20,6 +20,15 @@ fast_lcmm/
       generated_data/
       synthetic_method_suite/
       multi_marker_suite/
+      r_lcmm_reference/
+      full_model_matrix/
+      simulation_truth_recovery/
+      scalability/
+      sicdb_showcase/
+  paper/
+    manuscript/
+    scripts/
+    tables/
   docs/
     assets/
       logo.png
@@ -31,6 +40,7 @@ fast_lcmm/
       05_validation_protocol.md
       06_project_structure.md
       07_r_interface.md
+      08_parameterization.md
   data/
     README.md
     generated/        # ignored
@@ -75,3 +85,11 @@ fast_lcmm/
 | `validation/benchmarks/synthetic_method_suite/run_fast_lcmm.py` | 单指标 FastLCMM |
 | `validation/benchmarks/multi_marker_suite/reference.R` | 多指标 R reference |
 | `validation/benchmarks/multi_marker_suite/run_fast_lcmm.py` | 多指标 FastLCMM |
+| `validation/benchmarks/full_model_matrix/` | true-K K2-K5 模型族验证 |
+| `validation/benchmarks/simulation_truth_recovery/` | 四指标隐藏标签真值恢复 |
+| `validation/benchmarks/sicdb_showcase/` | ICU 规模 benchmark 程序；Git 不含患者级数据 |
+
+## 论文组装
+
+`paper/` 只保存论文文本、机器生成表格和组装脚本。正式运行及大型输出位于
+被忽略的 `validation/` 路径；生成报告和本地运行日志不进入受版本控制的源码目录。

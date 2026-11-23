@@ -1,0 +1,11 @@
+{
+  "command": [
+    "C:\\Users\\32541\\.conda\\envs\\bio_kiss\\python.exe",
+    "-X",
+    "utf8",
+    "-c",
+    "import sys;from pathlib import Path;sys.path.insert(0,str(Path('src').resolve()));import fast_lcmm;print('ACTUAL_ENGINE',fast_lcmm.__file__,fast_lcmm.__version__,flush=True);import pytest;raise SystemExit(pytest.main(['-q','tests/test_final_certificate_selection.py','tests/test_beta_canonical_certificate.py','tests/test_beta_optimizer.py','tests/test_joint_score_and_split_starts.py','tests/test_beta_link_precision.py','tests/test_stationarity_polish.py','tests/test_single_outcome_smoke.py','tests/test_multlcmm_finalists.py','tests/test_multlcmm_stage_retention.py','tests/test_fit_selection.py','tests/test_retained_search_modes.py','tests/test_p6_multlcmm.py']))"
+  ],
+  "cwd": "C:\\chenph\\python\\fast_lcmm",
+  "CUDA_VISIBLE_DEVICES": "-1"
+}

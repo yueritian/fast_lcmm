@@ -1,0 +1,79 @@
+{
+  "state": "completed",
+  "generation_seed": 88403,
+  "fitting_seed": 88691,
+  "source_version": "1.1.1.dev1",
+  "R_jobs": 0,
+  "model_jobs": 0,
+  "mode": "display_saved",
+  "python": "3.11.14",
+  "numpy": "1.26.4",
+  "pandas": "2.3.3",
+  "torch": "2.11.0+cu130",
+  "input_sha256": "ff1ce0db0ba1e3f3215cb53098412a4b2b5e3ab32f4c078f89d8fe618324f15e",
+  "BIC": [
+    2505.048411064496,
+    2518.1409451887635,
+    2530.5420867045173
+  ],
+  "conv": [
+    1,
+    1,
+    1
+  ],
+  "BIC_selected_K": 1,
+  "illustrated_K": 2,
+  "hard_counts": [
+    40,
+    20
+  ],
+  "entropy": 0.6435662372379818,
+  "average_max_posterior": 0.9003807688977609,
+  "mean_posterior_matrix": [
+    [
+      0.9217696910255583,
+      0.07823030897444147
+    ],
+    [
+      0.14239707535783436,
+      0.8576029246421657
+    ]
+  ],
+  "diagnostics_rows": 8,
+  "curve_interpretation": "fixed latent b=0 and inverse-link locations; not marginal means or intervals",
+  "original_states": [
+    {
+      "case": "beta_control_K1",
+      "state_sha256": "9335443a6df6fd6effa89412e4456f9af5cbee0453006b10ba1a86ed55c3b984",
+      "original_input_sha256": "ff1ce0db0ba1e3f3215cb53098412a4b2b5e3ab32f4c078f89d8fe618324f15e",
+      "original_fit_seconds": 16.492154799983837
+    },
+    {
+      "case": "beta_control_mode_K2",
+      "state_sha256": "f5b5dd806575f397a751aab6b4693069ff9d910e7f8191699813c49169a62c5f",
+      "original_input_sha256": "ff1ce0db0ba1e3f3215cb53098412a4b2b5e3ab32f4c078f89d8fe618324f15e",
+      "original_fit_seconds": 49.026064999983646
+    },
+    {
+      "case": "beta_control_mode_K3",
+      "state_sha256": "d959ae7592845dd653c9301c68ef0eef184b3f0f47701b4e79eae5a4068809cd",
+      "original_input_sha256": "ff1ce0db0ba1e3f3215cb53098412a4b2b5e3ab32f4c078f89d8fe618324f15e",
+      "original_fit_seconds": 136.31212879996747
+    }
+  ],
+  "actual_elapsed_sec": 3.80467299988959,
+  "output_sha256": {
+    "classification_K2.csv": "0c7aa420a28a5898cb4f41c329be0accad775fecd21e947db62f7adbf4b82990",
+    "figure2_worked_example.pdf": "d4fc680db3e416903af11ef275e68a8e09861c32aff62a35c3b755fab63a3bd8",
+    "figure2_worked_example.png": "63b4987cabea6ca2d12b8c987d01a391e86a59dfeedbafbe38dcb47489c3c412",
+    "figure2_worked_example.svg": "af7de886b1aec9a2c0794c67af53f35c69a9fac40c68e48510207636353985f1",
+    "input.csv": "ff1ce0db0ba1e3f3215cb53098412a4b2b5e3ab32f4c078f89d8fe618324f15e",
+    "latent_coefficients_K2.csv": "7cdbba1189a6f19636b80954fd27f099cd3edcea04bc8dc6e4ba77b44876568d",
+    "link_parameters_K2.json": "ef34997c89c961fdd05ce8df2d46f2329c52f2845c753a9571d7ffb8fed246ed",
+    "model_comparison.csv": "281f3d38abd17c3f178949f6a8e96b5762f76fdc31f34f3ba288a9f6c1ea695f",
+    "posterior_K2.csv": "9fa16a601ccc32dafff3a0b661c7870c9da2bd180721ffc4ecad179bca114564",
+    "start_diagnostics_K2.csv": "d2476fa3e31724d8e2b92b8f455c170edd2cc309d75de473f488abd45e2dca8a",
+    "summary_K2.txt": "ce3f03dd47957c2b29e14df0b3b75156f1e436012202e26280d6598515521c2c",
+    "trajectory_locations_K2.csv": "ab079a2a2373afe8720ff8136cd8cb6442e1ee1dca5009b3aa5f41d4844c361f"
+  }
+}

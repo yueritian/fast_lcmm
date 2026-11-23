@@ -1,4 +1,4 @@
-﻿"""Public API aliases for stable fast_lcmm model entry points."""
+"""Public API aliases for stable fast_lcmm model entry points."""
 
 from . import (
     FastLCMMResult,
@@ -13,9 +13,6 @@ from . import (
     hlme_spline,
     lcmm,
     multlcmm,
-    multlcmm_likelihood_diagnostic,
-    multlcmm_result_from_fast_parameters,
-    multlcmm_result_from_r_parameters,
     FastMultLCMMResult,
     postprob,
     predict_y,
@@ -24,6 +21,8 @@ from . import (
 )
 
 __all__ = [
+    "FitWarning",
+    "FitError",
     "FastLCMMResult",
     "adjusted_rand_index",
     "ci_beta",
@@ -36,12 +35,11 @@ __all__ = [
     "hlme_spline",
     "lcmm",
     "multlcmm",
-    "multlcmm_likelihood_diagnostic",
-    "multlcmm_result_from_fast_parameters",
-    "multlcmm_result_from_r_parameters",
     "FastMultLCMMResult",
     "postprob",
     "predict_y",
     "summarytable",
     "wald_test",
 ]
+
+from ._selection import FitWarning, FitError

@@ -1,0 +1,12 @@
+# Tested numerical/I/O versions. Recommended interpreter: Python 3.11.
+# Install torch==2.11.0 from the desired CPU/CUDA index first.
+torch==2.11.0
+numpy==1.26.4
+pandas==2.3.3
+scipy==1.16.3
+scikit-learn==1.8.0
+matplotlib==3.10.8
+patsy==1.0.2
+psutil==7.2.2
+pyarrow==22.0.0
+PyYAML==6.0.2

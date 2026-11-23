@@ -1,0 +1,163 @@
+{
+  "model_jobs": 0,
+  "R_jobs": 0,
+  "changes": [
+    "Replace redundant BIC difference plot with worked-example outputs",
+    "Figure7a uses zero baseline"
+  ],
+  "files": [
+    {
+      "source": "paper\\figures\\validation_20261023_independent\\figure1_workflow.pdf",
+      "output": "figure1_workflow.pdf",
+      "sha256": "0a25414e845d598a7417ef5657d2c4d161425918069edbff08d37fb8e55a6b76",
+      "unchanged": true
+    },
+    {
+      "source": "paper\\figures\\validation_20261023_independent\\figure1_workflow.png",
+      "output": "figure1_workflow.png",
+      "sha256": "bdd544db4c625dc30e253af03666bc98715f99da8f7bf9ed24239e049fee50bb",
+      "unchanged": true
+    },
+    {
+      "source": "paper\\figures\\validation_20261023_independent\\figure1_workflow.svg",
+      "output": "figure1_workflow.svg",
+      "sha256": "9de9fe1299d065a7fcccaeb402f8aa9d7d234dfd31ab69f29dffa4d7499916c3",
+      "unchanged": true
+    },
+    {
+      "source": "paper\\figures\\validation_20261023_independent\\figure1_workflow.tiff",
+      "output": "figure1_workflow.tiff",
+      "sha256": "62f2751c036264e46257f3a1f7429db2d59afdb531e8c8af074a5a557384c29e",
+      "unchanged": true
+    },
+    {
+      "source": "paper\\figures\\validation_20261023_independent\\figure3_simulation_recovery.pdf",
+      "output": "figure3_simulation_recovery.pdf",
+      "sha256": "10d906bc4a8da2f2a920efbc7c9695ab69e46c4b34515e90bc6228b901b9cd30",
+      "unchanged": true
+    },
+    {
+      "source": "paper\\figures\\validation_20261023_independent\\figure3_simulation_recovery.png",
+      "output": "figure3_simulation_recovery.png",
+      "sha256": "97fe2338cff7a861eaa8cc36174df0325a2449590b513b232811a856e18e1596",
+      "unchanged": true
+    },
+    {
+      "source": "paper\\figures\\validation_20261023_independent\\figure3_simulation_recovery.svg",
+      "output": "figure3_simulation_recovery.svg",
+      "sha256": "2e721cf2daa124660a2fda0ffa5b25ce6cbc747837dd6553ea76a138322a7804",
+      "unchanged": true
+    },
+    {
+      "source": "paper\\figures\\validation_20261023_independent\\figure3_simulation_recovery.tiff",
+      "output": "figure3_simulation_recovery.tiff",
+      "sha256": "8df2bc782d9e52e52e0f33ffa59473e5ebfb46e346517feed6da2283384e4aab",
+      "unchanged": true
+    },
+    {
+      "source": "paper\\figures\\validation_20261023_independent\\figure4_public_scale.pdf",
+      "output": "figure4_public_scale.pdf",
+      "sha256": "47a3ecbd3eba4eb41e32b53a24925327b1b3b1ee02e9d627e18d788f38ca0aa3",
+      "unchanged": true
+    },
+    {
+      "source": "paper\\figures\\validation_20261023_independent\\figure4_public_scale.png",
+      "output": "figure4_public_scale.png",
+      "sha256": "c5503eba980c0c7b9b3a4d0b5d035a4c683a9e8a69fb3b57bbbb8951817fd920",
+      "unchanged": true
+    },
+    {
+      "source": "paper\\figures\\validation_20261023_independent\\figure4_public_scale.svg",
+      "output": "figure4_public_scale.svg",
+      "sha256": "f3714642630f5470d03d1fa619d321ea003c8d175e1c0a7cc1122d7ea4f2ff00",
+      "unchanged": true
+    },
+    {
+      "source": "paper\\figures\\validation_20261023_independent\\figure5_search_quality.pdf",
+      "output": "figure5_search_quality.pdf",
+      "sha256": "479a01ee9c58aeab2c7c10a770eae9166cfe68a35298f936a9514404b6f49baa",
+      "unchanged": true
+    },
+    {
+      "source": "paper\\figures\\validation_20261023_independent\\figure5_search_quality.png",
+      "output": "figure5_search_quality.png",
+      "sha256": "a17e6cafecdc85e838fafcd91b4b49e796e5fbf167a104eae540e831b74eef3c",
+      "unchanged": true
+    },
+    {
+      "source": "paper\\figures\\validation_20261023_independent\\figure5_search_quality.svg",
+      "output": "figure5_search_quality.svg",
+      "sha256": "20808217d0b5b9581a32b5be5165c0966b8bf16e9d01e618a0db533b0b31fc24",
+      "unchanged": true
+    },
+    {
+      "source": "paper\\figures\\validation_20261023_independent\\figure5_search_quality.tiff",
+      "output": "figure5_search_quality.tiff",
+      "sha256": "86e94f616918592b174759d0e8c5a99503651b441f85882f96b955162d8ba52c",
+      "unchanged": true
+    },
+    {
+      "source": "paper\\figures\\validation_20261023_independent\\figure6_full_hourly.pdf",
+      "output": "figure6_full_hourly.pdf",
+      "sha256": "11d943ecbe18714a0436f07063c110deb6d9fde10353d34612b3c134efd560f7",
+      "unchanged": true
+    },
+    {
+      "source": "paper\\figures\\validation_20261023_independent\\figure6_full_hourly.png",
+      "output": "figure6_full_hourly.png",
+      "sha256": "173140946e197c526219a100b3a07d78f899aede39abb07c9e2889085965777a",
+      "unchanged": true
+    },
+    {
+      "source": "paper\\figures\\validation_20261023_independent\\figure6_full_hourly.svg",
+      "output": "figure6_full_hourly.svg",
+      "sha256": "2468b302275561e51192806b9f453654fc47b360c82d28b885402a565168c8de",
+      "unchanged": true
+    },
+    {
+      "source": "paper\\figures\\validation_20261023_independent\\figure6_full_hourly.tiff",
+      "output": "figure6_full_hourly.tiff",
+      "sha256": "47feaf1a7162e55cc46debdfefd49418aae8bf7bdc65eb2c21a9ab99246423f2",
+      "unchanged": true
+    },
+    {
+      "source": "paper\\tables\\validation_20261121_worked_example_final\\figure2_worked_example.png",
+      "output": "figure2_worked_example.png",
+      "sha256": "63b4987cabea6ca2d12b8c987d01a391e86a59dfeedbafbe38dcb47489c3c412"
+    },
+    {
+      "source": "paper\\tables\\validation_20261121_worked_example_final\\figure2_worked_example.svg",
+      "output": "figure2_worked_example.svg",
+      "sha256": "af7de886b1aec9a2c0794c67af53f35c69a9fac40c68e48510207636353985f1"
+    },
+    {
+      "source": "paper\\tables\\validation_20261121_worked_example_final\\figure2_worked_example.pdf",
+      "output": "figure2_worked_example.pdf",
+      "sha256": "d4fc680db3e416903af11ef275e68a8e09861c32aff62a35c3b755fab63a3bd8"
+    },
+    {
+      "source": "three original aggregate device CSVs",
+      "output": "figure7_device_comparison.png",
+      "sha256": "d93ba72035ee46e3ee44980310bc13d095fea69cfc2d9df3685225d577d8e35f",
+      "values_unchanged": true
+    },
+    {
+      "source": "three original aggregate device CSVs",
+      "output": "figure7_device_comparison.svg",
+      "sha256": "a4479bae3d926bf931e835a5e38d03c3adcb240dbdcb4b06246d98a937253c41",
+      "values_unchanged": true
+    },
+    {
+      "source": "three original aggregate device CSVs",
+      "output": "figure7_device_comparison.pdf",
+      "sha256": "00a7d1e05d0c989ee8d64163c4254379d166ef5868fd0a777d58b7d27816548a",
+      "values_unchanged": true
+    },
+    {
+      "source": "three original aggregate device CSVs",
+      "output": "figure7_device_comparison.tiff",
+      "sha256": "d0c294d79aa675c59974414feae67f94561fee9af77f4260d529a5761e299be0",
+      "values_unchanged": true
+    }
+  ]
+}

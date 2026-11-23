@@ -91,9 +91,11 @@ def main() -> int:
     parser.add_argument("--timepoints", type=int, default=24)
     parser.add_argument("--difficulty", default="moderate")
     parser.add_argument("--device", default="cuda")
+    parser.add_argument("--dtype", default="float64")
     parser.add_argument("--gh-nodes", type=int, default=10)
     parser.add_argument("--optimizer-strategy", default="staged")
-    parser.add_argument("--start-strategies", default="trajectory_kmeans,residual_quantile,time_slope,link_mean,link_mean")
+    parser.add_argument("--start-strategies", default=None)
+    parser.add_argument("--seed", type=int, default=13)
     parser.add_argument("--r-thresholds-nmc", type=int, default=100)
     parser.add_argument("--single-methods", default=DEFAULT_SINGLE_METHODS)
     parser.add_argument("--multi-methods", default=DEFAULT_MULTI_METHODS)
@@ -140,7 +142,7 @@ def main() -> int:
                 print(f"R reference did not pass for {method}: {error}", flush=True)
                 return 1
         if not args.skip_fast:
-            code = run([sys.executable, str(single_suite_dir / "run_fast_lcmm.py"), "--input", str(single_input), "--out", str(out), "--rep", str(rep), "--maxiter", str(args.maxiter), "--ng", str(ng), "--device", args.device, "--methods", method], ROOT, env, out / f"{method}_fast_run.log", timeout_sec=args.timeout_sec)
+            code = run([sys.executable, str(single_suite_dir / "run_fast_lcmm.py"), "--input", str(single_input), "--out", str(out), "--rep", str(rep), "--maxiter", str(args.maxiter), "--ng", str(ng), "--device", args.device, "--seed", str(args.seed), "--methods", method], ROOT, env, out / f"{method}_fast_run.log", timeout_sec=args.timeout_sec)
             if code != 0:
                 return code
         return 0
@@ -170,7 +172,10 @@ def main() -> int:
                 print(f"R reference did not pass for {method}: {error}", flush=True)
                 return 1
         if not args.skip_fast:
-            code = run([sys.executable, str(multi_suite_dir / "run_fast_lcmm.py"), "--input", str(multi_input), "--out", str(out), "--rep", str(rep), "--maxiter", str(args.maxiter), "--ng", str(ng), "--device", args.device, "--gh-nodes", str(args.gh_nodes), "--optimizer-strategy", args.optimizer_strategy, "--start-strategies", args.start_strategies, "--methods", method], ROOT, env, out / f"{method}_fast_run.log", timeout_sec=args.timeout_sec)
+            fast_cmd = [sys.executable, str(multi_suite_dir / "run_fast_lcmm.py"), "--input", str(multi_input), "--out", str(out), "--rep", str(rep), "--maxiter", str(args.maxiter), "--ng", str(ng), "--device", args.device, "--dtype", args.dtype, "--gh-nodes", str(args.gh_nodes), "--optimizer-strategy", args.optimizer_strategy, "--seed", str(args.seed), "--methods", method]
+            if args.start_strategies:
+                fast_cmd.extend(["--start-strategies", args.start_strategies])
+            code = run(fast_cmd, ROOT, env, out / f"{method}_fast_run.log", timeout_sec=args.timeout_sec)
             if code != 0:
                 return code
         return 0

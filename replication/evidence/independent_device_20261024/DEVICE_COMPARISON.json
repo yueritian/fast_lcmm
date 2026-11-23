@@ -1,0 +1,12 @@
+{
+  "cpu_sec": 279.31820500001777,
+  "gpu_sec": 93.03112470009364,
+  "cpu_over_gpu": 3.0024167277399005,
+  "absolute_BIC_difference": 1.5133991837501526e-09,
+  "ARI": 1.0,
+  "identical_starts": true,
+  "both_audits_pass": true,
+  "repeats": 1,
+  "order": "CPU then GPU",
+  "shared_K1_excluded": true
+}

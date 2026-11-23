@@ -84,3 +84,13 @@ R `lcmm` remains the reference implementation in validation scripts. The wrapper
 ## Test Status
 
 The wrapper is checked by `r/smoke_test.R`. With `reticulate` installed and Python configured through `FASTLCMM_PYTHON` / `PYTHONPATH` when needed, the smoke test can import `fast_lcmm`, read the version, run a small `hlme()` fit, and retrieve BIC and posterior rows from R.
+
+`fastlcmm_multlcmm()` forwards `B`, `start_strategies`,
+`optimizer_strategy`, `gh_nodes`, `device`, `dtype`, and `seed`. Without `B`,
+the Python engine uses seeded independent starts; with an `ng=1` model in `B`,
+the default repeated-start cycle is `trajectory_kmeans`, `residual_quantile`,
+`time_slope`, `link_mean`, and `random_minit`. The smoke test also checks
+`dtype` and `seed` propagation through this wrapper.
+
+`fastlcmm_hlme()` and `fastlcmm_lcmm()` likewise forward `seed` to the shared
+CPU repeated-start stream.

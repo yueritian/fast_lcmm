@@ -1,0 +1,42 @@
+{
+  "all_six_png_identical": true,
+  "files": [
+    {
+      "file": "figure1_workflow.png",
+      "original_sha256": "bdd544db4c625dc30e253af03666bc98715f99da8f7bf9ed24239e049fee50bb",
+      "new_sha256": "bdd544db4c625dc30e253af03666bc98715f99da8f7bf9ed24239e049fee50bb",
+      "equal": true
+    },
+    {
+      "file": "figure2_continuous_reference.png",
+      "original_sha256": "b1c3788ec047101078cf07af3cded7bdffd6c3855b0cbeb3d48b1846c2d01824",
+      "new_sha256": "b1c3788ec047101078cf07af3cded7bdffd6c3855b0cbeb3d48b1846c2d01824",
+      "equal": true
+    },
+    {
+      "file": "figure3_simulation_recovery.png",
+      "original_sha256": "97fe2338cff7a861eaa8cc36174df0325a2449590b513b232811a856e18e1596",
+      "new_sha256": "97fe2338cff7a861eaa8cc36174df0325a2449590b513b232811a856e18e1596",
+      "equal": true
+    },
+    {
+      "file": "figure4_full_hourly.png",
+      "original_sha256": "173140946e197c526219a100b3a07d78f899aede39abb07c9e2889085965777a",
+      "new_sha256": "173140946e197c526219a100b3a07d78f899aede39abb07c9e2889085965777a",
+      "equal": true
+    },
+    {
+      "file": "figure5_search_quality.png",
+      "original_sha256": "a17e6cafecdc85e838fafcd91b4b49e796e5fbf167a104eae540e831b74eef3c",
+      "new_sha256": "a17e6cafecdc85e838fafcd91b4b49e796e5fbf167a104eae540e831b74eef3c",
+      "equal": true
+    },
+    {
+      "file": "figure6_device_comparison.png",
+      "original_sha256": "8b08733ff463e1556c968e92a08ce77ca061bd2567223cfa3a3113a2e864be5d",
+      "new_sha256": "8b08733ff463e1556c968e92a08ce77ca061bd2567223cfa3a3113a2e864be5d",
+      "equal": true
+    }
+  ],
+  "scope": "Aggregate figure reconstruction; not new restricted fits"
+}

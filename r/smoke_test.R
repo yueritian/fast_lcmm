@@ -50,4 +50,25 @@ fit <- fastlcmm_hlme(
 cat("[fastlcmm-r-smoke] BIC:", fastlcmm_bic(fit), "\n")
 pp <- fastlcmm_postprob(fit)
 cat("[fastlcmm-r-smoke] posterior rows:", nrow(pp), "\n")
+
+df$Y2 <- 0.7 * df$Y
+multi_fit <- fastlcmm_multlcmm(
+  df,
+  fixed = "Y + Y2 ~ Time",
+  subject = "ID",
+  ng = 2,
+  random = "~ 1",
+  link = c("linear", "linear"),
+  rep = 1,
+  maxiter = 2,
+  gh_nodes = 3,
+  device = "cpu",
+  dtype = "float64",
+  seed = 20260711,
+  verbose = FALSE
+)
+cat("[fastlcmm-r-smoke] multlcmm dtype:",
+    reticulate::py_to_r(multi_fit$optimization_notes[["dtype"]]), "\n")
+cat("[fastlcmm-r-smoke] multlcmm seed:",
+    reticulate::py_to_r(multi_fit$optimization_notes[["seed"]]), "\n")
 cat("[fastlcmm-r-smoke] end-to-end check: ok\n")

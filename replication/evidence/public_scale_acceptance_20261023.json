@@ -1,0 +1,66 @@
+{
+  "state": "completed",
+  "rows": [
+    {
+      "K": 1,
+      "fit_sec": 10.701313900062814,
+      "BIC": 1108205.7722713205,
+      "conv": 1,
+      "max_abs_total_score": 3.055902197957039e-09,
+      "min_class_n": 6017,
+      "RSS_GiB": 1.7507209777832031,
+      "GPU_MiB": 87.171875,
+      "audit_pass": true
+    },
+    {
+      "K": 2,
+      "fit_sec": 151.35518249997403,
+      "BIC": 962287.9891109432,
+      "conv": 1,
+      "max_abs_total_score": 1.1775679366619816e-08,
+      "min_class_n": 2360,
+      "RSS_GiB": 1.8072280883789062,
+      "GPU_MiB": 103.77685546875,
+      "audit_pass": true
+    },
+    {
+      "K": 3,
+      "fit_sec": 249.28000099991914,
+      "BIC": 956260.0722368263,
+      "conv": 1,
+      "max_abs_total_score": 1.0903801789742635e-06,
+      "min_class_n": 1189,
+      "RSS_GiB": 1.8353462219238281,
+      "GPU_MiB": 120.35107421875,
+      "audit_pass": true
+    },
+    {
+      "K": 4,
+      "fit_sec": 437.75813940004446,
+      "BIC": 952809.4214971135,
+      "conv": 1,
+      "max_abs_total_score": 1.491600414738059e-06,
+      "min_class_n": 638,
+      "RSS_GiB": 1.7891120910644531,
+      "GPU_MiB": 136.92138671875,
+      "audit_pass": true
+    },
+    {
+      "K": 5,
+      "fit_sec": 1040.783607600024,
+      "BIC": 952838.9624719837,
+      "conv": 1,
+      "max_abs_total_score": 2.8682873915430347e-08,
+      "min_class_n": 7,
+      "RSS_GiB": 1.8156204223632812,
+      "GPU_MiB": 153.53955078125,
+      "audit_pass": true
+    }
+  ],
+  "fit_chain_sec": 1889.8782444000244,
+  "profile_wall_sec": 1961.9456764999777,
+  "input_sha256": "c3a90ed862fcf6bed566227056877ba60689e93254a2c16157f668260fad7496",
+  "seed": 20261023,
+  "model_source_unchanged": true,
+  "clinical_records_used": false
+}

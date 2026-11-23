@@ -1,0 +1,4 @@
+group,N,L,M,K,tasks,result,max_abs_BIC_vs_R
+CPU数值参照,50/500,1177/11752/11766,1/2,2,13,conv=1; ARI_R=1,0.0007058016308292281
+模拟候选,300,3511–3541,4,2–4/2–5,30,conv=1; 9/9 selected generating K; selected ARI=1,
+非线性协议,60/50/500,300/1177/11766,2,1–3,12,conv=1; all raw-row audits pass,

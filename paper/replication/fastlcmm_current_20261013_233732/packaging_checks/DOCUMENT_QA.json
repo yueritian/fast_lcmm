@@ -1,0 +1,33 @@
+{
+  "source_sha256": "bf01def335680f957a0231717d03da74ddd22f890b1014cf06fb4343011b0528",
+  "docx_sha256": "e8202da4289b8b7d28c665369c51d290567e5b3fedceba5de6f2fe55d735d2cf",
+  "images": 6,
+  "tables": 9,
+  "references": 29,
+  "native_math_objects": 43,
+  "rendered_pages": 19,
+  "render_visual_QA": "passed all19 page images",
+  "visually_inspected_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "layout_defects_unresolved": 0,
+  "new_R_or_model_jobs": 0
+}

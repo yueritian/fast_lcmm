@@ -9,7 +9,10 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "src"))
 
-from fast_lcmm import multlcmm_likelihood_diagnostic, multlcmm_result_from_r_parameters
+from fast_lcmm._multlcmm import (
+    multlcmm_likelihood_diagnostic,
+    multlcmm_result_from_r_parameters,
+)
 
 
 CASES = {

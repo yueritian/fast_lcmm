@@ -1,0 +1,25 @@
+{
+  "current_source_exactly_matches_latest_validated_source": true,
+  "current_modules": 20,
+  "all_python_sources_parse": true,
+  "csv_files_checked": 90,
+  "no_clinical_data_or_states": true,
+  "model_fits_executed_during_packaging": 0,
+  "R_jobs_executed_during_packaging": 0,
+  "package_control_checks": {
+    "tests": 20,
+    "passed": 20,
+    "failures": 0
+  },
+  "fresh_device_complete_replication": false,
+  "raw_reconstruction_complete": false,
+  "English_submission_form_complete": false,
+  "current_environment_preflight": "passed for fitting; optional DuckDB absent in the fitting environment",
+  "raw_pipeline_entry": "help/import passed on Python3.13.9 with DuckDB1.5.5; all15 rule modules present",
+  "reproduced_aggregate_figures": 6,
+  "figure_pngs_identical": true,
+  "document_pages_visually_verified": 19,
+  "complete_numeric_fresh_device_replication": false,
+  "R_optin_reference_program_included": true,
+  "R_reference_executed": false
+}

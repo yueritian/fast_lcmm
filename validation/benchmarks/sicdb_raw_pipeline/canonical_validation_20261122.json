@@ -1,0 +1,248 @@
+{
+  "files": {
+    "fastlcmm_primary_0_72h_min12.parquet": {
+      "N": 6017,
+      "L": 237249,
+      "M": 4,
+      "min_hours": 12,
+      "max_hours": 72,
+      "unique_ID_Time": true,
+      "finite": true,
+      "Time_in_0_72": true,
+      "Time_integer": true,
+      "ID_Time_sha256": "7f920d6468e02bbc01c4e212f00cd6ad966932c1803418bb571240ad0ec10899",
+      "numeric_sha256": "edeeb6ab63fe62f6d3d47da53bd2d6444e22cd8ee845b85eb230c523b1588ff4",
+      "scale": {
+        "log_lactate": {
+          "mean": 1.0565587370513339,
+          "sd_ddof1": 0.5472088372219392
+        },
+        "log_creatinine": {
+          "mean": 0.10892348520816364,
+          "sd_ddof1": 0.49613896419831177
+        },
+        "neg_platelets": {
+          "mean": -165.63348043616622,
+          "sd_ddof1": 86.42741364493331
+        },
+        "neg_pf_ratio": {
+          "mean": -188.87009638261424,
+          "sd_ddof1": 92.19546074159396
+        }
+      },
+      "sha256": "3a57550a71e082d73adb2ac82f2cda86d2272043061a0fbbfa1be6c992b8c479",
+      "frozen_contract_pass": true,
+      "reference_file_hash_recomputed_this_run": false
+    },
+    "reference_subset_n50.csv": {
+      "N": 50,
+      "L": 1872,
+      "M": 4,
+      "min_hours": 24,
+      "max_hours": 72,
+      "unique_ID_Time": true,
+      "finite": true,
+      "Time_in_0_72": true,
+      "Time_integer": true,
+      "ID_Time_sha256": "f170d01c3752446a4e88a43a6bb3025647355113829ec685515a4a7abfaa159a",
+      "numeric_sha256": "a2b9e17a528557b9003b4e0fc02f0778d8d2bc9639b9bdbd1c0ae7e8c134ac86",
+      "scale": {
+        "log_lactate": {
+          "mean": 1.1100382427521711,
+          "sd_ddof1": 0.6226914541105256
+        },
+        "log_creatinine": {
+          "mean": 0.12276978166140244,
+          "sd_ddof1": 0.6390983454048215
+        },
+        "neg_platelets": {
+          "mean": -162.9241452991453,
+          "sd_ddof1": 94.70919012474293
+        },
+        "neg_pf_ratio": {
+          "mean": -202.62453557280955,
+          "sd_ddof1": 97.66569829961956
+        }
+      },
+      "sha256": "bb0cde2a726a7af0ff20ded84c6998ed7aaa841a9021ddc54853bf5268b3085f",
+      "frozen_contract_pass": true,
+      "reference_file_hash_recomputed_this_run": false
+    },
+    "reference_subset_n300.csv": {
+      "N": 300,
+      "L": 11433,
+      "M": 4,
+      "min_hours": 12,
+      "max_hours": 72,
+      "unique_ID_Time": true,
+      "finite": true,
+      "Time_in_0_72": true,
+      "Time_integer": true,
+      "ID_Time_sha256": "d4eb3deca485abc62ff1d711e42d2693019d6828d67df72042288bc40d1607d2",
+      "numeric_sha256": "6ce933d7c7232d69db21aaa35ce630490ae961cd0aa2970f6e7f16d459732f3d",
+      "scale": {
+        "log_lactate": {
+          "mean": 1.0348258107460457,
+          "sd_ddof1": 0.5491048600434009
+        },
+        "log_creatinine": {
+          "mean": 0.11786030233090734,
+          "sd_ddof1": 0.5278497705213737
+        },
+        "neg_platelets": {
+          "mean": -165.43348202571502,
+          "sd_ddof1": 83.13543781212368
+        },
+        "neg_pf_ratio": {
+          "mean": -185.9927453719705,
+          "sd_ddof1": 89.82298950028405
+        }
+      },
+      "sha256": "d53c260efcf41d1de853b8373fea76e680ea3f801378e669634a7bbb6d7df90e",
+      "frozen_contract_pass": true,
+      "reference_file_hash_recomputed_this_run": false
+    }
+  },
+  "candidate": {
+    "fastlcmm_primary_0_72h_min12.parquet": {
+      "summary": {
+        "N": 6017,
+        "L": 237249,
+        "M": 4,
+        "min_hours": 12,
+        "max_hours": 72,
+        "unique_ID_Time": true,
+        "finite": true,
+        "Time_in_0_72": true,
+        "Time_integer": true,
+        "ID_Time_sha256": "7f920d6468e02bbc01c4e212f00cd6ad966932c1803418bb571240ad0ec10899",
+        "numeric_sha256": "edeeb6ab63fe62f6d3d47da53bd2d6444e22cd8ee845b85eb230c523b1588ff4",
+        "scale": {
+          "log_lactate": {
+            "mean": 1.0565587370513339,
+            "sd_ddof1": 0.5472088372219392
+          },
+          "log_creatinine": {
+            "mean": 0.10892348520816364,
+            "sd_ddof1": 0.49613896419831177
+          },
+          "neg_platelets": {
+            "mean": -165.63348043616622,
+            "sd_ddof1": 86.42741364493331
+          },
+          "neg_pf_ratio": {
+            "mean": -188.87009638261424,
+            "sd_ddof1": 92.19546074159396
+          }
+        }
+      },
+      "comparison": {
+        "same_shape": true,
+        "same_ID_Time": true,
+        "values_close": true,
+        "values_exact": true,
+        "atol": 0.0,
+        "rtol": 0.0,
+        "canonical_numeric_sha256_match": true,
+        "method": "canonical numeric fingerprint; no paired reference rows read"
+      },
+      "sha256": "4d50fe8b8f68a4498ffee7d1e5788c53b321fa9bcfb6c564b45566ea306ca377"
+    },
+    "reference_subset_n50.csv": {
+      "summary": {
+        "N": 50,
+        "L": 1872,
+        "M": 4,
+        "min_hours": 24,
+        "max_hours": 72,
+        "unique_ID_Time": true,
+        "finite": true,
+        "Time_in_0_72": true,
+        "Time_integer": true,
+        "ID_Time_sha256": "f170d01c3752446a4e88a43a6bb3025647355113829ec685515a4a7abfaa159a",
+        "numeric_sha256": "a2b9e17a528557b9003b4e0fc02f0778d8d2bc9639b9bdbd1c0ae7e8c134ac86",
+        "scale": {
+          "log_lactate": {
+            "mean": 1.1100382427521711,
+            "sd_ddof1": 0.6226914541105256
+          },
+          "log_creatinine": {
+            "mean": 0.12276978166140244,
+            "sd_ddof1": 0.6390983454048215
+          },
+          "neg_platelets": {
+            "mean": -162.9241452991453,
+            "sd_ddof1": 94.70919012474293
+          },
+          "neg_pf_ratio": {
+            "mean": -202.62453557280955,
+            "sd_ddof1": 97.66569829961956
+          }
+        }
+      },
+      "comparison": {
+        "same_shape": true,
+        "same_ID_Time": true,
+        "values_close": true,
+        "values_exact": true,
+        "atol": 0.0,
+        "rtol": 0.0,
+        "canonical_numeric_sha256_match": true,
+        "method": "canonical numeric fingerprint; no paired reference rows read"
+      },
+      "sha256": "e58e96a00f885dccc27bc5ed926673a0de1156dac1777c0c91c05b21cf7ae57a"
+    },
+    "reference_subset_n300.csv": {
+      "summary": {
+        "N": 300,
+        "L": 11433,
+        "M": 4,
+        "min_hours": 12,
+        "max_hours": 72,
+        "unique_ID_Time": true,
+        "finite": true,
+        "Time_in_0_72": true,
+        "Time_integer": true,
+        "ID_Time_sha256": "d4eb3deca485abc62ff1d711e42d2693019d6828d67df72042288bc40d1607d2",
+        "numeric_sha256": "6ce933d7c7232d69db21aaa35ce630490ae961cd0aa2970f6e7f16d459732f3d",
+        "scale": {
+          "log_lactate": {
+            "mean": 1.0348258107460457,
+            "sd_ddof1": 0.5491048600434009
+          },
+          "log_creatinine": {
+            "mean": 0.11786030233090734,
+            "sd_ddof1": 0.5278497705213737
+          },
+          "neg_platelets": {
+            "mean": -165.43348202571502,
+            "sd_ddof1": 83.13543781212368
+          },
+          "neg_pf_ratio": {
+            "mean": -185.9927453719705,
+            "sd_ddof1": 89.82298950028405
+          }
+        }
+      },
+      "comparison": {
+        "same_shape": true,
+        "same_ID_Time": true,
+        "values_close": true,
+        "values_exact": true,
+        "atol": 0.0,
+        "rtol": 0.0,
+        "canonical_numeric_sha256_match": true,
+        "method": "canonical numeric fingerprint; no paired reference rows read"
+      },
+      "sha256": "7d0fd03e9da799bc644963452710639a33fdf59f8e8e4a5cae108485ba9b0f3f"
+    }
+  },
+  "patient_rows_exported": false,
+  "subset_rule_evidence": {},
+  "verification_method": "published_sorted_little_endian_float64_SHA256",
+  "reference_files_read": false,
+  "contract_sha256": "92ff684f2c15d94afdf7e45be8417e65dbb763443e67a845dbc49b8f49da1fbf",
+  "descriptor_sha256": "db0cb77777f959b747822d8a1655e5ce6f98f91ec43e4a25a98ba1875dd45ec4",
+  "all_frozen_contracts_pass": true,
+  "candidate_matches_all_computational_inputs": true
+}

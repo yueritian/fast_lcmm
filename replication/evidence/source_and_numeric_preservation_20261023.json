@@ -1,0 +1,185 @@
+{
+  "pass_": true,
+  "model_modules": {
+    "src/fast_lcmm/__init__.py": {
+      "expected": "3ad094847564caa8fb8e088ac0afc3397d962e325a332e1a446fdf720af95c12",
+      "actual": "3ad094847564caa8fb8e088ac0afc3397d962e325a332e1a446fdf720af95c12",
+      "pass_": true
+    },
+    "src/fast_lcmm/_beta_optimizer.py": {
+      "expected": "df60f690382be2487f9dc312815440f92d77c77a2a11bfb4a91ca5688c661e23",
+      "actual": "df60f690382be2487f9dc312815440f92d77c77a2a11bfb4a91ca5688c661e23",
+      "pass_": true
+    },
+    "src/fast_lcmm/_check.py": {
+      "expected": "920215ac8e8e61cbb146b12ef61d37bd340e3281f329c1fd53c61bfe0c1a1af8",
+      "actual": "920215ac8e8e61cbb146b12ef61d37bd340e3281f329c1fd53c61bfe0c1a1af8",
+      "pass_": true
+    },
+    "src/fast_lcmm/_core.py": {
+      "expected": "e15120ea2d86e1d35c677d56d70a3b0647ec3fa7e8d4969116e101fbe99e5837",
+      "actual": "e15120ea2d86e1d35c677d56d70a3b0647ec3fa7e8d4969116e101fbe99e5837",
+      "pass_": true
+    },
+    "src/fast_lcmm/_data.py": {
+      "expected": "27149f2074e185289086e245a18a747208fefc6004cf9050dce12d2698b10e99",
+      "actual": "27149f2074e185289086e245a18a747208fefc6004cf9050dce12d2698b10e99",
+      "pass_": true
+    },
+    "src/fast_lcmm/_fit.py": {
+      "expected": "aa315c9591e0ae62af8f4735e565ea54265a6598248e22129581b36aedbdd362",
+      "actual": "aa315c9591e0ae62af8f4735e565ea54265a6598248e22129581b36aedbdd362",
+      "pass_": true
+    },
+    "src/fast_lcmm/_inference.py": {
+      "expected": "5121c947945ed9068def61b996e5b8b33bd405ba9f2b164321d5f39196e14893",
+      "actual": "5121c947945ed9068def61b996e5b8b33bd405ba9f2b164321d5f39196e14893",
+      "pass_": true
+    },
+    "src/fast_lcmm/_lcmm.py": {
+      "expected": "2c8b58b74d6c2520be9f05f4dea814060590ebdc990d6cfa867dcc266eb4c05b",
+      "actual": "2c8b58b74d6c2520be9f05f4dea814060590ebdc990d6cfa867dcc266eb4c05b",
+      "pass_": true
+    },
+    "src/fast_lcmm/_link.py": {
+      "expected": "ff4042ea91673d8b6161a12e31c71f9e45de2e7aabfa8b9e5bcf710358778072",
+      "actual": "ff4042ea91673d8b6161a12e31c71f9e45de2e7aabfa8b9e5bcf710358778072",
+      "pass_": true
+    },
+    "src/fast_lcmm/_modes.py": {
+      "expected": "ee6511f9679a8c9ad7d00523d8c957dbd0c7e259a09a3f806ba2ba0affceb7cd",
+      "actual": "ee6511f9679a8c9ad7d00523d8c957dbd0c7e259a09a3f806ba2ba0affceb7cd",
+      "pass_": true
+    },
+    "src/fast_lcmm/_multlcmm.py": {
+      "expected": "504f73b8bf49309d8624535fffaea0f580cd8ed365250e8e8b78e195c6f0edc0",
+      "actual": "504f73b8bf49309d8624535fffaea0f580cd8ed365250e8e8b78e195c6f0edc0",
+      "pass_": true
+    },
+    "src/fast_lcmm/_postfit.py": {
+      "expected": "23213aefbf52a596432b2c9b1d9dc49c9309dfe36d5b3b7c925919cf96189dde",
+      "actual": "23213aefbf52a596432b2c9b1d9dc49c9309dfe36d5b3b7c925919cf96189dde",
+      "pass_": true
+    },
+    "src/fast_lcmm/_result.py": {
+      "expected": "ffe4cea079ad185330e3341affb8e889812b8bc194ef76b5d845de1223741063",
+      "actual": "ffe4cea079ad185330e3341affb8e889812b8bc194ef76b5d845de1223741063",
+      "pass_": true
+    },
+    "src/fast_lcmm/_selection.py": {
+      "expected": "b17c12e46be87ecd65eb4f3d45c1602411b34cbd97afb3a46b40078333141b8a",
+      "actual": "b17c12e46be87ecd65eb4f3d45c1602411b34cbd97afb3a46b40078333141b8a",
+      "pass_": true
+    },
+    "src/fast_lcmm/_spec.py": {
+      "expected": "89c8757d54dbce9796fac32505ee2a1a8638e4ef29c8e57bb051ee246b02a4b7",
+      "actual": "89c8757d54dbce9796fac32505ee2a1a8638e4ef29c8e57bb051ee246b02a4b7",
+      "pass_": true
+    },
+    "src/fast_lcmm/_spline.py": {
+      "expected": "816f23d5e9bbcf89be7ed64ba647628e63c282356706c07f905c755b24edd931",
+      "actual": "816f23d5e9bbcf89be7ed64ba647628e63c282356706c07f905c755b24edd931",
+      "pass_": true
+    },
+    "src/fast_lcmm/_starts.py": {
+      "expected": "aaa5949c708b60a3acf40ea640920a3114ff64e56cbdcae8883b77201f606df0",
+      "actual": "aaa5949c708b60a3acf40ea640920a3114ff64e56cbdcae8883b77201f606df0",
+      "pass_": true
+    },
+    "src/fast_lcmm/_state.py": {
+      "expected": "5d89978a12a95a09839eaa3492201de4510bb6ddb2791a306f299325bec53d82",
+      "actual": "5d89978a12a95a09839eaa3492201de4510bb6ddb2791a306f299325bec53d82",
+      "pass_": true
+    },
+    "src/fast_lcmm/_stationarity.py": {
+      "expected": "5463d6ce4043e151e827235abafe086f67ed11c53e3e8bfd7ea9bbedd2f951a2",
+      "actual": "5463d6ce4043e151e827235abafe086f67ed11c53e3e8bfd7ea9bbedd2f951a2",
+      "pass_": true
+    },
+    "src/fast_lcmm/api.py": {
+      "expected": "3af21511d8f7cbfa6e6abbec8c6fc7c1b2153109c0e66e4bd59b3095e2e9b82e",
+      "actual": "3af21511d8f7cbfa6e6abbec8c6fc7c1b2153109c0e66e4bd59b3095e2e9b82e",
+      "pass_": true
+    }
+  },
+  "original_numeric_csv": [
+    {
+      "path": "paper/tables/validation_20261013/beta_reference_diagnostic.csv",
+      "expected": "e0db565b8c32fde639ccc261c876667bc4d7eadde4b640971494dc33cff186a2",
+      "actual": "e0db565b8c32fde639ccc261c876667bc4d7eadde4b640971494dc33cff186a2",
+      "pass_": true
+    },
+    {
+      "path": "paper/tables/validation_20261013/current_end_to_end.csv",
+      "expected": "fab04e93ac124b415316cab55adbff09fb6d6de3d57f98fecba4c4cc98f13013",
+      "actual": "fab04e93ac124b415316cab55adbff09fb6d6de3d57f98fecba4c4cc98f13013",
+      "pass_": true
+    },
+    {
+      "path": "paper/tables/validation_20261013/full_hourly_current.csv",
+      "expected": "3af095ae9b8e52881d5e939c93b6c051b73b5bf0e7dedba763b6391334001b0a",
+      "actual": "3af095ae9b8e52881d5e939c93b6c051b73b5bf0e7dedba763b6391334001b0a",
+      "pass_": true
+    },
+    {
+      "path": "paper/tables/validation_20261013/historical_table1_continuous_R_reference.csv",
+      "expected": "6227c08fbf0e25ebde066458c371f51ba3f71d82d9231b76979da63c9fa470cc",
+      "actual": "6227c08fbf0e25ebde066458c371f51ba3f71d82d9231b76979da63c9fa470cc",
+      "pass_": true
+    },
+    {
+      "path": "paper/tables/validation_20261013/historical_table5_device_pairs.csv",
+      "expected": "128783f58a3d747e571d77e667d9b805aa32ca9ef674823157ebffa7734e3886",
+      "actual": "128783f58a3d747e571d77e667d9b805aa32ca9ef674823157ebffa7734e3886",
+      "pass_": true
+    },
+    {
+      "path": "paper/tables/validation_20261013/historical_table6_fixed_kernel.csv",
+      "expected": "22a19428bb25836792ed28017dabf0e750724028a378529d841be9c355e98973",
+      "actual": "22a19428bb25836792ed28017dabf0e750724028a378529d841be9c355e98973",
+      "pass_": true
+    },
+    {
+      "path": "paper/tables/validation_20261013/historical_table7_full_device_search.csv",
+      "expected": "2d72cc1e4f216e16f74fb5fd9e885fe74942b6be737b924dd5d543d8dcec604f",
+      "actual": "2d72cc1e4f216e16f74fb5fd9e885fe74942b6be737b924dd5d543d8dcec604f",
+      "pass_": true
+    },
+    {
+      "path": "paper/tables/validation_20261013/historical_table8_integrated_API.csv",
+      "expected": "e2718df94e68f355908b96c6f10aef7e31e9f967bef9895ae76f3668286611dc",
+      "actual": "e2718df94e68f355908b96c6f10aef7e31e9f967bef9895ae76f3668286611dc",
+      "pass_": true
+    },
+    {
+      "path": "paper/tables/validation_20261013/historical_table9_contemporaneous_R.csv",
+      "expected": "fc998d67a2c1c5822dfb526e558fcbcc39b17111c13b3ea4e41913b45137ea6c",
+      "actual": "fc998d67a2c1c5822dfb526e558fcbcc39b17111c13b3ea4e41913b45137ea6c",
+      "pass_": true
+    },
+    {
+      "path": "paper/tables/validation_20261013/search_controls.csv",
+      "expected": "5fc08faf66940bbe964fca22cd467e22977bb8dfb18fec18751ef5a6de6058a1",
+      "actual": "5fc08faf66940bbe964fca22cd467e22977bb8dfb18fec18751ef5a6de6058a1",
+      "pass_": true
+    },
+    {
+      "path": "paper/tables/validation_20261013/simulation_all30.csv",
+      "expected": "27ecfddc05e3965cc5bfc09edb0c4601846b70b3ca403bc83ea02c907507b6da",
+      "actual": "27ecfddc05e3965cc5bfc09edb0c4601846b70b3ca403bc83ea02c907507b6da",
+      "pass_": true
+    },
+    {
+      "path": "paper/tables/validation_20261013/simulation_selected9.csv",
+      "expected": "41ae6fa7c3b48e6ac5663b9b9d168dda1d38479792d9d56407b893f55202c3cf",
+      "actual": "41ae6fa7c3b48e6ac5663b9b9d168dda1d38479792d9d56407b893f55202c3cf",
+      "pass_": true
+    },
+    {
+      "path": "paper/tables/validation_20261013/small_real_R_endpoints.csv",
+      "expected": "46aa11d24845390ce2623c84abbd1c57f58326936e508b805acb29e5bd437f97",
+      "actual": "46aa11d24845390ce2623c84abbd1c57f58326936e508b805acb29e5bd437f97",
+      "pass_": true
+    }
+  ]
+}

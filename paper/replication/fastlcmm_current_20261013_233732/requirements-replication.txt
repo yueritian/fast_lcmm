@@ -1,0 +1,4 @@
+-e .
+psutil==7.2.2
+pyarrow==22.0.0
+duckdb==1.5.5

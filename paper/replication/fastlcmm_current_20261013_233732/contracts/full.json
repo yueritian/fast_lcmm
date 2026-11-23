@@ -1,0 +1,33 @@
+{
+  "input_sha256": "3a57550a71e082d73adb2ac82f2cda86d2272043061a0fbbfa1be6c992b8c479",
+  "formula": "log_lactate + log_creatinine + neg_platelets + neg_pf_ratio ~ Time01 + I(Time01^2)",
+  "markers": [
+    "log_lactate",
+    "log_creatinine",
+    "neg_platelets",
+    "neg_pf_ratio"
+  ],
+  "scale": {
+    "log_lactate": {
+      "mean": 1.056558737051334,
+      "sd": 0.547208837221939
+    },
+    "log_creatinine": {
+      "mean": 0.10892348520816365,
+      "sd": 0.4961389641983118
+    },
+    "neg_platelets": {
+      "mean": -165.63348043616622,
+      "sd": 86.42741364493331
+    },
+    "neg_pf_ratio": {
+      "mean": -188.87009638261424,
+      "sd": 92.19546074159398
+    }
+  },
+  "time_divisor": 72,
+  "subjects": 6017,
+  "rows": 237249,
+  "input": "LOCAL_AUTHORIZED_INPUT_REQUIRED",
+  "frozen_filename": "fastlcmm_primary_0_72h_min12.parquet"
+}

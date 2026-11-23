@@ -1,10 +1,16 @@
-"""Smoke tests for the refactored public API."""
+"""Smoke tests for the public API."""
+
+from pathlib import Path
+import tomllib
 
 
 def test_public_single_outcome_api_imports():
     import fast_lcmm
 
-    assert fast_lcmm.__version__ == "1.0.0"
+    metadata = tomllib.loads(
+        (Path(__file__).parents[1] / "pyproject.toml").read_text(encoding="utf-8")
+    )
+    assert fast_lcmm.__version__ == metadata["project"]["version"]
     assert callable(fast_lcmm.hlme)
     assert callable(fast_lcmm.lcmm)
     assert callable(fast_lcmm.multlcmm)

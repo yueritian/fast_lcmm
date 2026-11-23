@@ -1,16 +1,13 @@
-"""GPU-accelerated single-outcome latent class mixed models.
+"""GPU-accelerated latent class mixed models for longitudinal data.
 
-The stable scope exposes single-outcome ``hlme``/``lcmm`` and continuous common-latent-process ``multlcmm`` workflows.
-Joint models are future modules and are intentionally not exported in this refactor stage.
+The public API exposes single-outcome ``hlme``/``lcmm`` and supported
+common-latent-process ``multlcmm`` workflows.
 """
 
 from ._fit import hlme, hlme_spline
 from ._lcmm import lcmm
 from ._multlcmm import (
     multlcmm,
-    multlcmm_likelihood_diagnostic,
-    multlcmm_result_from_fast_parameters,
-    multlcmm_result_from_r_parameters,
     FastMultLCMMResult,
 )
 from ._result import FastLCMMResult
@@ -33,16 +30,15 @@ from ._postfit import (
 from ._data import load_data_hlme, load_paquid, simulate_lcmm
 from ._check import are_you_ok
 
-__version__ = "1.0.0"
+__version__ = "1.1.1.dev1"
 
 __all__ = [
+    "FitWarning",
+    "FitError",
     "hlme",
     "hlme_spline",
     "lcmm",
     "multlcmm",
-    "multlcmm_likelihood_diagnostic",
-    "multlcmm_result_from_fast_parameters",
-    "multlcmm_result_from_r_parameters",
     "FastMultLCMMResult",
     "FastLCMMResult",
     "summarytable",
@@ -65,3 +61,5 @@ __all__ = [
     "are_you_ok",
 ]
 
+
+from ._selection import FitWarning, FitError

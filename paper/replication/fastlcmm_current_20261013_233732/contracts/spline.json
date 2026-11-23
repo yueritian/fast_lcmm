@@ -1,0 +1,29 @@
+{
+  "input_sha256": "05dbfa0b2b2a29874802f9455acde8eb250ca1fca7ffbeb48c9693096ef10c56",
+  "formula": "Y_cont1 + Y_spline ~ Time + I(Time^2)",
+  "markers": [
+    "Y_cont1",
+    "Y_spline"
+  ],
+  "scale": {
+    "Y_cont1": {
+      "mean": 0.0,
+      "sd": 1.0
+    },
+    "Y_spline": {
+      "mean": 0.0,
+      "sd": 1.0
+    }
+  },
+  "time_divisor": 1.0,
+  "subjects": 500,
+  "rows": 11766,
+  "links": [
+    "linear",
+    "splines"
+  ],
+  "intnodes": 5,
+  "node_type": "quant",
+  "epsY": 0.5,
+  "input": "public_current/spline/input.csv"
+}

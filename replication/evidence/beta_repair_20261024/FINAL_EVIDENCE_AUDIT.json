@@ -1,0 +1,588 @@
+{
+  "all_pass": true,
+  "cases": [
+    {
+      "case": "beta_difficult_K1",
+      "path": "C:\\FastLCMM_fix_20261024\\repair_results\\38_final_K1_cpu\\beta_difficult_K1",
+      "BIC": 5241.97633373772,
+      "reference_BIC": 5241.9763199227145,
+      "BIC_absolute_difference": 1.3815005331707653e-05,
+      "loglik": -2601.428051841719,
+      "conv": 1,
+      "score": 7.708242947046529e-06,
+      "normalized_min_information": 3.2658153291589367e-10,
+      "independent_audit_pass": true,
+      "fit_seconds": 70.63195419998374,
+      "canonical_parameter_sha256": "a8eaacacdf63b414624add917c3750375a3dad26daff4d1965552eb3e3dcd740",
+      "matching_internal_certificates": 1,
+      "selected_source_rep": 1,
+      "matched_certificate_details": [
+        {
+          "source_rep": 1,
+          "preceding_optimizer_error": "",
+          "precision_recovered_optimizer_error": false,
+          "canonical_information": {
+            "positive_information": true,
+            "scaled_min_information_eigenvalue": 3.2658153291589367e-10,
+            "scaled_max_information_eigenvalue": 3.751835673508762,
+            "information_threshold": 1e-10,
+            "information_coordinates": "canonical",
+            "canonical_parameter_sha256": "a8eaacacdf63b414624add917c3750375a3dad26daff4d1965552eb3e3dcd740",
+            "free_parameters": 10,
+            "curvature_damping": 0.0
+          }
+        }
+      ],
+      "fit_sha256": "d734be6d5bee4aae222ed591dfaf41b550149a2db87af5845d5f56bd88196651",
+      "input_sha256": "21d50cfe61390c2b19e58b49f960aae4857df4df2b2c6b0d0a37d26f72900eff",
+      "comparison": null,
+      "modes_audit": null
+    },
+    {
+      "case": "beta_difficult_single_K2",
+      "path": "C:\\FastLCMM_fix_20261024\\repair_results\\40_final_beta_dependents_cpu\\beta_difficult_single_K2",
+      "BIC": 4976.289520906801,
+      "reference_BIC": 4976.289532912936,
+      "BIC_absolute_difference": 1.2006134966213722e-05,
+      "loglik": -2460.7605994154037,
+      "conv": 1,
+      "score": 4.881810582446633e-06,
+      "normalized_min_information": 1.472511147283103e-10,
+      "independent_audit_pass": true,
+      "fit_seconds": 198.21448530000634,
+      "canonical_parameter_sha256": "ee516275dedca3ac4d119987396d12b261ffefb347581874ae5f494f6dd958bd",
+      "matching_internal_certificates": 1,
+      "selected_source_rep": 2,
+      "matched_certificate_details": [
+        {
+          "source_rep": 2,
+          "preceding_optimizer_error": "Incomplete beta requires finite positive shapes and an interior argument",
+          "precision_recovered_optimizer_error": true,
+          "canonical_information": {
+            "positive_information": true,
+            "scaled_min_information_eigenvalue": 1.472511147283103e-10,
+            "scaled_max_information_eigenvalue": 4.2985511197146735,
+            "information_threshold": 1e-10,
+            "information_coordinates": "canonical",
+            "canonical_parameter_sha256": "ee516275dedca3ac4d119987396d12b261ffefb347581874ae5f494f6dd958bd",
+            "free_parameters": 14,
+            "curvature_damping": 0.0
+          }
+        }
+      ],
+      "fit_sha256": "f0a79beaf9db04d7e7af5bdf2f00c3aa1af03af214da26f07eaf6f55484d6648",
+      "input_sha256": "21d50cfe61390c2b19e58b49f960aae4857df4df2b2c6b0d0a37d26f72900eff",
+      "comparison": null,
+      "modes_audit": null
+    },
+    {
+      "case": "beta_difficult_mode_K2",
+      "path": "C:\\FastLCMM_fix_20261024\\repair_results\\40_final_beta_dependents_cpu\\beta_difficult_mode_K2",
+      "BIC": 4976.289520906801,
+      "reference_BIC": 4976.289532912936,
+      "BIC_absolute_difference": 1.2006134966213722e-05,
+      "loglik": -2460.7605994154037,
+      "conv": 1,
+      "score": 4.881810582446633e-06,
+      "normalized_min_information": 1.472511147283103e-10,
+      "independent_audit_pass": true,
+      "fit_seconds": 190.4755439000437,
+      "canonical_parameter_sha256": "ee516275dedca3ac4d119987396d12b261ffefb347581874ae5f494f6dd958bd",
+      "matching_internal_certificates": 1,
+      "selected_source_rep": 2,
+      "matched_certificate_details": [
+        {
+          "source_rep": 2,
+          "preceding_optimizer_error": "Incomplete beta requires finite positive shapes and an interior argument",
+          "precision_recovered_optimizer_error": true,
+          "canonical_information": {
+            "positive_information": true,
+            "scaled_min_information_eigenvalue": 1.472511147283103e-10,
+            "scaled_max_information_eigenvalue": 4.2985511197146735,
+            "information_threshold": 1e-10,
+            "information_coordinates": "canonical",
+            "canonical_parameter_sha256": "ee516275dedca3ac4d119987396d12b261ffefb347581874ae5f494f6dd958bd",
+            "free_parameters": 14,
+            "curvature_damping": 0.0
+          }
+        }
+      ],
+      "fit_sha256": "ed5824d3fd4f8fe71cb8a7eae20925110d04face69beac8e466a0038b9da64ad",
+      "input_sha256": "21d50cfe61390c2b19e58b49f960aae4857df4df2b2c6b0d0a37d26f72900eff",
+      "comparison": {
+        "reference_case": "C:\\FastLCMM_fix_20261024\\repair_results\\40_final_beta_dependents_cpu\\beta_difficult_single_K2",
+        "delta_BIC": 0.0,
+        "delta_loglik": 0.0,
+        "ARI": 1.0,
+        "same_initialization_result": true,
+        "same_fit_controls": true,
+        "reference_search_branches": 1,
+        "current_search_branches": 2,
+        "controlled_same_start_required": true
+      },
+      "modes_audit": {
+        "audit_pass": true,
+        "retained_count": 0,
+        "modes": [],
+        "full_original_row_objective": true,
+        "optimizer_or_precision_called": false,
+        "R_execution": false
+      }
+    },
+    {
+      "case": "beta_difficult_mode_K3",
+      "path": "C:\\FastLCMM_fix_20261024\\repair_results\\40_final_beta_dependents_cpu\\beta_difficult_mode_K3",
+      "BIC": 4985.352991644905,
+      "reference_BIC": 4985.353003770975,
+      "BIC_absolute_difference": 1.2126070032536518e-05,
+      "loglik": -2457.4682887735994,
+      "conv": 1,
+      "score": 4.94061305289506e-06,
+      "normalized_min_information": 1.5005491674315812e-10,
+      "independent_audit_pass": true,
+      "fit_seconds": 172.38392030005343,
+      "canonical_parameter_sha256": "66068294c1a7ef64ddcdb68bb2cfd9c70359df3d41b942257b669f200f4c4c4a",
+      "matching_internal_certificates": 1,
+      "selected_source_rep": 4,
+      "matched_certificate_details": [
+        {
+          "source_rep": 4,
+          "preceding_optimizer_error": "",
+          "precision_recovered_optimizer_error": false,
+          "canonical_information": {
+            "positive_information": true,
+            "scaled_min_information_eigenvalue": 1.5005491674315812e-10,
+            "scaled_max_information_eigenvalue": 4.343532357109689,
+            "information_threshold": 1e-10,
+            "information_coordinates": "canonical",
+            "canonical_parameter_sha256": "66068294c1a7ef64ddcdb68bb2cfd9c70359df3d41b942257b669f200f4c4c4a",
+            "free_parameters": 18,
+            "curvature_damping": 0.0
+          }
+        }
+      ],
+      "fit_sha256": "338b4add0b8cf90fb3daedd51ed6f38f92ff50904999eb24201f7b5846ca88ad",
+      "input_sha256": "21d50cfe61390c2b19e58b49f960aae4857df4df2b2c6b0d0a37d26f72900eff",
+      "comparison": null,
+      "modes_audit": {
+        "audit_pass": true,
+        "retained_count": 0,
+        "modes": [],
+        "full_original_row_objective": true,
+        "optimizer_or_precision_called": false,
+        "R_execution": false
+      }
+    },
+    {
+      "case": "beta_control_K1",
+      "path": "C:\\FastLCMM_fix_20261024\\repair_results\\41_final_beta_control_cpu\\beta_control_K1",
+      "BIC": 2505.0484110647617,
+      "reference_BIC": 2505.048411064495,
+      "BIC_absolute_difference": 2.6648194761946797e-10,
+      "loglik": -1232.0524827212703,
+      "conv": 1,
+      "score": 9.607374355844416e-05,
+      "normalized_min_information": 0.002151535716308156,
+      "independent_audit_pass": true,
+      "fit_seconds": 28.415229700040072,
+      "canonical_parameter_sha256": "f434e4d43834afbb9fbfa9b1a66dfa1f9e68a52b8c355c9234bc3c1bfd90963c",
+      "matching_internal_certificates": 1,
+      "selected_source_rep": 1,
+      "matched_certificate_details": [
+        {
+          "source_rep": 1,
+          "preceding_optimizer_error": "",
+          "precision_recovered_optimizer_error": false,
+          "canonical_information": {
+            "positive_information": true,
+            "scaled_min_information_eigenvalue": 0.002151535716308156,
+            "scaled_max_information_eigenvalue": 3.848980791204662,
+            "information_threshold": 1e-10,
+            "information_coordinates": "canonical",
+            "canonical_parameter_sha256": "f434e4d43834afbb9fbfa9b1a66dfa1f9e68a52b8c355c9234bc3c1bfd90963c",
+            "free_parameters": 10,
+            "curvature_damping": 0.0
+          }
+        }
+      ],
+      "fit_sha256": "d8d8c0e44ddf318f84b44b50a5976cc3e65722447d62c8292a143871bdcc2337",
+      "input_sha256": "ff1ce0db0ba1e3f3215cb53098412a4b2b5e3ab32f4c078f89d8fe618324f15e",
+      "comparison": null,
+      "modes_audit": null
+    },
+    {
+      "case": "beta_control_single_K2",
+      "path": "C:\\FastLCMM_fix_20261024\\repair_results\\41_final_beta_control_cpu\\beta_control_single_K2",
+      "BIC": 2518.1409451876198,
+      "reference_BIC": 2518.1409451876425,
+      "BIC_absolute_difference": 2.2737367544323206e-11,
+      "loglik": -1230.4100606582551,
+      "conv": 1,
+      "score": 1.8114405975211412e-08,
+      "normalized_min_information": 0.002048526524487482,
+      "independent_audit_pass": true,
+      "fit_seconds": 161.4353108999785,
+      "canonical_parameter_sha256": "72db558cb198ecf555faf38858d2bd1d8457f54236453c87895c32ff0947f597",
+      "matching_internal_certificates": 1,
+      "selected_source_rep": 2,
+      "matched_certificate_details": [
+        {
+          "source_rep": 2,
+          "preceding_optimizer_error": "",
+          "precision_recovered_optimizer_error": false,
+          "canonical_information": {
+            "positive_information": true,
+            "scaled_min_information_eigenvalue": 0.002048526524487482,
+            "scaled_max_information_eigenvalue": 3.2106030193403425,
+            "information_threshold": 1e-10,
+            "information_coordinates": "canonical",
+            "canonical_parameter_sha256": "72db558cb198ecf555faf38858d2bd1d8457f54236453c87895c32ff0947f597",
+            "free_parameters": 14,
+            "curvature_damping": 0.0
+          }
+        }
+      ],
+      "fit_sha256": "04bc7b0be4ac7b1ca0a34b803a6b783f6105306347d3a55659fcbb8fcb6d8130",
+      "input_sha256": "ff1ce0db0ba1e3f3215cb53098412a4b2b5e3ab32f4c078f89d8fe618324f15e",
+      "comparison": null,
+      "modes_audit": null
+    },
+    {
+      "case": "beta_control_mode_K2",
+      "path": "C:\\FastLCMM_fix_20261024\\repair_results\\41_final_beta_control_cpu\\beta_control_mode_K2",
+      "BIC": 2518.1409451876198,
+      "reference_BIC": 2518.1409451876425,
+      "BIC_absolute_difference": 2.2737367544323206e-11,
+      "loglik": -1230.4100606582551,
+      "conv": 1,
+      "score": 1.8114405975211412e-08,
+      "normalized_min_information": 0.002048526524487482,
+      "independent_audit_pass": true,
+      "fit_seconds": 154.70416600001045,
+      "canonical_parameter_sha256": "72db558cb198ecf555faf38858d2bd1d8457f54236453c87895c32ff0947f597",
+      "matching_internal_certificates": 1,
+      "selected_source_rep": 2,
+      "matched_certificate_details": [
+        {
+          "source_rep": 2,
+          "preceding_optimizer_error": "",
+          "precision_recovered_optimizer_error": false,
+          "canonical_information": {
+            "positive_information": true,
+            "scaled_min_information_eigenvalue": 0.002048526524487482,
+            "scaled_max_information_eigenvalue": 3.2106030193403425,
+            "information_threshold": 1e-10,
+            "information_coordinates": "canonical",
+            "canonical_parameter_sha256": "72db558cb198ecf555faf38858d2bd1d8457f54236453c87895c32ff0947f597",
+            "free_parameters": 14,
+            "curvature_damping": 0.0
+          }
+        }
+      ],
+      "fit_sha256": "272bdddbd2cbaa06caaeb7cf60ac4fda227246881ab2261fb1bb70c4d084b35a",
+      "input_sha256": "ff1ce0db0ba1e3f3215cb53098412a4b2b5e3ab32f4c078f89d8fe618324f15e",
+      "comparison": {
+        "reference_case": "C:\\FastLCMM_fix_20261024\\repair_results\\41_final_beta_control_cpu\\beta_control_single_K2",
+        "delta_BIC": 0.0,
+        "delta_loglik": 0.0,
+        "ARI": 1.0,
+        "same_initialization_result": true,
+        "same_fit_controls": true,
+        "reference_search_branches": 1,
+        "current_search_branches": 2,
+        "controlled_same_start_required": true
+      },
+      "modes_audit": {
+        "audit_pass": true,
+        "retained_count": 1,
+        "modes": [
+          {
+            "audit_pass": true,
+            "loglik": -1230.7850009161848,
+            "max_abs_original_total_score": 9.014775059767999e-08,
+            "min_information_eigenvalue": 0.0019992031911416725,
+            "information_threshold": 1e-10,
+            "information_certificate": {
+              "positive": true,
+              "min_eigenvalue": 0.0019992031911416725,
+              "threshold": 1e-10,
+              "raw_min_eigenvalue": 0.5050931646271284,
+              "raw_max_eigenvalue": 108685.41610195677,
+              "scales": [
+                0.47164865473874257,
+                0.07547897134526489,
+                0.07622719158513831,
+                0.19744232919497381,
+                0.05911491128962039,
+                0.05933516087275509,
+                0.04507084960965503,
+                0.0461880041346475,
+                0.02700693866058698,
+                0.02122422120395041,
+                0.012697218107239122,
+                0.02966820032319993,
+                0.0031505224613842834,
+                0.02121855037160072
+              ],
+              "method": "positive_diagonal_congruence_of_original_information",
+              "ridge": 0.0,
+              "damping": 0.0
+            },
+            "free_parameters": 14,
+            "source_branch": "primary",
+            "state_sha256": "45ca4d8e160337c570b1b53f11d75b0ec2752ba4be31ac456e288f0b13c468e4",
+            "guards": []
+          }
+        ],
+        "full_original_row_objective": true,
+        "optimizer_or_precision_called": false,
+        "R_execution": false
+      }
+    },
+    {
+      "case": "beta_control_mode_K3",
+      "path": "C:\\FastLCMM_fix_20261024\\repair_results\\41_final_beta_control_cpu\\beta_control_mode_K3",
+      "BIC": 2530.5420867045173,
+      "reference_BIC": 2530.542086704517,
+      "BIC_absolute_difference": 4.547473508864641e-13,
+      "loglik": -1228.4219422922597,
+      "conv": 1,
+      "score": 3.977061055593367e-06,
+      "normalized_min_information": 0.0024420866365749876,
+      "independent_audit_pass": true,
+      "fit_seconds": 423.87042689998634,
+      "canonical_parameter_sha256": "792448ee753bfc17f080609299f2b2532cd301753a0c995345fd0da101d2d599",
+      "matching_internal_certificates": 1,
+      "selected_source_rep": 2,
+      "matched_certificate_details": [
+        {
+          "source_rep": 2,
+          "preceding_optimizer_error": "",
+          "precision_recovered_optimizer_error": false,
+          "canonical_information": {
+            "positive_information": true,
+            "scaled_min_information_eigenvalue": 0.0024420866365749876,
+            "scaled_max_information_eigenvalue": 3.2255094128076487,
+            "information_threshold": 1e-10,
+            "information_coordinates": "canonical",
+            "canonical_parameter_sha256": "792448ee753bfc17f080609299f2b2532cd301753a0c995345fd0da101d2d599",
+            "free_parameters": 18,
+            "curvature_damping": 0.0
+          }
+        }
+      ],
+      "fit_sha256": "273a5553bb1716f26fa6c7d38200403ba7246d2b4f1f0ff0b9787cc62a10f608",
+      "input_sha256": "ff1ce0db0ba1e3f3215cb53098412a4b2b5e3ab32f4c078f89d8fe618324f15e",
+      "comparison": null,
+      "modes_audit": {
+        "audit_pass": true,
+        "retained_count": 0,
+        "modes": [],
+        "full_original_row_objective": true,
+        "optimizer_or_precision_called": false,
+        "R_execution": false
+      }
+    }
+  ],
+  "budget_checks": [
+    {
+      "case": "beta_difficult_K1",
+      "source_rep": 1,
+      "lbfgs_rounds": 0,
+      "lbfgs_iterations": 0,
+      "newton_checks": 6,
+      "rounding_steps": 1,
+      "joint_steps": 1
+    },
+    {
+      "case": "beta_difficult_single_K2",
+      "source_rep": 1,
+      "lbfgs_rounds": 1,
+      "lbfgs_iterations": 50,
+      "newton_checks": 4,
+      "rounding_steps": 1,
+      "joint_steps": 1
+    },
+    {
+      "case": "beta_difficult_single_K2",
+      "source_rep": 2,
+      "lbfgs_rounds": 1,
+      "lbfgs_iterations": 50,
+      "newton_checks": 10,
+      "rounding_steps": 1,
+      "joint_steps": 1
+    },
+    {
+      "case": "beta_difficult_single_K2",
+      "source_rep": 5,
+      "lbfgs_rounds": 2,
+      "lbfgs_iterations": 96,
+      "newton_checks": 12,
+      "rounding_steps": 1,
+      "joint_steps": 0
+    },
+    {
+      "case": "beta_difficult_mode_K2",
+      "source_rep": 1,
+      "lbfgs_rounds": 1,
+      "lbfgs_iterations": 50,
+      "newton_checks": 4,
+      "rounding_steps": 1,
+      "joint_steps": 1
+    },
+    {
+      "case": "beta_difficult_mode_K2",
+      "source_rep": 2,
+      "lbfgs_rounds": 1,
+      "lbfgs_iterations": 50,
+      "newton_checks": 10,
+      "rounding_steps": 1,
+      "joint_steps": 1
+    },
+    {
+      "case": "beta_difficult_mode_K2",
+      "source_rep": 5,
+      "lbfgs_rounds": 2,
+      "lbfgs_iterations": 96,
+      "newton_checks": 12,
+      "rounding_steps": 1,
+      "joint_steps": 0
+    },
+    {
+      "case": "beta_difficult_mode_K3",
+      "source_rep": 2,
+      "lbfgs_rounds": 0,
+      "lbfgs_iterations": 0,
+      "newton_checks": 3,
+      "rounding_steps": 1,
+      "joint_steps": 1
+    },
+    {
+      "case": "beta_difficult_mode_K3",
+      "source_rep": 4,
+      "lbfgs_rounds": 0,
+      "lbfgs_iterations": 0,
+      "newton_checks": 3,
+      "rounding_steps": 1,
+      "joint_steps": 1
+    },
+    {
+      "case": "beta_difficult_mode_K3",
+      "source_rep": 5,
+      "lbfgs_rounds": 2,
+      "lbfgs_iterations": 100,
+      "newton_checks": 12,
+      "rounding_steps": 1,
+      "joint_steps": 0
+    },
+    {
+      "case": "beta_control_K1",
+      "source_rep": 1,
+      "lbfgs_rounds": 0,
+      "lbfgs_iterations": 0,
+      "newton_checks": 1,
+      "rounding_steps": 0,
+      "joint_steps": 0
+    },
+    {
+      "case": "beta_control_single_K2",
+      "source_rep": 2,
+      "lbfgs_rounds": 0,
+      "lbfgs_iterations": 0,
+      "newton_checks": 2,
+      "rounding_steps": 0,
+      "joint_steps": 0
+    },
+    {
+      "case": "beta_control_single_K2",
+      "source_rep": 1,
+      "lbfgs_rounds": 0,
+      "lbfgs_iterations": 0,
+      "newton_checks": 2,
+      "rounding_steps": 0,
+      "joint_steps": 0
+    },
+    {
+      "case": "beta_control_single_K2",
+      "source_rep": 5,
+      "lbfgs_rounds": 2,
+      "lbfgs_iterations": 48,
+      "newton_checks": 3,
+      "rounding_steps": 0,
+      "joint_steps": 0
+    },
+    {
+      "case": "beta_control_mode_K2",
+      "source_rep": 2,
+      "lbfgs_rounds": 0,
+      "lbfgs_iterations": 0,
+      "newton_checks": 2,
+      "rounding_steps": 0,
+      "joint_steps": 0
+    },
+    {
+      "case": "beta_control_mode_K2",
+      "source_rep": 1,
+      "lbfgs_rounds": 0,
+      "lbfgs_iterations": 0,
+      "newton_checks": 2,
+      "rounding_steps": 0,
+      "joint_steps": 0
+    },
+    {
+      "case": "beta_control_mode_K2",
+      "source_rep": 5,
+      "lbfgs_rounds": 2,
+      "lbfgs_iterations": 48,
+      "newton_checks": 3,
+      "rounding_steps": 0,
+      "joint_steps": 0
+    },
+    {
+      "case": "beta_control_mode_K3",
+      "source_rep": 4,
+      "lbfgs_rounds": 0,
+      "lbfgs_iterations": 0,
+      "newton_checks": 2,
+      "rounding_steps": 0,
+      "joint_steps": 0
+    },
+    {
+      "case": "beta_control_mode_K3",
+      "source_rep": 2,
+      "lbfgs_rounds": 0,
+      "lbfgs_iterations": 0,
+      "newton_checks": 2,
+      "rounding_steps": 0,
+      "joint_steps": 0
+    },
+    {
+      "case": "beta_control_mode_K3",
+      "source_rep": 3,
+      "lbfgs_rounds": 0,
+      "lbfgs_iterations": 0,
+      "newton_checks": 2,
+      "rounding_steps": 0,
+      "joint_steps": 0
+    }
+  ],
+  "reused_dependency": {
+    "label": "beta_difficult_K1",
+    "source": "C:\\FastLCMM_fix_20261024\\repair_results\\38_final_K1_cpu\\beta_difficult_K1",
+    "fitted_result_sha256": "d734be6d5bee4aae222ed591dfaf41b550149a2db87af5845d5f56bd88196651",
+    "copied_fitted_result_sha256": "d734be6d5bee4aae222ed591dfaf41b550149a2db87af5845d5f56bd88196651",
+    "purpose": "Previously validated repaired K1 supplies the unchanged dependency; no K1 refit."
+  },
+  "preserved_original_bundle_files": 894,
+  "preserved_original_result_files": 3660,
+  "original_code_failures": [],
+  "original_result_failures": [],
+  "changed_bundle_files": [
+    "src/fast_lcmm/_beta_optimizer.py",
+    "src/fast_lcmm/_multlcmm.py"
+  ],
+  "reference_and_independent_auditors_unchanged": true,
+  "R_execution": false,
+  "SICdb_execution": false,
+  "paper_modified": false
+}

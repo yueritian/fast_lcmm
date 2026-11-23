@@ -1,0 +1,18 @@
+{
+  "pngs_identical": {
+    "figure1_workflow": true,
+    "figure2_continuous_reference": true,
+    "figure3_simulation_recovery": true,
+    "figure4_full_hourly": true,
+    "figure5_search_quality": true,
+    "figure6_device_comparison": true
+  },
+  "unpacked_checks": {
+    "current_verify": true,
+    "historical_verify": true,
+    "public_driver_help": true,
+    "simulation_worker_help": true
+  },
+  "model_fits": 0,
+  "R_jobs": 0
+}

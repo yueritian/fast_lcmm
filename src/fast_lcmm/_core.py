@@ -96,6 +96,25 @@ class FastLCMM(nn.Module):
 
     # Internal implementation note
 
+    def _latent_beta(self) -> torch.Tensor:
+        return self.beta
+
+    def numerical_guard_reasons(self):
+        """A clipped coordinate must not certify unconstrained stationarity."""
+        reasons = []
+        with torch.no_grad():
+            if self.chol_D.requires_grad:
+                diagonal = self.chol_D[0] if self.idiag or self.q == 1 else self.chol_D[0, [0, 2]]
+                if bool((diagonal.abs() >= 8).any()): reasons.append('random_scale_guard')
+                if self.q == 2 and not self.idiag and bool(self.chol_D[0, 1].abs() >= 20):
+                    reasons.append('random_covariance_guard')
+            if self.log_nwg is not None and self.log_nwg.requires_grad and bool((self.log_nwg.abs() >= 8).any()):
+                reasons.append('class_variance_guard')
+            if self.cor and bool(self.log_cor_sigma.abs() >= 8): reasons.append('correlation_scale_guard')
+            if self.n_classmb == 0 and self.K > 1 and bool((self.pi_logits.softmax(0) <= 1e-10).any()):
+                reasons.append('class_prior_floor')
+        return reasons
+
     def _sigma2(self, k: int) -> torch.Tensor:
         """Common residual variance sigma^2, matching R hlme."""
         return torch.exp(self.log_sigma[0]) ** 2
@@ -297,7 +316,7 @@ class FastLCMM(nn.Module):
         # Log-likelihood calculation
         ll_list = []
         for k in range(self.K):
-            resid = y - X @ self.beta[k]                  # [N_obs]
+            resid = y - X @ self._latent_beta()[k]        # [N_obs]
             if self.cor is not None:
                 ct = time_obs if cor_time_obs is None else cor_time_obs
                 ll_k = self._ll_subject_cor(
@@ -334,7 +353,7 @@ class FastLCMM(nn.Module):
 
         ll_list = []
         for k in range(self.K):
-            resid = y - X @ self.beta[k]
+            resid = y - X @ self._latent_beta()[k]
             if self.cor is not None:
                 ct = time_obs if cor_time_obs is None else cor_time_obs
                 ll_k = self._ll_subject_cor(

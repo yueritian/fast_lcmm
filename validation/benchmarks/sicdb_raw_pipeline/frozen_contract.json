@@ -1,0 +1,12 @@
+{
+  "dataset_version": "1.0.8",
+  "markers": ["log_lactate", "log_creatinine", "neg_platelets", "neg_pf_ratio"],
+  "files": {
+    "fastlcmm_primary_0_72h_min12.parquet": {"sha256": "3a57550a71e082d73adb2ac82f2cda86d2272043061a0fbbfa1be6c992b8c479", "N": 6017, "L": 237249, "M": 4},
+    "reference_subset_n50.csv": {"sha256": "bb0cde2a726a7af0ff20ded84c6998ed7aaa841a9021ddc54853bf5268b3085f", "N": 50, "L": 1872, "M": 4},
+    "reference_subset_n300.csv": {"sha256": "d53c260efcf41d1de853b8373fea76e680ea3f801378e669634a7bbb6d7df90e", "N": 300, "L": 11433, "M": 4}
+  },
+  "time_range": [0, 72], "end_exclusive": true, "min_complete_hours": 12,
+  "analysis_scaling": {"Time01": "Time/72", "markers": "within input, mean and sample standard deviation (ddof=1)"},
+  "reconstruction_status": "candidate_not_yet_validated_against_frozen_raw_rebuild"
+}

@@ -1,0 +1,256 @@
+{
+  "actual_elapsed_sec": 865.4602960000047,
+  "software_versions": {
+    "python": "3.11.14 | packaged by conda-forge | (main, Jan 26 2026, 23:39:55) [MSC v.1944 64 bit (AMD64)]",
+    "executable": "C:\\Users\\32541\\.conda\\envs\\bio_kiss\\python.exe",
+    "fast-lcmm": "0.1.0",
+    "torch": "2.11.0+cu130",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.8.0",
+    "psutil": "7.2.2",
+    "repository_source_version": "1.1.1.dev1",
+    "fast-lcmm_distribution_note": "Installed distribution metadata is diagnostic; each worker records the actually imported archived engine version and hashes"
+  },
+  "state": "completed",
+  "error": null,
+  "source_root": "C:\\chenph\\python\\fast_lcmm",
+  "engine_sha256": {
+    "__init__.py": "7e25fc421c4d7bf600da96be2f13be6d7e82c48f85315a95f4f2e7cc78f9c72d",
+    "_beta_optimizer.py": "1e7814391f57ed9763f0dd876d9a4d0da620b61e97d9a2a0e6c9a84dc6fc61bb",
+    "_check.py": "920215ac8e8e61cbb146b12ef61d37bd340e3281f329c1fd53c61bfe0c1a1af8",
+    "_core.py": "e15120ea2d86e1d35c677d56d70a3b0647ec3fa7e8d4969116e101fbe99e5837",
+    "_data.py": "27149f2074e185289086e245a18a747208fefc6004cf9050dce12d2698b10e99",
+    "_fit.py": "aa315c9591e0ae62af8f4735e565ea54265a6598248e22129581b36aedbdd362",
+    "_inference.py": "5121c947945ed9068def61b996e5b8b33bd405ba9f2b164321d5f39196e14893",
+    "_lcmm.py": "2c8b58b74d6c2520be9f05f4dea814060590ebdc990d6cfa867dcc266eb4c05b",
+    "_link.py": "ff4042ea91673d8b6161a12e31c71f9e45de2e7aabfa8b9e5bcf710358778072",
+    "_modes.py": "ee6511f9679a8c9ad7d00523d8c957dbd0c7e259a09a3f806ba2ba0affceb7cd",
+    "_multlcmm.py": "93a796633d6231c18e71321548b73b7eb2a8522a08c1180f480d7ae7c4c44918",
+    "_postfit.py": "23213aefbf52a596432b2c9b1d9dc49c9309dfe36d5b3b7c925919cf96189dde",
+    "_result.py": "ffe4cea079ad185330e3341affb8e889812b8bc194ef76b5d845de1223741063",
+    "_selection.py": "b17c12e46be87ecd65eb4f3d45c1602411b34cbd97afb3a46b40078333141b8a",
+    "_spec.py": "89c8757d54dbce9796fac32505ee2a1a8638e4ef29c8e57bb051ee246b02a4b7",
+    "_spline.py": "816f23d5e9bbcf89be7ed64ba647628e63c282356706c07f905c755b24edd931",
+    "_starts.py": "aaa5949c708b60a3acf40ea640920a3114ff64e56cbdcae8883b77201f606df0",
+    "_state.py": "5d89978a12a95a09839eaa3492201de4510bb6ddb2791a306f299325bec53d82",
+    "_stationarity.py": "5463d6ce4043e151e827235abafe086f67ed11c53e3e8bfd7ea9bbedd2f951a2",
+    "api.py": "3af21511d8f7cbfa6e6abbec8c6fc7c1b2153109c0e66e4bd59b3095e2e9b82e"
+  },
+  "model_source_unchanged": true,
+  "input_checksums": {
+    "contracts/beta_control.json": {
+      "path": "C:\\chenph\\python\\fast_lcmm\\replication_results\\release_integration_20261024\\nonlinear_current\\beta_control.json",
+      "input_sha256": "ff1ce0db0ba1e3f3215cb53098412a4b2b5e3ab32f4c078f89d8fe618324f15e"
+    },
+    "contracts/beta_difficult.json": {
+      "path": "C:\\chenph\\python\\fast_lcmm\\replication_results\\release_integration_20261024\\nonlinear_current\\beta_difficult.json",
+      "input_sha256": "21d50cfe61390c2b19e58b49f960aae4857df4df2b2c6b0d0a37d26f72900eff"
+    },
+    "contracts/spline.json": {
+      "path": "C:\\chenph\\python\\fast_lcmm\\replication_results\\release_integration_20261024\\nonlinear_current\\spline.json",
+      "input_sha256": "05dbfa0b2b2a29874802f9455acde8eb250ca1fca7ffbeb48c9693096ef10c56"
+    }
+  },
+  "selected_cases": 12,
+  "acceptance": {
+    "state": "pass",
+    "cases": [
+      {
+        "case": "beta_control_K1",
+        "pass": true,
+        "checks": {
+          "independent_original_objective_audit": true,
+          "conv1": true,
+          "BIC_within_0_001": true,
+          "total_score_at_most_1e_4": true
+        },
+        "observed_BIC": 2505.048411064496,
+        "expected_BIC": 2505.048411064495,
+        "new_fit_seconds": 16.492154799983837,
+        "timing_is_acceptance_threshold": false
+      },
+      {
+        "case": "beta_control_single_K2",
+        "pass": true,
+        "checks": {
+          "independent_original_objective_audit": true,
+          "conv1": true,
+          "BIC_within_0_001": true,
+          "total_score_at_most_1e_4": true
+        },
+        "observed_BIC": 2518.1409451887635,
+        "expected_BIC": 2518.1409451876425,
+        "new_fit_seconds": 48.4397446999792,
+        "timing_is_acceptance_threshold": false
+      },
+      {
+        "case": "beta_control_mode_K2",
+        "pass": true,
+        "checks": {
+          "independent_original_objective_audit": true,
+          "conv1": true,
+          "BIC_within_0_001": true,
+          "total_score_at_most_1e_4": true,
+          "retained_states_audited": true
+        },
+        "observed_BIC": 2518.1409451887635,
+        "expected_BIC": 2518.1409451876425,
+        "new_fit_seconds": 49.026064999983646,
+        "timing_is_acceptance_threshold": false
+      },
+      {
+        "case": "beta_control_mode_K3",
+        "pass": true,
+        "checks": {
+          "independent_original_objective_audit": true,
+          "conv1": true,
+          "BIC_within_0_001": true,
+          "total_score_at_most_1e_4": true,
+          "retained_states_audited": true
+        },
+        "observed_BIC": 2530.5420867045173,
+        "expected_BIC": 2530.542086704517,
+        "new_fit_seconds": 136.31212879996747,
+        "timing_is_acceptance_threshold": false
+      },
+      {
+        "case": "beta_difficult_K1",
+        "pass": true,
+        "checks": {
+          "independent_original_objective_audit": true,
+          "conv1": true,
+          "BIC_within_0_001": true,
+          "total_score_at_most_1e_4": true
+        },
+        "observed_BIC": 5241.97632134139,
+        "expected_BIC": 5241.9763199227145,
+        "new_fit_seconds": 29.93020190007519,
+        "timing_is_acceptance_threshold": false
+      },
+      {
+        "case": "beta_difficult_single_K2",
+        "pass": true,
+        "checks": {
+          "independent_original_objective_audit": true,
+          "conv1": true,
+          "BIC_within_0_001": true,
+          "total_score_at_most_1e_4": true
+        },
+        "observed_BIC": 4976.289531951076,
+        "expected_BIC": 4976.289532912936,
+        "new_fit_seconds": 102.00236080004834,
+        "timing_is_acceptance_threshold": false
+      },
+      {
+        "case": "beta_difficult_mode_K2",
+        "pass": true,
+        "checks": {
+          "independent_original_objective_audit": true,
+          "conv1": true,
+          "BIC_within_0_001": true,
+          "total_score_at_most_1e_4": true,
+          "retained_states_audited": true
+        },
+        "observed_BIC": 4976.289531951076,
+        "expected_BIC": 4976.289532912936,
+        "new_fit_seconds": 101.30472729995381,
+        "timing_is_acceptance_threshold": false
+      },
+      {
+        "case": "beta_difficult_mode_K3",
+        "pass": true,
+        "checks": {
+          "independent_original_objective_audit": true,
+          "conv1": true,
+          "BIC_within_0_001": true,
+          "total_score_at_most_1e_4": true,
+          "retained_states_audited": true
+        },
+        "observed_BIC": 4985.35300276059,
+        "expected_BIC": 4985.353003770975,
+        "new_fit_seconds": 66.26992049999535,
+        "timing_is_acceptance_threshold": false
+      },
+      {
+        "case": "spline_K1",
+        "pass": true,
+        "checks": {
+          "independent_original_objective_audit": true,
+          "conv1": true,
+          "BIC_within_0_001": true,
+          "total_score_at_most_1e_4": true
+        },
+        "observed_BIC": 142421.79912239892,
+        "expected_BIC": 142421.79912239892,
+        "new_fit_seconds": 5.5534692000364885,
+        "timing_is_acceptance_threshold": false
+      },
+      {
+        "case": "spline_single_K2",
+        "pass": true,
+        "checks": {
+          "independent_original_objective_audit": true,
+          "conv1": true,
+          "BIC_within_0_001": true,
+          "total_score_at_most_1e_4": true
+        },
+        "observed_BIC": 140743.50479024166,
+        "expected_BIC": 140743.50479024166,
+        "new_fit_seconds": 23.61754739994649,
+        "timing_is_acceptance_threshold": false
+      },
+      {
+        "case": "spline_mode_K2",
+        "pass": true,
+        "checks": {
+          "independent_original_objective_audit": true,
+          "conv1": true,
+          "BIC_within_0_001": true,
+          "total_score_at_most_1e_4": true,
+          "retained_states_audited": true
+        },
+        "observed_BIC": 140743.50479024166,
+        "expected_BIC": 140743.50479024166,
+        "new_fit_seconds": 23.132200499996543,
+        "timing_is_acceptance_threshold": false
+      },
+      {
+        "case": "spline_mode_K3",
+        "pass": true,
+        "checks": {
+          "independent_original_objective_audit": true,
+          "conv1": true,
+          "BIC_within_0_001": true,
+          "total_score_at_most_1e_4": true,
+          "retained_states_audited": true
+        },
+        "observed_BIC": 140763.64192034188,
+        "expected_BIC": 140763.64192034188,
+        "new_fit_seconds": 88.99587570002768,
+        "timing_is_acceptance_threshold": false
+      }
+    ],
+    "R_jobs": 0,
+    "published_outputs_copied_as_new_fits": false
+  },
+  "random_seeds": {
+    "beta_control_K1": 88691,
+    "beta_control_single_K2": 88691,
+    "beta_control_mode_K2": 88691,
+    "beta_control_mode_K3": 88691,
+    "beta_difficult_K1": 88691,
+    "beta_difficult_single_K2": 88691,
+    "beta_difficult_mode_K2": 88691,
+    "beta_difficult_mode_K3": 88691,
+    "spline_K1": 20260703,
+    "spline_single_K2": 20260703,
+    "spline_mode_K2": 20260703,
+    "spline_mode_K3": 20260703
+  },
+  "R_jobs": 0,
+  "covered": [
+    "Current release: public nonlinear Table5 protocol and saved-state/mode audits"
+  ]
+}

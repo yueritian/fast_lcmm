@@ -1,0 +1,42 @@
+{
+  "date": "2026-10-06",
+  "tests_run": 11,
+  "tests_passed": 11,
+  "test_command": "python -m unittest test_pipeline -v",
+  "python": "3.13.9",
+  "duckdb": "1.5.5",
+  "numpy": "2.4.6",
+  "psutil": "7.2.2",
+  "synthetic_model": {
+    "N": 3,
+    "L": 180,
+    "M": 4,
+    "scale_full": {
+      "log_lactate": {
+        "mean": 1.5784710955914607,
+        "sd_ddof1": 0.2835197004335613
+      },
+      "log_creatinine": {
+        "mean": 0.26941999588681664,
+        "sd_ddof1": 0.18861161541787438
+      },
+      "neg_platelets": {
+        "mean": -93.33333333333333,
+        "sd_ddof1": 2.6319905588120904
+      },
+      "neg_pf_ratio": {
+        "mean": -202.66666666666666,
+        "sd_ddof1": 3.0998287932539124
+      }
+    },
+    "analysis": "Time01=Time/72; recompute mean and sample SD separately for each input at fitting time",
+    "claim": "candidate_unverified; run audit_frozen.py against an authorized frozen reference before claiming equivalence"
+  },
+  "synthetic_completed_stages": 24,
+  "synthetic_peak_rss_bytes": 110612480,
+  "synthetic_run_elapsed_sec": 0.073,
+  "synthetic_workspace_bytes": 442982,
+  "actual_full_raw_execution": false,
+  "fitting_or_R_execution": false,
+  "note": "Resource measurements describe only fabricated small tables; no full-scale performance claim."
+}

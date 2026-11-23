@@ -19,6 +19,7 @@ class SplineBasis:
         self.knots          = None   # Internal implementation note
         self.boundary_knots = None
         self._fitted        = False
+        self._basis_scale   = None
 
     def fit(self, t: np.ndarray) -> "SplineBasis":
         """Fit boundary and internal knots from observed time values."""
@@ -41,6 +42,9 @@ class SplineBasis:
             self.knots = np.array([])
 
         self._fitted = True
+        self._basis_scale = None
+        if self.method == "ns":
+            self._ns_basis(t)
         return self
 
     def transform(self, t: np.ndarray) -> np.ndarray:
@@ -86,9 +90,10 @@ class SplineBasis:
         X = np.column_stack(cols)
 
         # Internal implementation note
-        scale = np.abs(X).max(axis=0)
-        scale[scale < 1e-10] = 1.0
-        return X / scale
+        if self._basis_scale is None:
+            self._basis_scale = np.abs(X).max(axis=0)
+            self._basis_scale[self._basis_scale < 1e-10] = 1.0
+        return X / self._basis_scale
 
     # Spline basis handling
 

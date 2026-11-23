@@ -1,0 +1,39 @@
+{
+  "actual_elapsed_sec": 2954.2638349999906,
+  "software_versions": {
+    "python": "3.11.14 | packaged by conda-forge | (main, Jan 26 2026, 23:39:55) [MSC v.1944 64 bit (AMD64)]",
+    "executable": "C:\\FastLCMM_test_20261024\\.venv_gpu\\Scripts\\python.exe",
+    "fast-lcmm": "1.1.1.dev0",
+    "torch": "2.11.0+cu130",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.8.0",
+    "psutil": "7.2.2",
+    "repository_source_version": "1.1.1.dev0",
+    "fast-lcmm_distribution_note": "Installed distribution metadata is diagnostic; each worker records the actually imported archived engine version and hashes"
+  },
+  "state": "completed",
+  "error": null,
+  "phases": [
+    {
+      "phase": "generation",
+      "exit_code": 0,
+      "elapsed_sec": 4.365398399997503
+    },
+    {
+      "phase": "scale",
+      "exit_code": 0,
+      "elapsed_sec": 2461.179584199912
+    },
+    {
+      "phase": "device",
+      "exit_code": 0,
+      "elapsed_sec": 488.67805970006157
+    }
+  ],
+  "random_seed": 20261023,
+  "input_sha256": "0cd3bb08197ab4ee056d70f04d791bb3253adc88f353bc7bdcf6e40f668658ea",
+  "model_source_unchanged": true,
+  "R_jobs": 0
+}

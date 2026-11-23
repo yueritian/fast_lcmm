@@ -17,6 +17,8 @@ sys.path.insert(0, str(ROOT / "validation"))
 from fast_lcmm import (
     adjusted_rand_index,
     multlcmm,
+)
+from fast_lcmm._multlcmm import (
     multlcmm_likelihood_diagnostic,
     multlcmm_result_from_r_parameters,
 )
@@ -58,13 +60,21 @@ def aligned_rate(reference: np.ndarray, candidate: np.ndarray) -> float:
     labels_ref = sorted(np.unique(reference).tolist())
     labels_cand = sorted(np.unique(candidate).tolist())
     if len(labels_ref) != len(labels_cand) or len(labels_cand) > 8:
-        return float(np.mean(reference == candidate))
+        return float("nan")
     best = 0.0
     for perm in permutations(labels_ref):
         mapping = dict(zip(labels_cand, perm))
         mapped = np.asarray([mapping[x] for x in candidate])
         best = max(best, float(np.mean(mapped == reference)))
     return best
+
+
+def truth_for_model(df: pd.DataFrame, model) -> np.ndarray:
+    truth_lookup = df.groupby("ID")["generated_class"].first()
+    truth = truth_lookup.reindex(np.asarray(model.subject_ids))
+    if truth.isna().any():
+        raise ValueError("model subject IDs do not align with generated truth labels")
+    return truth.to_numpy(dtype=int)
 
 
 def save_fast_parameters(model, path: Path) -> None:
@@ -109,7 +119,13 @@ def main() -> None:
     parser.add_argument("--methods", default="all")
     parser.add_argument("--gh-nodes", type=int, default=10)
     parser.add_argument("--optimizer-strategy", default="staged")
-    parser.add_argument("--start-strategies", default="trajectory_kmeans,residual_quantile,time_slope,link_mean,link_mean")
+    parser.add_argument(
+        "--start-strategies",
+        default=None,
+        help="explicit override; with B, the public default None resolves to random_minit",
+    )
+    parser.add_argument("--dtype", default="auto")
+    parser.add_argument("--seed", type=int, default=917)
     args = parser.parse_args()
 
     out = Path(args.out)
@@ -139,6 +155,8 @@ def main() -> None:
             optimizer_strategy=args.optimizer_strategy,
             start_strategies=args.start_strategies,
             device=args.device,
+            dtype=args.dtype,
+            seed=args.seed,
             verbose=False,
         )
         if args.ng <= 1:
@@ -181,11 +199,12 @@ def main() -> None:
                     "fast_loglik": rep_loglik,
                 })
         if "generated_class" in df.columns:
-            gen = df.groupby("ID")["generated_class"].first().to_numpy(dtype=int)
+            gen = truth_for_model(df, model)
             fast_class = np.asarray(model.assigned_class, dtype=int) + 1
             if len(gen) == len(fast_class):
                 row["generated_ari"] = adjusted_rand_index(gen, fast_class)
-                row["generated_aligned"] = aligned_rate(gen, fast_class)
+                if int(args.ng) == int(np.unique(gen).size):
+                    row["generated_aligned"] = aligned_rate(gen, fast_class)
         if not r_summary.empty and method in set(r_summary["method"]):
             rr = r_summary.loc[r_summary["method"] == method].iloc[0]
             r_time_col = "time_sec" if "time_sec" in rr.index else "runtime_sec"
@@ -236,10 +255,12 @@ def main() -> None:
                         link=spec["link"],
                         gh_nodes=args.gh_nodes,
                         device=args.device,
+                        dtype=(getattr(model, "optimization_notes", {}) or {}).get("dtype", "float64"),
                     )
                     row["fast_BIC_under_R_params"] = r_diag["BIC"]
                     row["BIC_diff_fast_under_R_params_minus_R"] = r_diag["BIC"] - float(rr["BIC"])
                     row["fast_loglik_under_R_params"] = r_diag["loglik"]
+                    row["R_parameter_diagnostic_dtype"] = r_diag["dtype"]
                     pd.DataFrame([{
                         "method": method,
                         "r_loglik": float(rr["loglik"]),

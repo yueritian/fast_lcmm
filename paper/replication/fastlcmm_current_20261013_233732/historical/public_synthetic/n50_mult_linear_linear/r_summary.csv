@@ -1,0 +1,2 @@
+"method","ng","status","loglik","BIC","AIC","npm","conv","runtime_sec","r_workers","r_parallel_backend","minit_status","minit_conv","minit_loglik","minit_BIC","minit_AIC","minit_npm","minit_runtime_sec","error"
+"mult_linear_linear",2,"PASS",-6729.17560093214,13505.2954779294,13482.3512018643,12,1,108.43,1,"none","PASS",1,-6911.61417079988,13854.5245256432,13839.2283415998,8,1.62,NA

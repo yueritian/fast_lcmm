@@ -1,0 +1,102 @@
+[
+  {
+    "figure": "figure1_workflow",
+    "editable_svg_text": true,
+    "tiff_dpi": 600,
+    "source_csv": [],
+    "outputs": {
+      "png": "bdd544db4c625dc30e253af03666bc98715f99da8f7bf9ed24239e049fee50bb",
+      "svg": "c5ac2077016dc70c1cfc456bdefd60226ef1226c1b9249268300b2839dd1166e",
+      "pdf": "aeb2468a25a61216a7a6e6e08e82d73812f16b4c9f7f864deae0f80f83cbbf88",
+      "tiff": "62f2751c036264e46257f3a1f7429db2d59afdb531e8c8af074a5a557384c29e"
+    },
+    "new_fits": 0,
+    "visual_QA": "passed direct figure and final embedded DOCX inspection"
+  },
+  {
+    "figure": "figure2_continuous_reference",
+    "editable_svg_text": true,
+    "tiff_dpi": 600,
+    "source_csv": [
+      "historical_table1_continuous_R_reference.csv",
+      "current_end_to_end.csv",
+      "beta_reference_diagnostic.csv"
+    ],
+    "outputs": {
+      "png": "7a06c55df5ce23d303a907585ae7afbc54780c002ca030d1035b40e02e6d3535",
+      "svg": "4d8b2a2827a161d392fdd485fe0decfd08857496eb877efd11d612e554708ca6",
+      "pdf": "983246dc4fa283efbadab8859dc2c7e52986d948e39bd8b1214b4b879112e3c6",
+      "tiff": "088e03ca2b40213b9d3a28e877f4f4b1427bdd7277f784160703df08d5b7805e"
+    },
+    "new_fits": 0,
+    "visual_QA": "passed direct figure and final embedded DOCX inspection"
+  },
+  {
+    "figure": "figure3_simulation_recovery",
+    "editable_svg_text": true,
+    "tiff_dpi": 600,
+    "source_csv": [
+      "simulation_all30.csv",
+      "simulation_selected9.csv"
+    ],
+    "outputs": {
+      "png": "60a81f1975b8157c2a5f1b38d0664a4f8faa5de05613f257b3b8a441708ccf93",
+      "svg": "b4d0d650052713c5de7679b8a8eba4cc03de5a66c531fceeea0ad1bc902970aa",
+      "pdf": "300e98ca43fcf0c1472e5b4e1238a0fd889c175d34e0a1b2e32f4ca92f52a21c",
+      "tiff": "8e75cd60f0f7e8c4888d0e684571dfc0fb31f8527d9f1b699c100a43db8a56e4"
+    },
+    "new_fits": 0,
+    "visual_QA": "passed direct figure and final embedded DOCX inspection"
+  },
+  {
+    "figure": "figure4_full_hourly",
+    "editable_svg_text": true,
+    "tiff_dpi": 600,
+    "source_csv": [
+      "full_hourly_current.csv"
+    ],
+    "outputs": {
+      "png": "173140946e197c526219a100b3a07d78f899aede39abb07c9e2889085965777a",
+      "svg": "4ca9af2f576048019683d487bb3482422f02a33d784b8509cf6be9a96c4603cd",
+      "pdf": "f477964623e977955872cd51aa8d53c318d5076d811475aed4538ff6f9fe04d3",
+      "tiff": "47feaf1a7162e55cc46debdfefd49418aae8bf7bdc65eb2c21a9ab99246423f2"
+    },
+    "new_fits": 0,
+    "visual_QA": "passed direct figure and final embedded DOCX inspection"
+  },
+  {
+    "figure": "figure6_device_comparison",
+    "editable_svg_text": true,
+    "tiff_dpi": 600,
+    "source_csv": [
+      "historical_table5_device_pairs.csv",
+      "historical_table7_full_device_search.csv",
+      "historical_table6_fixed_kernel.csv"
+    ],
+    "outputs": {
+      "png": "8b08733ff463e1556c968e92a08ce77ca061bd2567223cfa3a3113a2e864be5d",
+      "svg": "103ee2b072549c14cf185599a661fa46b4d58822093f47ff504cc020f004a530",
+      "pdf": "930e4ee028da9866713c9776f402739f61bfb57fc2ad7acb044e63771445f912",
+      "tiff": "2e50c9af3d17be33eb24d085648999d4bde0356ab9dcfa465d4d3e87f69b5ee6"
+    },
+    "new_fits": 0,
+    "visual_QA": "passed direct figure and final embedded DOCX inspection"
+  },
+  {
+    "figure": "figure5_search_quality",
+    "editable_svg_text": true,
+    "tiff_dpi": 600,
+    "source_csv": [
+      "small_real_R_endpoints.csv",
+      "search_controls.csv"
+    ],
+    "outputs": {
+      "png": "55c8e7cf8fea50dce36432ea96da7a36dca85030eefbee1b374fde3d00567531",
+      "svg": "4e7b7fa1bc64804d40a9b59744ee0894889228d9dd48ec828c7a4200ba98184b",
+      "pdf": "f44ee0265995075a3105a9c4db4e21074b7dfa8d82f67227e1cadbd7467ef1e3",
+      "tiff": "8c02e7b7eeca218beec20b3ac02b9835569295086b6d9490757317c6023c2a60"
+    },
+    "new_fits": 0,
+    "visual_QA": "passed direct figure and final embedded DOCX inspection"
+  }
+]

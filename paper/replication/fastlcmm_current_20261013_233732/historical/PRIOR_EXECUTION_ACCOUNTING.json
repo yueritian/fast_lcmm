@@ -1,0 +1,14 @@
+{
+  "basis": "Existing recorded timings; no new fit measurements",
+  "original_hardware_only": true,
+  "n50_9_Fast_total_sec": 170.28754909988493,
+  "n500_5_Fast_total_sec": 602.527677499922,
+  "truth_candidate_Fast_sec_excludes_K1": 1707.8810803003144,
+  "full_4_Fast_total_sec": 1522.594934000168,
+  "R_successful_workflows_sec": 2014.98,
+  "R_full_budget_sec": 1800,
+  "memory_budget_GiB": 3,
+  "minimum_free_RAM_GiB": 1,
+  "raw_processing": "Full-scale duration and temporary disk not measured; use raw pipeline plan before run",
+  "fit_disk": "Logs and checkpoints retained; exact new-device disk/CPU totals unmeasured"
+}

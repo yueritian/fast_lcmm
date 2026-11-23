@@ -1,6 +1,6 @@
 # FastLCMM Documentation
 
-This directory contains the English documentation set for FastLCMM 1.0. FastLCMM is a PyTorch-based implementation of latent class mixed models and latent process mixed models for large-scale longitudinal medical trajectory modeling, with R `lcmm` used as the main reference implementation for public validation.
+This documentation accompanies the validated `v1.1.1.dev1` paper baseline. FastLCMM implements latent class and latent process mixed models in Python/PyTorch; R `lcmm` is a separate numerical reference. See [RELEASE.md](../../RELEASE.md) for the source snapshot and accepted evidence.
 
 Suggested reading order:
 
@@ -11,12 +11,15 @@ Suggested reading order:
 5. [Validation Protocol](05_validation_protocol.md): single-marker, multivariate, K-selection, and thresholds validation.
 6. [Project Structure](06_project_structure.md): repository layout and public artifact boundaries.
 7. [R Interface](07_r_interface.md): using FastLCMM from R through `reticulate`.
+8. [Parameterization](08_parameterization.md): model scale, constrained optimization, and reproducible start-vector transformations.
 
 ## Status Summary
 
-The non-threshold single-marker and multivariate validation lines support the main FastLCMM 1.0 claims. Single-marker `lcmm_thresholds` has formal-scale validation evidence; multivariate `mult_linear_thresholds` is managed as bounded/supplementary thresholds validation.
-
-`mult_linear_beta` results are interpreted by separating classification parity, likelihood/link formula agreement, and optimization status. Validation reports use layered fields such as `model_parity`, `classification_parity`, `likelihood_agreement`, `optimization_status`, and `runtime_status`.
+The current continuous paper profile includes 13 numerical references, 30
+simulation candidates and 12 nonlinear protocols, plus public scale and matched
+device comparisons. The independent-device reproduction and 16 delivery tests
+passed. Implemented ordinal interfaces are separate from this continuous profile.
+Historical validation suites retain their original protocols and reference records.
 
 ## Documentation Scope
 

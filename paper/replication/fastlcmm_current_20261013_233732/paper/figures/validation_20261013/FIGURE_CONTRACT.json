@@ -1,0 +1,81 @@
+{
+  "backend": "Python/matplotlib",
+  "target": "JSS Chinese author manuscript",
+  "size_mm": [
+    172,
+    100
+  ],
+  "exports": [
+    "png",
+    "svg",
+    "pdf",
+    "tiff"
+  ],
+  "raster_dpi": 600,
+  "fonts": "Arial with DejaVu Sans fallback; SVG text retained; PDF font type42",
+  "statistics": "descriptive computational experiments; no inferential error bars for single runs",
+  "figures": [
+    {
+      "figure": 1,
+      "claim": "LCMM likelihood and diagnostics are shared across CPU and GPU",
+      "archetype": "schematic-led composite",
+      "panels": [
+        "long format",
+        "model",
+        "exact likelihood",
+        "search and audit",
+        "outputs"
+      ]
+    },
+    {
+      "figure": 2,
+      "claim": "Eight qualified small-input R endpoints agree; the beta diagnostic requires a separate interpretation",
+      "archetype": "quantitative grid",
+      "source": [
+        "historical_table1_continuous_R_reference.csv",
+        "current_end_to_end.csv"
+      ],
+      "risk": "R beta conv2 must not be represented as a passed reference"
+    },
+    {
+      "figure": 3,
+      "claim": "All30 frozen-grid candidates pass numerical audit and nine selected models recover generated classes",
+      "archetype": "quantitative grid",
+      "source": [
+        "simulation_all30.csv",
+        "simulation_selected9.csv"
+      ],
+      "risk": "clean separation; no general coverage claim; snapshot differs from latest optional mode engine"
+    },
+    {
+      "figure": 4,
+      "claim": "The latest engine completes the hourly four-marker K ladder",
+      "archetype": "quantitative grid",
+      "source": [
+        "full_hourly_current.csv"
+      ],
+      "risk": "times exclude preceding-K fit; BIC minimum only within K2-5"
+    },
+    {
+      "figure": 5,
+      "claim": "Retaining an alternative mode improves a controlled K5 search while larger budgets still improve K4",
+      "archetype": "quantitative grid",
+      "source": [
+        "search_controls.csv",
+        "small_real_R_endpoints.csv"
+      ],
+      "risk": "R workflows differ; three fixed seeds are limited robustness evidence"
+    },
+    {
+      "figure": 6,
+      "claim": "GPU gain depends on task size in a matched FastLCMM device experiment",
+      "archetype": "quantitative grid",
+      "source": [
+        "historical_table5_device_pairs.csv",
+        "historical_table6_fixed_kernel.csv",
+        "historical_table7_full_device_search.csv"
+      ],
+      "risk": "frozen implementation; full data has one pair; kernel differs from whole search"
+    }
+  ]
+}

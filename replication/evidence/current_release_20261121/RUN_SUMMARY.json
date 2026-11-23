@@ -1,0 +1,33 @@
+{
+  "actual_elapsed_sec": 0.022308000014163554,
+  "software_versions": {
+    "python": "3.11.14 | packaged by conda-forge | (main, Jan 26 2026, 23:39:55) [MSC v.1944 64 bit (AMD64)]",
+    "executable": "C:\\Users\\32541\\.conda\\envs\\bio_kiss\\python.exe",
+    "fast-lcmm": "0.1.0",
+    "torch": "2.11.0+cu130",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.8.0",
+    "psutil": "7.2.2",
+    "repository_source_version": "1.1.1.dev1",
+    "fast-lcmm_distribution_note": "Installed distribution metadata is diagnostic; each worker records the actually imported engine version, path and hashes"
+  },
+  "exported_groups": [
+    "scale",
+    "sicdb",
+    "device"
+  ],
+  "model_jobs": 0,
+  "R_jobs": 0,
+  "random_seed": {
+    "scale": 20261023,
+    "sicdb": 20260703,
+    "device": 20261023
+  },
+  "input_checksums": {
+    "scale": "0cd3bb08197ab4ee056d70f04d791bb3253adc88f353bc7bdcf6e40f668658ea",
+    "sicdb": "4d50fe8b8f68a4498ffee7d1e5788c53b321fa9bcfb6c564b45566ea306ca377",
+    "device": "0cd3bb08197ab4ee056d70f04d791bb3253adc88f353bc7bdcf6e40f668658ea"
+  }
+}

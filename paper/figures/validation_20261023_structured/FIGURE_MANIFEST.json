@@ -1,0 +1,174 @@
+{
+  "figures": 7,
+  "files": [
+    {
+      "path": "figure1_workflow.png",
+      "sha256": "bdd544db4c625dc30e253af03666bc98715f99da8f7bf9ed24239e049fee50bb",
+      "previous_figure": "figure1_workflow"
+    },
+    {
+      "path": "figure1_workflow.pdf",
+      "sha256": "9fd21b557b9471f4b8aeb6933314cc5bb121eb2c8c8f654580e54beb9d436632",
+      "previous_figure": "figure1_workflow"
+    },
+    {
+      "path": "figure1_workflow.svg",
+      "sha256": "14cc0814dd37ebe264f0c9cf57bf0eab4542e11a4ea9cfce4d09cfc1acba7863",
+      "previous_figure": "figure1_workflow"
+    },
+    {
+      "path": "figure1_workflow.tiff",
+      "sha256": "62f2751c036264e46257f3a1f7429db2d59afdb531e8c8af074a5a557384c29e",
+      "previous_figure": "figure1_workflow"
+    },
+    {
+      "path": "figure2_continuous_reference.png",
+      "sha256": "b1c3788ec047101078cf07af3cded7bdffd6c3855b0cbeb3d48b1846c2d01824",
+      "previous_figure": "figure2_continuous_reference"
+    },
+    {
+      "path": "figure2_continuous_reference.pdf",
+      "sha256": "3e74c7ee2693ce85acc9662fb44bcd69ddc3f3ea33a1065d7b0e8be135c4ee36",
+      "previous_figure": "figure2_continuous_reference"
+    },
+    {
+      "path": "figure2_continuous_reference.svg",
+      "sha256": "d4754faab8fc41181a0bbf9ee8da3013873adb149c44f82d91f82aee8af59821",
+      "previous_figure": "figure2_continuous_reference"
+    },
+    {
+      "path": "figure2_continuous_reference.tiff",
+      "sha256": "6d79d7d1e17c73c15e0731846d1c3242358db059512743b23182ff3c56d78b43",
+      "previous_figure": "figure2_continuous_reference"
+    },
+    {
+      "path": "figure3_simulation_recovery.png",
+      "sha256": "97fe2338cff7a861eaa8cc36174df0325a2449590b513b232811a856e18e1596",
+      "previous_figure": "figure3_simulation_recovery"
+    },
+    {
+      "path": "figure3_simulation_recovery.pdf",
+      "sha256": "336878b89b44fffee4582e6b0d29528f5048f4d5258e28a935937b73ff1f7620",
+      "previous_figure": "figure3_simulation_recovery"
+    },
+    {
+      "path": "figure3_simulation_recovery.svg",
+      "sha256": "dba4110346205a3b7e17cbc9786230ab9d088dd8efe5d81c9d551832cc1f4e21",
+      "previous_figure": "figure3_simulation_recovery"
+    },
+    {
+      "path": "figure3_simulation_recovery.tiff",
+      "sha256": "8df2bc782d9e52e52e0f33ffa59473e5ebfb46e346517feed6da2283384e4aab",
+      "previous_figure": "figure3_simulation_recovery"
+    },
+    {
+      "path": "figure6_full_hourly.png",
+      "sha256": "173140946e197c526219a100b3a07d78f899aede39abb07c9e2889085965777a",
+      "previous_figure": "figure4_full_hourly"
+    },
+    {
+      "path": "figure6_full_hourly.pdf",
+      "sha256": "e5e86e8debef5e3ab0d70fdd923024806d70d9525d7c9140958defad806c548d",
+      "previous_figure": "figure4_full_hourly"
+    },
+    {
+      "path": "figure6_full_hourly.svg",
+      "sha256": "eeb1bab7759711d1de77b2a0e9a013c860ef8097271007b12f8a40af9225d77b",
+      "previous_figure": "figure4_full_hourly"
+    },
+    {
+      "path": "figure6_full_hourly.tiff",
+      "sha256": "47feaf1a7162e55cc46debdfefd49418aae8bf7bdc65eb2c21a9ab99246423f2",
+      "previous_figure": "figure4_full_hourly"
+    },
+    {
+      "path": "figure5_search_quality.png",
+      "sha256": "a17e6cafecdc85e838fafcd91b4b49e796e5fbf167a104eae540e831b74eef3c",
+      "previous_figure": "figure5_search_quality"
+    },
+    {
+      "path": "figure5_search_quality.pdf",
+      "sha256": "ba5031572a48aee31c73e4bf2ffbc0198c799333b74a158363e86ebe41caeadc",
+      "previous_figure": "figure5_search_quality"
+    },
+    {
+      "path": "figure5_search_quality.svg",
+      "sha256": "f55e5b87bf42874b76c3d462be57cc0e2e1d38848a8776d8f002835322b55526",
+      "previous_figure": "figure5_search_quality"
+    },
+    {
+      "path": "figure5_search_quality.tiff",
+      "sha256": "86e94f616918592b174759d0e8c5a99503651b441f85882f96b955162d8ba52c",
+      "previous_figure": "figure5_search_quality"
+    },
+    {
+      "path": "figure7_device_comparison.png",
+      "sha256": "8b08733ff463e1556c968e92a08ce77ca061bd2567223cfa3a3113a2e864be5d",
+      "previous_figure": "figure6_device_comparison"
+    },
+    {
+      "path": "figure7_device_comparison.pdf",
+      "sha256": "2425c462175507b6e74cb7bdb04e56f031f82686efb8154a3375d758478eaa9a",
+      "previous_figure": "figure6_device_comparison"
+    },
+    {
+      "path": "figure7_device_comparison.svg",
+      "sha256": "9f900e1587d6f35f708a5c7658aa2df568ddac564e693227446138b7c8c31702",
+      "previous_figure": "figure6_device_comparison"
+    },
+    {
+      "path": "figure7_device_comparison.tiff",
+      "sha256": "2e50c9af3d17be33eb24d085648999d4bde0356ab9dcfa465d4d3e87f69b5ee6",
+      "previous_figure": "figure6_device_comparison"
+    },
+    {
+      "path": "figure4_public_scale.png",
+      "sha256": "4a8abc1e4b68a3f74f0fb73ef6b54c05978536f5e4359f8510708c2a9adcaa9a",
+      "source": "SUPPLEMENT_S1_PUBLIC_SCALE.csv"
+    },
+    {
+      "path": "figure4_public_scale.pdf",
+      "sha256": "c7f94f8ce965248c0f8bb37b0450793f37f11c39e19c6e57f0eda61a40138e58",
+      "source": "SUPPLEMENT_S1_PUBLIC_SCALE.csv"
+    },
+    {
+      "path": "figure4_public_scale.svg",
+      "sha256": "60c569e3fa2e2c832bf5f0a583bb2c584d3039cf7a12b7b5dcf2ef51d78983ec",
+      "source": "SUPPLEMENT_S1_PUBLIC_SCALE.csv"
+    }
+  ],
+  "original_six_png_unchanged": {
+    "figure1_workflow": true,
+    "figure2_continuous_reference": true,
+    "figure3_simulation_recovery": true,
+    "figure6_full_hourly": true,
+    "figure5_search_quality": true,
+    "figure7_device_comparison": true
+  },
+  "public_figure_png_unchanged": true,
+  "input_checksums": {
+    "beta_reference_diagnostic.csv": "e0db565b8c32fde639ccc261c876667bc4d7eadde4b640971494dc33cff186a2",
+    "current_end_to_end.csv": "fab04e93ac124b415316cab55adbff09fb6d6de3d57f98fecba4c4cc98f13013",
+    "full_hourly_current.csv": "3af095ae9b8e52881d5e939c93b6c051b73b5bf0e7dedba763b6391334001b0a",
+    "historical_table1_continuous_R_reference.csv": "6227c08fbf0e25ebde066458c371f51ba3f71d82d9231b76979da63c9fa470cc",
+    "historical_table5_device_pairs.csv": "128783f58a3d747e571d77e667d9b805aa32ca9ef674823157ebffa7734e3886",
+    "historical_table6_fixed_kernel.csv": "22a19428bb25836792ed28017dabf0e750724028a378529d841be9c355e98973",
+    "historical_table7_full_device_search.csv": "2d72cc1e4f216e16f74fb5fd9e885fe74942b6be737b924dd5d543d8dcec604f",
+    "historical_table8_integrated_API.csv": "e2718df94e68f355908b96c6f10aef7e31e9f967bef9895ae76f3668286611dc",
+    "historical_table9_contemporaneous_R.csv": "fc998d67a2c1c5822dfb526e558fcbcc39b17111c13b3ea4e41913b45137ea6c",
+    "search_controls.csv": "5fc08faf66940bbe964fca22cd467e22977bb8dfb18fec18751ef5a6de6058a1",
+    "simulation_all30.csv": "27ecfddc05e3965cc5bfc09edb0c4601846b70b3ca403bc83ea02c907507b6da",
+    "simulation_selected9.csv": "41ae6fa7c3b48e6ac5663b9b9d168dda1d38479792d9d56407b893f55202c3cf",
+    "small_real_R_endpoints.csv": "46aa11d24845390ce2623c84abbd1c57f58326936e508b805acb29e5bd437f97",
+    "SUPPLEMENT_S1_PUBLIC_SCALE.csv": "208bc2968e6e7e2599b12fff71e979a21f29ce6f178d640fd4ebc9e4a955d1d4"
+  },
+  "random_seed": "No random generation; source seeds retained in CSVs",
+  "actual_elapsed_sec": 7.771311299991794,
+  "software_versions": {
+    "python": "3.11.14 | packaged by conda-forge | (main, Jan 26 2026, 23:39:55) [MSC v.1944 64 bit (AMD64)]",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.8"
+  },
+  "new_fit_jobs": 0,
+  "R_jobs": 0
+}

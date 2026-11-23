@@ -1,0 +1,15 @@
+{
+  "wheel": "fast_lcmm-1.1.1.dev0-py3-none-any.whl",
+  "sha256": "9b4afb34613bbc1112b36d3b79572dafef878bfa45977c669634df575c8d27f8",
+  "bytes": 116584,
+  "model_modules_compared": 20,
+  "model_module_bytes_identical": true,
+  "metadata": [
+    "Version: 1.1.1.dev0",
+    "License-Expression: Apache-2.0",
+    "Requires-Python: >=3.11"
+  ],
+  "global_environment_installed_or_modified": false,
+  "build_no_dependencies": true,
+  "build_no_isolation": true
+}

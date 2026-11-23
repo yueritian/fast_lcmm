@@ -31,6 +31,15 @@ Generate synthetic data only:
 python validation/run_validation.py --suite single --generate-data --skip-r --skip-fast --subjects 500 --timepoints 24
 ```
 
+Generate a true-K dataset for the model-family matrix:
+
+```powershell
+python validation/benchmarks/generated_data/generate_data.py --subjects 100 --timepoints 24 --classes 4 --seed 20260712
+```
+
+`--classes` supports K2-K5. K2 preserves the original public R-reference DGP;
+additional classes are used for FastLCMM truth-based functionality checks.
+
 Generated data are written to:
 
 ```text

@@ -1,5 +1,8 @@
 # Validation
 
+> Paper baseline `v1.1.1.dev1`: current-source entry points, pinned environment and evidence are described in [replication/README.md](../replication/README.md). The individual legacy suites below retain their own inputs and protocols.
+
+
 This directory contains reproducible R-vs-FastLCMM validation programs. R
 `lcmm` is used as a reference implementation for model structure,
 classification, fit statistics, and runtime. The validation system does not
@@ -21,6 +24,16 @@ large generated CSV files and local logs are created during validation runs.
 | `k-selection` | K=1,2,3,4 comparison |
 | `thresholds-special` | Small, timeout-controlled multivariate thresholds run |
 
+Extended validation blocks:
+
+| Path | Purpose |
+|---|---|
+| `benchmarks/r_lcmm_reference/` | K2 R-reference anchor and interpretation rules |
+| `benchmarks/full_model_matrix/` | true-K K2-K5 software-family validation |
+| `benchmarks/simulation_truth_recovery/` | hidden-label four-marker truth recovery |
+| `benchmarks/scalability/` | runtime and feasibility evidence definition |
+| `benchmarks/sicdb_showcase/` | ICU-scale benchmark scripts without clinical data |
+
 ## Main Commands
 
 Single-marker validation, default non-threshold methods:
@@ -36,7 +49,7 @@ python validation/run_validation.py --suite multi --subjects 500 --timepoints 24
 ```
 
 The multivariate FastLCMM runner defaults to `--optimizer-strategy staged` and
-`--start-strategies trajectory_kmeans,residual_quantile,time_slope,link_mean,link_mean`. Use
+`--start-strategies trajectory_kmeans,residual_quantile,time_slope,link_mean,random_minit`. Use
 `rep_loglik_trace.csv` to audit which repeated start found the selected
 solution and whether local optima remain.
 

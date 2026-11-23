@@ -30,11 +30,14 @@ validation/logs/
 validation/reports/
 validation/data/generated/
 validation/**/r_output/
+validation/**/history/
+validation/**/logs/
 
 # Large/local data
 *.rds
 *.RData
 *.parquet
+*.pt
 data/local/
 data/raw/
 data/generated/
@@ -49,3 +52,21 @@ validation/data/private/
 validation/data/map/
 research/lcmm_map_trajectories/data/
 research/lcmm_map_trajectories/output/
+# Local manuscript assets; retain reproducible assembly programs under paper/scripts/.
+paper/manuscript/
+paper/figures/
+paper/tables/
+
+# Local reruns may contain authorized SICdb states or admission-level outputs.
+/replication_results/
+/validation/benchmarks/sicdb_showcase/input/
+/validation/benchmarks/sicdb_showcase/outputs/
+/validation/benchmarks/sicdb_raw_pipeline/local/
+
+# Author working history is retained locally, outside the software snapshot.
+/paper/revisions/
+/paper/replication/*
+!/paper/replication/fastlcmm_current_20261013_233732/
+# Paper assembly utilities are explicitly selected by the release allowlist.
+/paper/scripts/
+/docs/reviews/

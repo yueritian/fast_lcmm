@@ -1,0 +1,10 @@
+"parameter","estimate"
+"intercept class1",0.176683504849751
+"intercept class2",2.36977208967708
+"Time class1",0.810992867370746
+"Time class2",-2.91008837389758
+"I(Time^2) class1",-0.534084291704862
+"I(Time^2) class2",1.66967834530966
+"varcov 1",0.436755146588452
+"Linear 1 (intercept)",72.8500319506264
+"Linear 2 (std err)",5.64858115428452

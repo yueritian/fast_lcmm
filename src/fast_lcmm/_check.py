@@ -11,12 +11,12 @@ def are_you_ok(run_smoke_test: bool = True) -> bool:
         nonlocal ok_all
         c  = "\033[92m" if ok else "\033[91m"
         off= "\033[0m"
-        print(f"  {c}{'✓' if ok else '✗'}{off} {label:<30s} {detail}")
+        print(f"  {c}{'OK' if ok else 'FAIL'}{off} {label:<30s} {detail}")
         if not ok:
             ok_all = False
 
     print("=" * W)
-    print("  fastlcmm  ── Environment Check")
+    print("  fastlcmm -- Environment Check")
     print("=" * W)
 
     # 1. Python
@@ -49,7 +49,7 @@ def are_you_ok(run_smoke_test: bool = True) -> bool:
             # CUDA / GPU availability check
             c   = "\033[93m"   # Internal implementation note
             off = "\033[0m"
-            print(f"  {c}△{off} {'CUDA / GPU':<30s} "
+            print(f"  {c}WARN{off} {'CUDA / GPU':<30s} "
                   f"Not available  (CPU mode, slower)")
 
     # Internal implementation note
@@ -115,8 +115,8 @@ def are_you_ok(run_smoke_test: bool = True) -> bool:
     # Internal implementation note
     print()
     if ok_all:
-        print("  \033[92m All checks passed — fastlcmm is ready!\033[0m")
+        print("  \033[92m All checks passed - fastlcmm is ready!\033[0m")
     else:
-        print("  \033[91m Some checks failed. See ✗ items above.\033[0m")
+        print("  \033[91m Some checks failed. See FAIL items above.\033[0m")
     print("=" * W)
     return ok_all

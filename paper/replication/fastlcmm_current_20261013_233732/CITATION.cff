@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use fast_lcmm, please cite the software repository and the accompanying manuscript when available."
+title: "fast_lcmm: GPU-oriented latent class mixed models in Python"
+version: "1.0.0"
+repository-code: "https://github.com/yueritian/fast_lcmm"
+license: "Apache-2.0"
+authors:
+  - family-names: "chen"
+    given-names: "ph"
+date-released: 2026-07-01
+keywords:
+  - latent class mixed models
+  - longitudinal data
+  - lcmm
+  - PyTorch
+  - GPU computing
+
+

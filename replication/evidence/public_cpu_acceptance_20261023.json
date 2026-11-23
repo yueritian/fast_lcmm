@@ -1,0 +1,28 @@
+{
+  "public_comparisons_passed": 13,
+  "simulation_candidates_passed": 30,
+  "all_numerical_acceptance_pass": true,
+  "simulation_complete_datasets": 9,
+  "all_generated_K_recovered": true,
+  "selected_ARI": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "max_absolute_BIC_difference_from_original": 2.0590960048139095e-09,
+  "maximum_simulation_total_score": 4.801625482286909e-05,
+  "original_model_sources_changed": false,
+  "R_recomputed": false,
+  "new_device_or_clean_install_test": false,
+  "inputs_generated_from_zero": true,
+  "device": "cpu",
+  "validation_scope": "13 reference endpoints and 30 simulation candidates accepted in two run groups; original failed orchestration attempts remain logged separately",
+  "public_comparison_process_sec": 649.9429999999999,
+  "simulation_profile_wall_sec": 1217.850950299995
+}

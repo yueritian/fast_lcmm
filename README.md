@@ -1,219 +1,147 @@
-<p align="center">
-  <img src="docs/assets/logo.png" alt="FastLCMM logo" width="520">
-</p>
+<p align="center"><img src="docs/assets/logo.png" alt="FastLCMM logo" width="520"></p>
 
 # FastLCMM
 
-FastLCMM is a GPU-accelerated statistical computing framework for large-scale
-longitudinal medical trajectory modeling. The package implements latent class
-mixed models and latent process mixed models with PyTorch tensor operations,
-and uses R `lcmm` as a reference implementation for model-level,
-classification-level, fit-statistic, and runtime validation.
+**Paper baseline: [v1.1.1.dev1](https://github.com/yueritian/fast_lcmm/tree/v1.1.1.dev1).**
+FastLCMM implements latent class mixed models and latent process mixed models in
+Python/PyTorch. It combines analytic Gaussian random-effect marginalization,
+exact aggregation for common-random-intercept models, automatic differentiation
+and multi-start search on CPU or a compatible CUDA device.
 
-FastLCMM is designed as an independent PyTorch/GPU implementation under the
-same statistical modeling framework, with R `lcmm` used as the primary
-reference for model specification and validation. The package targets large
-samples, repeated starts, and multi-model screening workflows where transparent
-runtime and classification diagnostics are needed.
+The engine in this tag is byte-identical to the independently validated paper
+version. See [release notes](RELEASE.md), [citation](CITATION.cff) and the
+[replication guide](replication/README.md).
 
-New users can start with the quick smoke test below, then move to the detailed
-Chinese or English-facing documentation links. R users can also call the Python
-engine through the lightweight `reticulate` wrapper in `r/fastlcmm.R`.
+## Installation
 
-This repository is licensed under the Apache License 2.0.
+Python 3.11 is recommended for the pinned replication environment. CPU execution
+does not require R or CUDA. Install a suitable PyTorch build first, then:
 
-## Scope
-
-The current scope covers single-marker HLME/LCMM models and multivariate common
-latent process models. Evaluation is reported in layers: model framework
-parity, classification parity, likelihood/BIC agreement, optimization status,
-runtime status, and reproducibility.
-
-| Area | FastLCMM entry point | Current status | R lcmm reference |
-|---|---:|---|---|
-| Gaussian single-marker latent class mixed model | `hlme()` | Implemented and covered by validation scripts | `hlme()` |
-| Random intercept and random slope | `hlme()` | Implemented | `hlme(random=...)` |
-| Class-membership covariates | `hlme(classmb=...)` | Implemented | `hlme(classmb=...)` |
-| Single-marker latent process model | `lcmm()` | Implemented | `lcmm()` |
-| Linear link | `lcmm(link="linear")` | Implemented | `link="linear"` |
-| Beta link | `lcmm(link="beta")` | Implemented with R-style beta parameterization and stabilized beta CDF integration | `link="beta"` |
-| Splines link | `lcmm(link="splines")` | Implemented | `link="5-quant-splines"` |
-| Thresholds link | `lcmm(link="thresholds")` | Implemented; run through explicit dedicated validation because integration is slow | `link="thresholds"` |
-| EPOCE / Diffepoce | `epoce()`, `Diffepoce()` | Implemented helper API | lcmm post-fit workflow |
-| Wald / externVar / VarExpl | `WaldMult()`, `externVar()`, `VarExpl()` | Helper API available; validate separately before making primary claims | lcmm post-fit workflow |
-| Multivariate common latent process | `multlcmm()` | Implemented for the validation scope | `multlcmm()` |
-| Multivariate nonlinear / ordinal links | `multlcmm(link=[...])` | Linear, beta, and splines are in the regular suite; thresholds is small-scale/smoke by default | `multlcmm(link=...)` |
-| Jointlcmm / mpjlcmm | Not exported | Out of current scope | `Jointlcmm()`, `mpjlcmm()` |
-
-## Quick Start
-
-Python 3.11 or 3.12 is recommended. CUDA is optional; all smoke checks below run on CPU.
-
-For details, see [Chinese quick start](docs/zh/01_quickstart.md), [validation protocol](validation/README.md), and [R interface](r/README.md). R users can run `Rscript --vanilla r/smoke_test.R` for a lightweight wrapper check.
-
-```powershell
+```text
 git clone https://github.com/yueritian/fast_lcmm.git
 cd fast_lcmm
-
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -e .[dev,validation]
-# For runtime-only installs, use: python -m pip install -e .[validation]
-python tests/smoke_python_api.py
-python -m pytest tests -q
+git checkout v1.1.1.dev1
+python -m pip install -e ".[dev,validation]"
+python -m pip install -r replication/requirements-replication.txt
 ```
 
+Tested numerical versions are in
+[requirements-public-pinned.txt](replication/requirements-public-pinned.txt).
+PyTorch 2.11.0+cu130 and CUDA 13.0 describe the GPU performance environment;
+CPU execution does not require that GPU setup.
 
-## Minimal Example
+## Minimal CPU example
 
 ```python
-from fast_lcmm import hlme, postprob, simulate_lcmm
+from fast_lcmm import hlme, simulate_lcmm, summarytable
 
-df = simulate_lcmm(n_subjects=200, n_timepoints=24, seed=20260613)
-fit = hlme(
-    df,
-    "Y ~ Time + I(Time^2)",
-    subject="ID",
-    ng=2,
-    random="~ 1",
-    mixture="~ Time + I(Time^2)",
-    rep=20,
-    maxiter=10,
-    device="cuda",
-    verbose=False,
+data = simulate_lcmm(
+    n_subjects=50, n_timepoints=10, n_classes=2, seed=42
+).drop(columns=["true_class"])
+m1 = hlme(
+    data=data, fixed="Y ~ Time", subject="ID", ng=1,
+    random="~ 1", rep=1, maxiter=100, seed=13,
+    device="cpu", dtype="float64", verbose=False
 )
-
-classes = postprob(fit)
-print(fit.BIC)
-print(classes.head())
+m2 = hlme(
+    data=data, fixed="Y ~ Time", subject="ID", ng=2,
+    mixture="~ Time", random="~ 1", B=m1, rep=5, maxiter=100,
+    seed=13, device="cpu", dtype="float64", verbose=False
+)
+print(summarytable(m1, m2))
+print(m2.pprob.head())
 ```
 
-## Validation
+`B` supplies the lower-class model used to initialize the search. Results expose
+log-likelihood, BIC, posterior classification and per-start diagnostics. The
+[two-marker example](replication/worked_example.py) generates its own input.
 
-The public validation system uses generated data with documented generation
-parameters. It does not depend on private clinical datasets. R and Python
-scripts are stored side by side under `validation/benchmarks`.
+## Model scope
 
-Validation output is intentionally more detailed than pass/fail. The main
-summary table reports:
+| Entry point | Purpose | Paper validation |
+|---|---|---|
+| `hlme()` | Gaussian single-outcome models, random intercept/slope, class-membership covariates | Continuous K=2 references |
+| `lcmm()` | Single-outcome latent process; linear, beta, I-spline or threshold links | Continuous links; ordinal interfaces are outside the paper's continuous profile |
+| `multlcmm()` | Multiple markers sharing a latent process; repeated starts and optional retained modes | Continuous linear/beta/I-spline, saved-state checks, four-marker scale |
 
-- `model_parity`
-- `classification_parity`
-- `likelihood_agreement`
-- `optimization_status`
-- `runtime_status`
+Exact-aggregation performance results concern the common random intercept path.
+See the [English](docs/en/02_api_reference.md) and
+[Chinese](docs/zh/02_api_reference.md) API guides for broader implementation scope.
+Joint longitudinal-survival models, multivariate class-membership covariates and
+prediction intervals are not provided. Multivariate residual `sigma` is not a
+parameter standard error. The optional R interface uses [reticulate](r/README.md).
 
-For nonlinear multivariate beta-link models, classification parity and BIC
-agreement are interpreted separately. If R estimates evaluated under the
-FastLCMM likelihood agree but independent FastLCMM optimization converges to a
-nearby local optimum, the case is reported as classification-level parity with
-optimization-level discrepancy.
+## Replication
 
-Machine configuration used for the 1.0 parity runs:
+Use a new output directory for each run. The representative profile is CPU-only
+and does not start R:
 
-| Component | Configuration |
+```text
+python replication/run_default.py --out replication_results/my_quick_run
+```
+
+The complete public numerical route regenerates inputs and imports current
+source. The nonlinear profile is a separate group:
+
+```text
+python replication/run_public.py --group all --device cpu --engine current --out replication_results/my_public_run
+python replication/run_full.py --scope nonlinear --out replication_results/my_nonlinear_run
+```
+
+| Verified profile | Recorded result |
 |---|---|
-| CPU | Intel Core i7-7700 |
-| Memory | 32 GB |
-| Disk | NVMe SSD |
-| GPU | MSI GeForce RTX 3060 12 GB |
-| R workers | 4 |
-| Main protocol | `n=500`, `timepoints=24`, `k=2`, `rep=50`, `maxiter=10` |
+| Public numerical reference | 13/13; converged Fast/R references, ARI=1, absolute BIC differences below 0.001 |
+| Known-class simulation | 30/30 audited; nine prespecified grids select generating K, selected ARI=1 |
+| Nonlinear models | 12/12; original-row likelihood, total score, information and posterior checks |
+| Public scale | 6,000 units, 240,000 rows, four markers; K=1–5 audited, BIC selects K=4 |
+| Independent device | Public CPU/nonlinear/GPU profiles passed with the same 20 engine modules |
+| Delivery checks | 16/16 logging, resource and resume tests; no failures or skips |
 
-Main entry point:
+These results concern the declared models, grids, budgets and hardware. Cached
+R numerical references do not create new paired speed ratios when reused with
+new FastLCMM times. [Evidence](replication/evidence/) identifies each run.
 
-```powershell
-python validation/run_validation.py --suite single --subjects 500 --timepoints 24 --ng 2 --rep 50 --maxiter 10 --r-workers 4
-python validation/run_validation.py --suite multi  --subjects 500 --timepoints 24 --ng 2 --rep 50 --maxiter 10 --r-workers 4
+GPU protocols, resource limits and provenance-checked recovery are described in
+[replication/README.md](replication/README.md). CPU launch checks require
+2.75 GiB available RAM; larger GPU workflows require 3.25 GiB, with 3.5 GiB
+recommended. Jobs run sequentially and retain accepted results and logs.
+
+### SICdb
+
+The hourly SICdb 1.0.8 application contains 6,017 ICU admissions, 237,249 rows and
+four markers. [Independent preprocessing](validation/benchmarks/sicdb_raw_pipeline/README.md)
+reads authorized raw tables and checks three analysis inputs against public
+canonical numerical fingerprints. Admission-level inputs, clinical states and
+posteriors are not distributed. Operators obtain their own
+[SICdb access](https://physionet.org/content/sicdb/1.0.8/).
+
+## Documentation and checks
+
+- [English documentation](docs/en/README.md) / [中文文档](docs/zh/README.md)
+- [Parameterization](docs/en/08_parameterization.md) / [参数化](docs/zh/08_parameterization.md)
+- [Current and historical replication](replication/README.md)
+- [Paper figures and public aggregate sources](paper/README.md)
+- [Validated source manifest](replication/CURRENT_RELEASE_SOURCE.json)
+
+The focused delivery suite does not fit models or start R:
+
+```text
+python -m pytest tests/test_job_logger.py tests/test_replication_atomic_io.py tests/test_replication_resource_resume.py -q
 ```
 
-Long R thresholds runs should be executed explicitly:
+Other [tests](tests/README.md) include numerical fits and longer statistical
+checks. The immutable [reference archive](paper/replication/fastlcmm_current_20261013_233732/)
+contains historical drivers, public synthetic inputs and numerical references.
+Archived engines are selected explicitly.
 
-```powershell
-python validation/run_validation.py --suite thresholds-special --thresholds-subjects 100 --timepoints 24 --ng 2 --rep 50 --maxiter 10 --r-workers 4 --allow-long-thresholds-r --timeout-sec 7200
-```
+## Citation and license
 
-Threshold-link models are computationally heavier on both sides. They are not
-part of the default long-run core table; use them as small-scale smoke checks or
-supplementary validation unless a dedicated long-run plan is recorded.
+Cite [v1.1.1.dev1](https://github.com/yueritian/fast_lcmm/tree/v1.1.1.dev1) and
+[CITATION.cff](CITATION.cff). Add the manuscript citation when published. This
+tag is the reproducible development snapshot used by the paper.
 
-### Runtime and Classification Evidence
-
-The tables below summarize the 1.0 validation runs against the R `lcmm`
-reference. Single-marker cases use `n=500`, `timepoints=24`, `K=2`, `rep=50`,
-`maxiter=10`, and `r-workers=4`. Multivariate linear/beta/splines cases use the
-same `n=500` main protocol; the multivariate thresholds case is reported as a
-bounded thresholds validation run because thresholds integration is substantially
-heavier.
-
-Single-marker validation:
-
-| Case | Data and run parameters | FastLCMM time | R `lcmm` time | Speedup | R-vs-Fast classification | BIC diff Fast-R | Conv Fast/R |
-|---|---|---:|---:|---:|---|---:|---|
-| `hlme_random_intercept` | `n=500`, `t=24`, `K=2`, `rep=50`, `maxiter=10` | 43.17 s | 148.04 s | 3.43x | ARI/aligned = 1.000 / 1.000 | -0.002 | 1 / 1 |
-| `hlme_random_slope` | `n=500`, `t=24`, `K=2`, `rep=50`, `maxiter=10` | 109.05 s | 183.37 s | 1.68x | ARI/aligned = 1.000 / 1.000 | -0.002 | 1 / 1 |
-| `hlme_classmb` | `n=500`, `t=24`, `K=2`, `rep=50`, `maxiter=10` | 46.64 s | 204.67 s | 4.39x | ARI/aligned = 1.000 / 1.000 | -0.003 | 1 / 1 |
-| `lcmm_linear` | `n=500`, `t=24`, `K=2`, `rep=50`, `maxiter=10` | 55.20 s | 83.05 s | 1.50x | ARI/aligned = 1.000 / 1.000 | 0.005 | 1 / 1 |
-| `lcmm_beta` | `n=500`, `t=24`, `K=2`, `rep=50`, `maxiter=10` | 132.38 s | 251.84 s | 1.90x | ARI/aligned = 0.992 / 0.998 | 0.329 | 1 / 1 |
-| `lcmm_splines` | `n=500`, `t=24`, `K=2`, `rep=50`, `maxiter=10` | 71.85 s | 186.16 s | 2.59x | ARI/aligned = 0.992 / 0.998 | 0.238 | 1 / 1 |
-| `lcmm_thresholds` | `n=500`, `t=24`, `K=2`, `rep=50`, `maxiter=10` | 83.83 s | 780.53 s | 9.31x | ARI/aligned = 1.000 / 1.000 | 0.081 | 1 / 1 |
-
-Multivariate validation:
-
-| Case | Data and run parameters | FastLCMM time | R `lcmm` time | Speedup | R-vs-Fast classification | BIC diff Fast-R | Conv Fast/R |
-|---|---|---:|---:|---:|---|---:|---|
-| `mult_linear_linear` | `n=500`, `t=24`, `K=2`, `rep=50`, `maxiter=10` | 102.31 s | 1349.45 s | 13.19x | ARI/aligned = 1.000 / 1.000 | -0.022 | 1 / 1 |
-| `mult_linear_beta` | `n=500`, `t=24`, `K=2`, `rep=50`, `maxiter=10` | 345.84 s | 2986.92 s | 8.64x | ARI/aligned = 1.000 / 1.000 | -2.436 | 1 / 2 |
-| `mult_linear_splines` | `n=500`, `t=24`, `K=2`, `rep=50`, `maxiter=10` | 219.95 s | 2360.94 s | 10.73x | ARI/aligned = 1.000 / 1.000 | 0.018 | 1 / 1 |
-| `mult_linear_thresholds` | bounded thresholds run: `n=20`, `t=24`, `K=2`, `rep=1`, `maxiter=50` | 59.17 s | 308.27 s | 5.21x | ARI/aligned = 1.000 / 1.000 | -0.899 | 1 / 1 |
-
-For `mult_linear_beta`, the R reference convergence code is reported alongside
-classification-level parity and likelihood-formula agreement. For
-`mult_linear_thresholds`, the bounded thresholds validation run is reported separately from
-the n=500 main protocol because ordinal thresholds integration is the heaviest
-validation path.
-
-### Current Validation Snapshot
-
-As of the 2026-06-28 validation snapshot, the regular non-threshold K=2 suite
-supports the main FastLCMM parity claims. A K-selection run over `K=1,2,3,4`
-selected `K=2` for both FastLCMM and R `lcmm` in `hlme_random_intercept`,
-`lcmm_beta`, `mult_linear_linear`, and `mult_linear_beta`.
-
-For `mult_linear_beta`, report classification parity and likelihood-formula
-agreement separately from optimizer status. When the R reference fit has
-`conv=2`, the correct label is R convergence review, not a formula-level
-failure.
-
-Threshold-link models are computationally heavy on both sides, and R is usually
-slower. They remain implemented, but are treated as small/medium dedicated or
-supplementary validation unless a dedicated long-run plan is recorded.
-
-To collect compact validation tables:
-
-```powershell
-python validation/collect_validation_summaries.py validation/reports/benchmarks --out validation/reports/benchmarks/compact_summary.csv
-```
-
-## Documentation
-
-English and Chinese documentation are available under `docs/en` and `docs/zh`.
-
-- [English Documentation Index](docs/en/README.md)
-- [Chinese Documentation Index](docs/zh/README.md)
-- [01 Quick Start](docs/en/01_quickstart.md) / [中文](docs/zh/01_quickstart.md)
-- [02 API Reference](docs/en/02_api_reference.md) / [中文](docs/zh/02_api_reference.md)
-- [03 Feature Parity](docs/en/03_feature_parity.md) / [中文](docs/zh/03_feature_parity.md)
-- [04 Generated Data](docs/en/04_generated_data.md) / [中文](docs/zh/04_generated_data.md)
-- [05 Validation Protocol](docs/en/05_validation_protocol.md) / [中文](docs/zh/05_validation_protocol.md)
-- [06 Project Structure](docs/en/06_project_structure.md) / [中文](docs/zh/06_project_structure.md)
-- [07 R Interface](docs/en/07_r_interface.md) / [中文](docs/zh/07_r_interface.md)
-
-## Citation
-
-Please see [CITATION.cff](CITATION.cff). Formal manuscript citation should be
-updated after benchmark reruns and manuscript submission.
+FastLCMM uses [Apache License 2.0](LICENSE), compatible with GPLv3. R `lcmm` is a
+separately installed reference implementation, not a Python runtime requirement.
 
 
 

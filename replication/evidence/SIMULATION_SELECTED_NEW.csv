@@ -1,0 +1,10 @@
+dataset,selected_K,generated_K,ARI,pass_
+truth_clean_k2_core4_n300_t12,2,2,1.0,True
+truth_clean_k2_seed20260723_core4_n300_t12,2,2,1.0,True
+truth_clean_k2_seed20260724_core4_n300_t12,2,2,1.0,True
+truth_clean_k3_core4_n300_t12,3,3,1.0,True
+truth_clean_k3_seed20260725_core4_n300_t12,3,3,1.0,True
+truth_clean_k3_seed20260726_core4_n300_t12,3,3,1.0,True
+truth_clean_k4_core4_n300_t12,4,4,1.0,True
+truth_clean_k4_seed20260727_core4_n300_t12,4,4,1.0,True
+truth_clean_k4_seed20260728_core4_n300_t12,4,4,1.0,True

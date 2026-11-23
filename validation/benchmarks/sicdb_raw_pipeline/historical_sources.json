@@ -1,0 +1,124 @@
+{
+  "source_revision": "94799d90133b3c24aae90c271449fbac7f297d58",
+  "files": [
+    {
+      "source": "config/itemids.py",
+      "kept": "literal assignments",
+      "normalized_utf8_without_bom_sha256": "aa6a913a56645cb80283359cf55b529f8be23636292a091edccc0359eaaac03f",
+      "git_blob_sha1": "273028b63626aab5452ffe05ec4d2d7b51213d51"
+    },
+    {
+      "source": "config/settings.py",
+      "kept": "literal assignments",
+      "normalized_utf8_without_bom_sha256": "1f7e89fbd330820c3a2227ee69e270738cb5f97f20919be6095e9a183c6667df",
+      "git_blob_sha1": "2f2a1708dd4ab3eec15af341c8753305729d581a"
+    },
+    {
+      "source": "concepts/core/base_cohort.py",
+      "functions": [
+        "base_cohort_query"
+      ],
+      "normalized_utf8_without_bom_sha256": "b47ad08adf5ca997a488aaa570e13c73c7b04e310edc29e078b1e0099ca42675",
+      "git_blob_sha1": "b516391e83e740dfeea06bfb7d7dad8af612fc15"
+    },
+    {
+      "source": "concepts/core/labs_hourly.py",
+      "functions": [
+        "_ids",
+        "_between",
+        "labs_events_query",
+        "labs_hourly_query"
+      ],
+      "normalized_utf8_without_bom_sha256": "57b764e430325be48e30a855607c67f2c480bf30a0c83cb9462fec4883c828ce",
+      "git_blob_sha1": "042afc73ac6e0c87e43931a4d07f5efed65a5c49"
+    },
+    {
+      "source": "concepts/core/vitals_hourly.py",
+      "functions": [
+        "_ids",
+        "_between",
+        "vitals_hourly_query"
+      ],
+      "normalized_utf8_without_bom_sha256": "301fb258aaefe77b263a6ea163859dbc41591ddd3660c5219bdb92a7572eef2b",
+      "git_blob_sha1": "2151d62d52840fc0da13789955a1f2b31378f830"
+    },
+    {
+      "source": "concepts/core/vis_hourly.py",
+      "functions": [
+        "_drug_values_sql",
+        "_clean_case",
+        "vis_events_query",
+        "vis_hourly_query"
+      ],
+      "normalized_utf8_without_bom_sha256": "ab2d14fc801b9a4e64a5f42ebe320c038dd4f1724ad13be6e3becb343e26138f",
+      "git_blob_sha1": "59aafbf41964435eac037650124597d2ba073888"
+    },
+    {
+      "source": "concepts/core/ventilation_hourly.py",
+      "functions": [
+        "_ids",
+        "_all_setting_ids",
+        "_setting_case",
+        "_clean_value_case",
+        "ventilation_hourly_query"
+      ],
+      "normalized_utf8_without_bom_sha256": "b196ae0cadeaefeccced2e39c7fb166bb13885ef146c1da82bca57c7e8546602",
+      "git_blob_sha1": "cb862ba10f34cad4d94b050d816a3d3583a0d910"
+    },
+    {
+      "source": "concepts/core/urine_rtt_hourly.py",
+      "functions": [
+        "_ids",
+        "_crrt_signal_rows",
+        "urine_rtt_hourly_query"
+      ],
+      "normalized_utf8_without_bom_sha256": "d7ad41fee5686e9b9e3e372356875811d07cf7c8ae583c2e3c60c8b6b67c3440",
+      "git_blob_sha1": "5821ba5fe778684d2f0bf1d5ab05d9b8422b13c8"
+    },
+    {
+      "source": "concepts/core/rass_hourly.py",
+      "functions": [
+        "_ids",
+        "rass_hourly_query"
+      ],
+      "normalized_utf8_without_bom_sha256": "e9ab8df9af7817f1a877256844db06abb6be38cce7c535d5315de76f35ee87bf",
+      "git_blob_sha1": "5db6d5d0730a7c6fae100722cc1772bdb0595221"
+    },
+    {
+      "source": "concepts/core/sofa_hourly.py",
+      "functions": [
+        "sofa_hourly_query"
+      ],
+      "normalized_utf8_without_bom_sha256": "57c7dc150243e22d2a7104f13128e356091367956587282929fc9bbc8eb561c5",
+      "git_blob_sha1": "f64b8f228bf9760451f32911c8f0e2c0b9bd34ba"
+    },
+    {
+      "source": "concepts/medications/antibiotics.py",
+      "functions": [
+        "_antiinfective_rows_sql",
+        "antibiotic_events_query",
+        "antibiotic_proxy_query"
+      ],
+      "normalized_utf8_without_bom_sha256": "704c0ff7d55bf5e3a12d7b6b172fbbd5d465519c84d0ebf3727dbda2bb27c0f7",
+      "git_blob_sha1": "8a834685f1f661abe4800737115e8c24e9a4b39c"
+    },
+    {
+      "source": "concepts/sepsis/sepsis3.py",
+      "functions": [
+        "sepsis3_proxy_query"
+      ],
+      "normalized_utf8_without_bom_sha256": "2c6a9400ee2edc125a0e155a457bbc5cd57e2a8024ac110bd51a16ba08d6d157",
+      "git_blob_sha1": "9a5faa88e31195b48b0ea0f2454bab96e7e0dac0"
+    },
+    {
+      "source": "concepts/sepsis/septic_shock.py",
+      "functions": [
+        "_lactate_condition",
+        "septic_shock_proxy_query"
+      ],
+      "normalized_utf8_without_bom_sha256": "1d272efa11790188de3090368ec35d1211f1e27f4e8878ec84d9e1249684395a",
+      "git_blob_sha1": "6301ada7204da896eca5b7ca4eaceb4a77dd9148"
+    }
+  ],
+  "note": "Static SQL functions and literal settings; no runtime import of source project. Historical panel script unversioned; candidate reconstruction is explicitly unverified."
+}

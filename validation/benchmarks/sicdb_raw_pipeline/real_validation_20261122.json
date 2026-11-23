@@ -1,0 +1,120 @@
+{
+  "date": "2026-11-22",
+  "dataset_version": "1.0.8",
+  "raw_reconstruction_completed": true,
+  "current_execution_code_hashes_all_match": true,
+  "numerical_input_equivalence": true,
+  "elapsed_sec": 360.692,
+  "peak_process_RSS_bytes": 1268809728,
+  "executed_config": {
+    "dataset_version": "1.0.8",
+    "profile": "historical_20260702_candidate",
+    "duckdb_memory_mb": 1024,
+    "process_rss_limit_mb": 2048,
+    "threads": 1,
+    "workspace_limit_mb": 16384,
+    "spill_limit_mb": 8192,
+    "minimum_free_disk_mb": 2048,
+    "wall_time_limit_sec": 7200,
+    "progress_interval_sec": 10,
+    "max_stage_rows": 50000000,
+    "subset_sizes": [
+      50,
+      300
+    ],
+    "subset_seed": 20260702
+  },
+  "code_sha256": {
+    "atomic_io.py": "8cc427bf6855b85db021e68421b0e2ebdfd29c106c01761dcc0e9fcd45734fbd",
+    "audit_frozen.py": "12eab8044948feb76c579874028167995af79accc87cf393de0562efdd0bbed8",
+    "pipeline.py": "343724d6d17c80039abe60c6edd5aaa90a16760defe54b458d2cce593d273a49",
+    "rules\\__init__.py": "676c309f1aa73f6f832299f4dc06cb8acd040c040b96c025275fc48198f0bdc8",
+    "rules\\antibiotics.py": "40522eed5cd951ed2b65734cc65e48a7c9ce7e5abbfd97f1ca74c551676ddc44",
+    "rules\\base_cohort.py": "e957efbd8e0219e09f72dd6f4757e1c65c548d0fe36c069b7172ecbfb35f60fd",
+    "rules\\common.py": "ce6026a4ef8ebff53c52be33b4254d64c4ca1335401cc0cdde101ed892a2f511",
+    "rules\\itemids.py": "98cd6d26a8b1eb2d740d726db4bc436a01b811eca3c4cc4b06c75056987049e3",
+    "rules\\labs_hourly.py": "aa5282ba5efc8904f3eefd9251b848cc0038cb94867c9b487fb38245350de12b",
+    "rules\\rass_hourly.py": "168d35e628fc4cdb85ee0a2f202124545f02b9d066c17419196a4e09cc06f9b8",
+    "rules\\sepsis3.py": "973c9d94412eac8af20d6d4edbe34c423838d752de49765597f88ddc607cb1e6",
+    "rules\\septic_shock.py": "0c8e3cfd1da1d3c5d5221fe274bcfac051dc19675a8001dd7decfde46f644c8d",
+    "rules\\settings.py": "9886c0e8a8850f6d7d5403781863df485978e854533f66947d6beed348a5f2c2",
+    "rules\\sofa_hourly.py": "62ecb07ee99832c2d643aff77e24f0f95d06c83d97d2c6c24f03ee463bcaadae",
+    "rules\\urine_rtt_hourly.py": "439c98d2314edc228743ae67b45c89bfd61ab715e13f91d816c834e64a20aca2",
+    "rules\\ventilation_hourly.py": "0bace008dd9ccd9ef17fd1b2fa4e63803a30130642b0a6b36bad3120c1c48628",
+    "rules\\vis_hourly.py": "cc36ae5479da63460821f58a5238fddca653f04ed06939df6c3bb501e863cf3a",
+    "rules\\vitals_hourly.py": "ce1eaad2716fc6a096190f04d42ecfa6329041945a9791e755b87f9612eeefa8"
+  },
+  "raw_compressed_sha256": {
+    "cases": "5be0d80295ac774be0f7a7b79d6de4b6ea9daac31aa9864f75ecf5f1f5c1b76d",
+    "d_references": "5bfa38ae03ad5d88dc9e367254c1f80c8f10f7058535d67af7eceb732d803f58",
+    "laboratory": "3cd9a33b3835985bc9dba6ed83a31b18eaec0ff9f12e95db86c87e0f01c3631a",
+    "medication": "a5bfbb7b0e1ac036e77eef8052708030af6a698a674f58ce01e87bef40d513ee",
+    "data_float_h": "7d28c16d4cbc4cab778323f0875cf9e770cc2c351392b0695c5b322c7ef9a8c3",
+    "data_range": "563dd7dafc2062b2de7f7d15c58b5878d66da8620b0ac590b3da8098c4c2d318"
+  },
+  "versions": {
+    "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:09:58) [MSC v.1929 64 bit (AMD64)]",
+    "executable": "C:\\ProgramData\\miniconda3\\python.exe",
+    "duckdb": "1.5.5",
+    "numpy": "2.4.6"
+  },
+  "completed_stages": 24,
+  "files": {
+    "fastlcmm_primary_0_72h_min12.parquet": {
+      "N": 6017,
+      "L": 237249,
+      "M": 4,
+      "comparison": {
+        "same_shape": true,
+        "same_ID_Time": true,
+        "values_close": true,
+        "values_exact": true,
+        "atol": 0.0,
+        "rtol": 0.0,
+        "canonical_numeric_sha256_match": true,
+        "method": "canonical numeric fingerprint; no paired reference rows read"
+      },
+      "sha256": "4d50fe8b8f68a4498ffee7d1e5788c53b321fa9bcfb6c564b45566ea306ca377"
+    },
+    "reference_subset_n50.csv": {
+      "N": 50,
+      "L": 1872,
+      "M": 4,
+      "comparison": {
+        "same_shape": true,
+        "same_ID_Time": true,
+        "values_close": true,
+        "values_exact": true,
+        "atol": 0.0,
+        "rtol": 0.0,
+        "canonical_numeric_sha256_match": true,
+        "method": "canonical numeric fingerprint; no paired reference rows read"
+      },
+      "sha256": "e58e96a00f885dccc27bc5ed926673a0de1156dac1777c0c91c05b21cf7ae57a"
+    },
+    "reference_subset_n300.csv": {
+      "N": 300,
+      "L": 11433,
+      "M": 4,
+      "comparison": {
+        "same_shape": true,
+        "same_ID_Time": true,
+        "values_close": true,
+        "values_exact": true,
+        "atol": 0.0,
+        "rtol": 0.0,
+        "canonical_numeric_sha256_match": true,
+        "method": "canonical numeric fingerprint; no paired reference rows read"
+      },
+      "sha256": "7d0fd03e9da799bc644963452710639a33fdf59f8e8e4a5cae108485ba9b0f3f"
+    }
+  },
+  "raw_patient_rows_exported": false,
+  "model_jobs": 0,
+  "R_jobs": 0,
+  "tests": {
+    "preprocessing_and_auditing": 17,
+    "logging_and_resume": 14
+  },
+  "note": "Fresh raw run after bounded atomic-write retry was added. Every execution-code fingerprint matches the current standalone program."
+}

@@ -1,0 +1,2 @@
+subjects,rows,K,cpu_median_ms,gpu_median_ms,cpu_over_gpu,absolute_loglik_difference,max_gradient_difference,repeats,scope
+6017,237249,2,31.62629995495081,8.514900109730661,3.7142302959971185,1.1641532182693481e-10,2.1245796233415604e-09,20,fixed_parameters_forward_plus_backward; excludes input preparation and fit search

@@ -7,6 +7,7 @@
 ```powershell
 git clone https://github.com/yueritian/fast_lcmm.git
 cd fast_lcmm
+git checkout v1.1.1.dev1
 ```
 
 ## 2. 安装 Python 环境
@@ -26,7 +27,7 @@ python -m pip install -e .[dev,validation]
 python -m pip install -e .[validation]
 ```
 
-## 3. 检查 R 环境
+## 3. 可选的 R 参照环境
 
 R 仅用于运行 reference validation，不是 FastLCMM 主程序的必要运行条件。验证环境建议安装 R 和 `lcmm`：
 
@@ -72,7 +73,9 @@ fit = hlme(
     mixture="~ Time + I(Time^2)",
     rep=20,
     maxiter=10,
-    device="cuda",
+    device="cpu",
+    dtype="float64",
+    seed=13,
     verbose=False,
 )
 

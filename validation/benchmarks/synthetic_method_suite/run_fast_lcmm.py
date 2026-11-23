@@ -35,7 +35,7 @@ def aligned_rate(reference: np.ndarray, candidate: np.ndarray) -> float:
     labels_ref = sorted(np.unique(reference).tolist())
     labels_cand = sorted(np.unique(candidate).tolist())
     if len(labels_ref) != len(labels_cand) or len(labels_cand) > 8:
-        return float(np.mean(reference == candidate))
+        return float("nan")
     best = 0.0
     for perm in permutations(labels_ref):
         mapping = dict(zip(labels_cand, perm))
@@ -48,7 +48,11 @@ def prepare_data(path: Path) -> pd.DataFrame:
     df = pd.read_csv(path)
     span = float(df["Y"].max() - df["Y"].min())
     df["Y01"] = np.clip((df["Y"] - df["Y"].min()) / span, 1e-4, 1 - 1e-4)
-    df["Yord"] = pd.qcut(df["Y"], q=4, labels=False, duplicates="drop").astype(int) + 1
+    if "Y_ord" in df.columns:
+        df["Yord"] = df["Y_ord"].astype(int)
+    else:
+        # Backward-compatible fallback for legacy benchmark inputs only.
+        df["Yord"] = pd.qcut(df["Y"], q=4, labels=False, duplicates="drop").astype(int) + 1
     df["Y2"] = df["Y"] + 0.25 * np.sin(df["Time"]) + np.random.default_rng(123).normal(0, 0.15, len(df))
     return df
 
@@ -61,6 +65,14 @@ def strip_simulation_metadata(df: pd.DataFrame) -> pd.DataFrame:
     Keeping this separation explicit makes leakage audits reproducible.
     """
     return df.drop(columns=[c for c in ["generated_class", "true_class"] if c in df.columns])
+
+
+def truth_for_model(df: pd.DataFrame, model) -> np.ndarray:
+    truth_lookup = df.groupby("ID")["generated_class"].first()
+    truth = truth_lookup.reindex(np.asarray(model.subject_ids))
+    if truth.isna().any():
+        raise ValueError("model subject IDs do not align with generated truth labels")
+    return truth.to_numpy(dtype=int)
 
 
 def save_fast_parameters(model, path: Path) -> None:
@@ -87,9 +99,9 @@ def save_fast_parameters(model, path: Path) -> None:
     pd.DataFrame(rows).to_csv(path, index=False)
 
 
-def fit_fast(method: str, df: pd.DataFrame, ng: int, rep: int, maxiter: int, device: str):
+def fit_fast(method: str, df: pd.DataFrame, ng: int, rep: int, maxiter: int, device: str, seed: int):
     def fit_model(target_ng: int, B=None):
-        kwargs = dict(subject="ID", ng=target_ng, rep=rep, maxiter=maxiter, device=device, verbose=False, B=B)
+        kwargs = dict(subject="ID", ng=target_ng, rep=rep, maxiter=maxiter, device=device, seed=seed, verbose=False, B=B)
         if method == "hlme_random_intercept":
             return hlme(df, "Y ~ Time + I(Time^2)", random="~ 1", mixture="~ Time + I(Time^2)", nwg=True, **kwargs)
         if method == "hlme_random_slope":
@@ -124,6 +136,7 @@ def main() -> None:
     parser.add_argument("--maxiter", type=int, default=10)
     parser.add_argument("--ng", type=int, default=2)
     parser.add_argument("--device", default="cuda")
+    parser.add_argument("--seed", type=int, default=13)
     parser.add_argument("--methods", default="all")
     args = parser.parse_args()
 
@@ -139,7 +152,7 @@ def main() -> None:
 
     for method in selected:
         t0 = time.perf_counter()
-        model = fit_fast(method, fit_df, args.ng, args.rep, args.maxiter, args.device)
+        model = fit_fast(method, fit_df, args.ng, args.rep, args.maxiter, args.device, args.seed)
         elapsed = time.perf_counter() - t0
         pp = model.pprob.copy()
         pp.to_csv(out / f"{method}_fast_postprob.csv", index=False)
@@ -173,11 +186,12 @@ def main() -> None:
                     "fast_loglik": rep_loglik,
                 })
         if "generated_class" in df.columns:
-            gen = df.groupby("ID")["generated_class"].first().to_numpy(dtype=int)
+            gen = truth_for_model(df, model)
             fast_class = np.asarray(model.assigned_class, dtype=int) + 1
             if len(gen) == len(fast_class):
                 row["generated_ari"] = adjusted_rand_index(gen, fast_class)
-                row["generated_aligned"] = aligned_rate(gen, fast_class)
+                if int(args.ng) == int(np.unique(gen).size):
+                    row["generated_aligned"] = aligned_rate(gen, fast_class)
 
         if not r_summary.empty and method in set(r_summary["method"]):
             rr = r_summary.loc[r_summary["method"] == method].iloc[0]

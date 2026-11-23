@@ -1,0 +1,20 @@
+{
+  "revision": 6,
+  "changed_production_files": [
+    {
+      "path": "src/fast_lcmm/_beta_optimizer.py",
+      "before": "df60f690382be2487f9dc312815440f92d77c77a2a11bfb4a91ca5688c661e23",
+      "after": "1e7814391f57ed9763f0dd876d9a4d0da620b61e97d9a2a0e6c9a84dc6fc61bb"
+    },
+    {
+      "path": "src/fast_lcmm/_multlcmm.py",
+      "before": "504f73b8bf49309d8624535fffaea0f580cd8ed365250e8e8b78e195c6f0edc0",
+      "after": "93a796633d6231c18e71321548b73b7eb2a8522a08c1180f480d7ae7c4c44918"
+    }
+  ],
+  "new_tests": [
+    "tests/test_beta_canonical_certificate.py",
+    "tests/test_final_certificate_selection.py"
+  ],
+  "thresholds_unchanged": true
+}

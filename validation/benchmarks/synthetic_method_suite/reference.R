@@ -39,6 +39,7 @@ if (!is.na(r_workers) && r_workers > 1L) {
 }
 
 fit_case <- function(method) {
+  set.seed(20260719)
   t0 <- proc.time()[["elapsed"]]
   if (method == "hlme_random_intercept") {
     m1 <- hlme(Y ~ Time + I(Time^2), random = ~ 1, subject = "ID", ng = 1, data = fit_df, maxiter = minit_maxiter)

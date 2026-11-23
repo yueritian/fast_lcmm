@@ -1,5 +1,8 @@
 # R Interface
 
+> This optional wrapper accompanies `v1.1.1.dev1`. The default Python/CPU reproduction does not require R; matched R reference experiments are separate protocols.
+
+
 FastLCMM is implemented in Python. This directory provides a lightweight R bridge through `reticulate` for users who prefer to start from R scripts.
 
 This is not a CRAN-style R package. It is a sourceable wrapper around the Python API.
@@ -73,6 +76,16 @@ The R wrapper exposes the main Python entry points:
 - `fastlcmm_loglik()`
 
 R `lcmm` remains the reference implementation for validation scripts under `validation/benchmarks`. The wrapper here is for convenient use of the FastLCMM Python engine from R.
+
+`fastlcmm_multlcmm()` explicitly forwards the reproducibility controls added to
+the Python engine: `B`, `start_strategies`, `optimizer_strategy`, `gh_nodes`,
+`device`, `dtype`, and `seed`. When `B` is omitted, the Python default uses
+seeded independent starts. With an `ng=1` model in `B`, the default cycles
+through `trajectory_kmeans`, `residual_quantile`, `time_slope`, `link_mean`,
+and `random_minit`; use `rep >= 5` to evaluate one complete cycle.
+
+The single-marker `fastlcmm_hlme()` and `fastlcmm_lcmm()` wrappers also expose
+`seed`; their repeated starts consume one seeded CPU random stream.
 
 
 ## Validation Status

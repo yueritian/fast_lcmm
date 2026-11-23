@@ -14,6 +14,8 @@ from ._result import FastLCMMResult
 
 def summarytable(*models: FastLCMMResult) -> pd.DataFrame:
     """Return a compact comparison table for fitted models."""
+    if not models:
+        raise ValueError('summarytable requires at least one fitted model')
     rows = []
     for m in models:
         # Internal implementation note
@@ -42,12 +44,22 @@ def summarytable(*models: FastLCMMResult) -> pd.DataFrame:
             "entropy":     round(entropy, 4),
             "avg.postprob":round(m.avg_postprob, 4),
             "%class":      pcts,
+            "fit_status": getattr(m, 'fit_status', 'legacy_diagnostics_unavailable'),
+            "fit_warnings": ','.join(getattr(m, 'fit_warnings', ())),
+            "class_support_satisfied": getattr(m, 'fit_diagnostics', {}).get('class_support_satisfied'),
+            "class_support_constraint_satisfied": getattr(m, 'fit_diagnostics', {}).get('class_support_constraint_satisfied'),
+            "selection_policy": getattr(m, 'fit_diagnostics', {}).get('selection_policy'),
+            "unconverged_loglik_gap": getattr(m, 'fit_diagnostics', {}).get('unconverged_loglik_gap'),
         })
 
     df = pd.DataFrame(rows)
-    best = df["BIC"].idxmin()
     df["BIC_best"] = ""
-    df.loc[best, "BIC_best"] = "← best"
+    # Retain failed fits in the table, but do not recommend their BIC.
+    eligible = df[(df['conv'] == 1) & np.isfinite(df['BIC'])
+                  & (df['class_support_constraint_satisfied'] != False)]
+    if not eligible.empty:
+        df.loc[eligible['BIC'].idxmin(), 'BIC_best'] = '← best converged'
+
     return df
 
 
@@ -93,17 +105,16 @@ def plot_trajectories(model:       FastLCMMResult,
 
     t_min  = data[time_col].min()
     t_max  = data[time_col].max()
-    ts_    = model._time_scale or t_max
+    if not isinstance(model, FastLCMMResult):
+        raise ValueError("For multivariate models, use predict_y(..., outcome=...) and plot each marker")
     t_fine = np.linspace(t_min, t_max, 300)
-    t_sc   = t_fine / ts_
 
-    def _predict(k, t_sc_arr):
+    prediction_grid = pd.DataFrame({subject_col: model.subject_ids[0], time_col: t_fine})
+    class_predictions = predict_y(model, prediction_grid, subject_col, time_col)
+
+    def _predict(k):
         """Predict one class trajectory on the requested time grid."""
-        b = model.fixef[k]
-        y = b[0]
-        for d in range(1, len(b)):
-            y = y + b[d] * t_sc_arr ** d
-        return y
+        return class_predictions[f"pred_class{k+1}"].to_numpy()
 
     fig, axes = plt.subplots(1, 2, figsize=figsize)
 
@@ -112,7 +123,7 @@ def plot_trajectories(model:       FastLCMMResult,
         n_k = int((model.assigned_class == k).sum())
         label = (f"Class {k+1}  "
                  f"n={n_k} ({100*model.proportions[k]:.0f}%)")
-        axes[0].plot(t_fine, _predict(k, t_sc),
+        axes[0].plot(t_fine, _predict(k),
                      color=colors[k], linewidth=2.5, label=label)
 
     axes[0].set_xlabel(time_col)
@@ -138,7 +149,7 @@ def plot_trajectories(model:       FastLCMMResult,
             axes[1].plot(sd[time_col], sd[outcome_col],
                         color=colors[k], alpha=0.12,
                         linewidth=0.8)
-        axes[1].plot(t_fine, _predict(k, t_sc),
+        axes[1].plot(t_fine, _predict(k),
                      color=colors[k], linewidth=2.5,
                      label=f"Class {k+1}")
 
@@ -244,112 +255,20 @@ def hessian_se(model_result: FastLCMMResult,
                data: "pd.DataFrame",
                subject: str,
                verbose: bool = True) -> Optional[np.ndarray]:
-    """Compute Hessian-based standard errors when the Hessian is well conditioned."""
-    import torch
-    from ._fit import _prepare, _parse_degree, _parse_random_slope,\
-        _parse_classmb_cols, _outcome_and_time
-    from ._core import FastLCMM
-
-    dev = torch.device("cpu")   # Internal implementation note
-
-    fixed   = model_result.fixed_formula
-    random  = model_result.random_formula
-    classmb = model_result.classmb_formula
-
-    outcome_col, time_col = _outcome_and_time(fixed, data)
-    degree   = model_result._degree
-    rand_sl  = _parse_random_slope(random)
-    cmb_cols = _parse_classmb_cols(classmb, data)
-
-    tens = _prepare(data, subject, time_col, outcome_col,
-                    degree, rand_sl, cmb_cols, dev,
-                    y_mean=model_result._y_mean,
-                    y_std=model_result._y_std,
-                    time_scale=model_result._time_scale)
-
-    ng = model_result.ng
-    p  = tens["n_fixed"]
-    q  = tens["n_random"]
-    mb = tens["n_classmb"]
-
-    model = FastLCMM(K=ng, p=p, q=q,
-                     nwg=model_result.conv != -1,
-                     n_classmb=mb).to(dev)
-
-    # Internal implementation note
-    # Internal implementation note
-    with torch.no_grad():
-        ym, ys, ts = (model_result._y_mean,
-                      model_result._y_std,
-                      model_result._time_scale)
-        for k in range(ng):
-            b = model_result.fixef[k]
-            model.beta.data[k, 0] = float((b[0] - ym) / ys)
-            for d in range(1, min(p, len(b))):
-                model.beta.data[k, d] = float(b[d] * (ts**d) / ys)
-
-    # Internal implementation note
-    params = list(model.parameters())
-    flat_params = torch.cat([p_.detach().flatten()
-                              for p_ in params])
-    flat_params.requires_grad_(True)
-
-    if verbose:
-        print("  Computing Hessian SE ...")
-
-    def loglik_flat(fp):
-        # Internal implementation note
-        offset = 0
-        for p_ in params:
-            n = p_.numel()
-            p_.data.copy_(fp[offset:offset+n].reshape(p_.shape))
-            offset += n
-        return model.compute_loglik(
-            tens["X"], tens["Z"], tens["y"],
-            tens["time_obs"], tens["subject_idx"],
-            tens["N"], tens["W"])
-
+    """Return connected observed-information SE, or reject invalid curvature."""
+    from ._inference import fixed_effect_covariance
+    import warnings
+    model_result.fixef_cov = None
     try:
-        from torch.autograd.functional import hessian
-        H = hessian(loglik_flat, flat_params)           # [n_params, n_params]
-        H_np = H.detach().numpy()
-
-        # Internal implementation note
-        neg_H = -H_np
-        # Internal implementation note
-        neg_H += np.eye(len(neg_H)) * 1e-6
-
-        # SE = sqrt(diag(H⁻¹))
-        inv_H = np.linalg.inv(neg_H)
-        diag  = np.diag(inv_H)
-        if np.any(diag < 0):
-            if verbose:
-                print("matplotlib is required for plotting; install it with `pip install matplotlib`.")
-            return None
-
-        se_flat = np.sqrt(np.maximum(diag, 0))
-
-        # Internal implementation note
-        if hasattr(model, "pi_logits"):
-            n_pi = ng
-        else:
-            n_pi = (ng-1) * mb
-        # Internal implementation note
-        beta_se_scaled = se_flat[n_pi:n_pi + ng * p].reshape(ng, p)
-
-        # Internal implementation note
-        beta_se = beta_se_scaled.copy()
-        beta_se[:, 0] *= ys            # Internal implementation note
-        for d in range(1, p):
-            beta_se[:, d] *= ys / (ts**d)
-
+        covariance = fixed_effect_covariance(model_result, data, subject)
+        model_result.fixef_cov = covariance
+        model_result.inference_diagnostics = {"status": "available", "method": "observed_information"}
+        return np.sqrt(np.diag(covariance)).reshape(model_result.fixef.shape)
+    except (ValueError, RuntimeError, np.linalg.LinAlgError) as exc:
+        model_result.inference_diagnostics = {"status": "unavailable", "reason": str(exc)}
+        warnings.warn(f"Hessian SE unavailable: {exc}", UserWarning, stacklevel=2)
         if verbose:
-            print("  ✓ Hessian SE computed")
-        return beta_se
-
-    except Exception as e:
-        if verbose:
-            print(f"  ✗ Hessian SE failed: {e}")
+            print(f"  Hessian SE unavailable: {exc}")
         return None
 
 
@@ -360,6 +279,8 @@ def ci_beta(model_result: FastLCMMResult,
             se_source: str = "auto") -> "pd.DataFrame":
     """Return fixed-effect estimates with confidence intervals."""
     from scipy import stats
+    if not 0 < alpha < 1 or se_source not in {"auto", "bootstrap", "hessian"}:
+        raise ValueError("alpha must be in (0,1); se_source must be auto, bootstrap or hessian")
     z = stats.norm.ppf(1 - alpha / 2)
 
     se = None
@@ -414,145 +335,54 @@ def wald_test(model_result: FastLCMMResult,
     from scipy import stats
 
     se_mat = se if se is not None else model_result.fixef_se
-    if se_mat is None:
+    covariance = getattr(model_result, "fixef_cov", None) if se is None else None
+    if se_mat is None and covariance is None:
         raise ValueError("Standard errors are required for Wald tests.")
 
-    # Internal implementation note
-    L   = np.asarray(contrast)
+    L   = np.asarray(contrast, dtype=float)
+    if L.shape != model_result.fixef.shape:
+        raise ValueError("contrast must have the same shape as fixef")
     b   = model_result.fixef.flatten()
     Lb  = (L * model_result.fixef).sum()
 
     # Internal implementation note
-    se_lb = np.sqrt((L**2 * se_mat**2).sum())
+    if covariance is not None:
+        vector = L.reshape(-1)
+        variance = float(vector @ covariance @ vector)
+        method = "full_observed_covariance"
+    else:
+        variance = float((L**2 * se_mat**2).sum())
+        method = "diagonal_se_approximation"
+    if variance <= 0 or not np.isfinite(variance):
+        raise ValueError("The contrast has no positive finite estimated variance")
+    se_lb = np.sqrt(variance)
 
     stat    = (Lb / (se_lb + 1e-12)) ** 2
     p_value = float(1 - stats.chi2.cdf(stat, df=1))
 
-    return {"stat": round(stat, 4), "df": 1, "p_value": round(p_value, 4)}
+    return {"stat": round(stat, 4), "df": 1, "p_value": round(p_value, 4), "method": method}
 
 
 # ══════════════════════════════════════════════════════════
 # Internal implementation note
 # ══════════════════════════════════════════════════════════
 
-def predict_y(model_result:  FastLCMMResult,
-              newdata:       "pd.DataFrame",
-              subject_col:   str,
-              time_col:      str,
-              var_method:    str = "none") -> "pd.DataFrame":
-    """Estimate explained variation for covariates or time effects."""
-    fixef   = model_result.fixef        # [K, p]
-    pprob   = model_result.pprob        # DataFrame
-    K       = model_result.ng
-    degree  = model_result._degree
-    ts      = model_result._time_scale
+def predict_y(model_result: FastLCMMResult,
+              newdata: "pd.DataFrame",
+              subject_col: str,
+              time_col: str,
+              var_method: str = "none",
+              outcome: Optional[str] = None) -> "pd.DataFrame":
+    """Predict fixed-effect locations on the observed marker scale.
 
-    # Internal implementation note
-    has_spline = hasattr(model_result, "_spline_basis")
-
-    rows = []
-    for _, row in newdata.iterrows():
-        sid = row[subject_col]
-        t   = float(row[time_col])
-        t_s = t / ts
-
-        if has_spline:
-            sp_row = model_result._spline_basis.transform(
-                np.array([t]))[0]
-            x_vec  = sp_row
-        else:
-            x_vec = np.array([1.0] + [t_s**d for d in range(1, degree+1)])
-
-        # Internal implementation note
-        preds_k = {}
-        for k in range(K):
-            b       = fixef[k]            # Internal implementation note
-            if has_spline:
-                # Internal implementation note
-                # Internal implementation note
-                # Internal implementation note
-                pred = float(b @ x_vec[:len(b)])
-            else:
-                pred = float(b[0] + sum(
-                    b[d] * (t/ts)**d for d in range(1, degree+1)))
-            preds_k[f"pred_class{k+1}"] = round(pred, 4)
-
-        # Internal implementation note
-        subj_pp = pprob[pprob["subject_id"] == sid]
-        if len(subj_pp) > 0:
-            cls_assigned = int(subj_pp["class"].iloc[0])
-            pp_vals = np.array([
-                float(subj_pp[f"prob_class{k+1}"].iloc[0])
-                for k in range(K)])
-            pred_avg = sum(
-                pp_vals[k] * preds_k[f"pred_class{k+1}"]
-                for k in range(K))
-        else:
-            cls_assigned = -1
-            pred_avg = np.nan
-
-        row_dict = {
-            "subject_id": sid,
-            "time":       t,
-            "class":      cls_assigned,
-        }
-        row_dict.update(preds_k)
-        row_dict["pred"] = round(pred_avg, 4) if not np.isnan(pred_avg) else np.nan
-        rows.append(row_dict)
-
-    return pd.DataFrame(rows)
-
-
-# ══════════════════════════════════════════════════════════
-# Internal implementation note
-# ══════════════════════════════════════════════════════════
-
-def _fill_gaussian_model_from_result(model, model_result: FastLCMMResult, p: int):
-    """Load Gaussian hlme parameters stored in FastLCMMResult into a model."""
-    import torch
-
-    ym = float(model_result._y_mean)
-    ys = float(model_result._y_std)
-    ts = float(model_result._time_scale)
-    ng = int(model_result.ng)
-
-    with torch.no_grad():
-        props = np.asarray(model_result.proportions, dtype=float)
-        if props.size == ng and hasattr(model, "pi_logits"):
-            props = np.clip(props, 1e-8, 1.0)
-            model.pi_logits.data.copy_(
-                torch.tensor(np.log(props), dtype=model.pi_logits.dtype)
-            )
-
-        for k in range(ng):
-            b = np.asarray(model_result.fixef[k], dtype=float)
-            model.beta.data[k, 0] = float((b[0] - ym) / ys)
-            for d in range(1, min(p, len(b))):
-                model.beta.data[k, d] = float(b[d] * (ts ** d) / ys)
-
-        sigma = np.asarray(model_result.stderr, dtype=float)
-        if sigma.size:
-            model.log_sigma.data[0] = float(np.log(max(float(sigma[0]) / ys, 1e-8)))
-
-        rv = np.asarray(model_result.ranef_var, dtype=float)
-        if rv.ndim == 3 and rv.shape[0] >= 1:
-            D = rv[0] / (ys ** 2)
-            if model.q == 1:
-                model.chol_D.data[0, 0] = float(np.log(max(np.sqrt(D[0, 0]), 1e-8)))
-            elif model.q == 2:
-                D = D + np.eye(2) * 1e-8
-                try:
-                    L = np.linalg.cholesky(D)
-                except np.linalg.LinAlgError:
-                    L = np.linalg.cholesky(D + np.eye(2) * 1e-5)
-                if model.idiag:
-                    model.chol_D.data[0, 0] = float(np.log(max(L[0, 0], 1e-8)))
-                    model.chol_D.data[0, 1] = float(np.log(max(L[1, 1], 1e-8)))
-                else:
-                    model.chol_D.data[0, 0] = float(np.log(max(L[0, 0], 1e-8)))
-                    model.chol_D.data[0, 1] = float(L[1, 0])
-                    model.chol_D.data[0, 2] = float(np.log(max(L[1, 1], 1e-8)))
-
+    Known subjects use fitted posterior weights; unseen subjects use class priors.
+    Nonlinear links return inverse-link locations, not integrated marginal means.
+    Multivariate output is long format with an outcome column.
+    """
+    if var_method != "none":
+        raise ValueError("Prediction uncertainty is not implemented")
+    from ._inference import predict_locations
+    return predict_locations(model_result, newdata, subject_col, time_col, outcome)
 
 def _epoce_loglik(model_result: FastLCMMResult,
                   data: pd.DataFrame,
@@ -560,40 +390,25 @@ def _epoce_loglik(model_result: FastLCMMResult,
                   time_col: str,
                   outcome_col: str,
                   device: str = "cpu") -> tuple[float, int, int]:
-    """Compute marginal Gaussian log-likelihood for new data."""
+    """Score new observations using the complete saved Gaussian model."""
     import torch
-    from ._fit import _prepare, _parse_random_slope, _parse_classmb_cols
-    from ._core import FastLCMM
-
-    random = model_result.random_formula or "~ 1"
-    classmb = model_result.classmb_formula or ""
-    rand_sl = _parse_random_slope(random)
-    cmb_cols = _parse_classmb_cols(classmb, data)
-    degree = int(model_result._degree)
-    dev = torch.device(device)
-
-    tens = _prepare(
-        data, subject_col, time_col, outcome_col,
-        degree, rand_sl, cmb_cols, dev,
-        y_mean=model_result._y_mean,
-        y_std=model_result._y_std,
-        time_scale=model_result._time_scale,
-    )
-    p = int(tens["n_fixed"])
-    q = int(tens["n_random"])
-
-    # For classmb models we use the fitted marginal class proportions for
-    # prediction unless the fitted class-membership coefficients are stored.
-    model = FastLCMM(K=model_result.ng, p=p, q=q, nwg=False, n_classmb=0).to(dev)
-    _fill_gaussian_model_from_result(model, model_result, p)
-    model.eval()
+    from ._state import prepare_single
+    if getattr(model_result, "_model_kind", None) != "hlme":
+        raise ValueError("EPOCE currently supports saved Gaussian hlme models only")
+    if outcome_col != model_result.fixed_formula.split("~", 1)[0].strip():
+        raise ValueError("outcome_col must match the fitted response")
+    from ._spec import validate_formula
+    _, fitted_time, _, _ = validate_formula(
+        model_result.fixed_formula, model_result.mixture_formula,
+        model_result.random_formula, data, model_result.ng
+    ) if not hasattr(model_result, "_spline_basis") else (None, model_result._time_col, None, None)
+    if time_col != fitted_time:
+        raise ValueError("time_col must match the fitted time variable")
+    model, tensors, args = prepare_single(model_result, data, subject_col, device=device)
     with torch.no_grad():
-        ll = model.compute_loglik(
-            tens["X"], tens["Z"], tens["y"],
-            tens["time_obs"], tens["subject_idx"],
-            tens["N"], None,
-        )
-    return float(ll), int(tens["N"]), int(tens["N_obs"])
+        ll = -model(*args)
+    ll_original = float(ll) - tensors["N_obs"] * np.log(model_result._y_std)
+    return ll_original, int(tensors["N"]), int(tensors["N_obs"])
 
 
 def epoce(model_result: FastLCMMResult,
@@ -621,6 +436,11 @@ def epoce(model_result: FastLCMMResult,
     """
     from ._fit import hlme
 
+    if isinstance(cv, bool) or not isinstance(cv, int) or cv < 0:
+        raise ValueError("cv must be a nonnegative integer")
+    if cv > 1 and hasattr(model_result, "_spline_basis"):
+        raise ValueError("Spline-time EPOCE cross-validation refits are not implemented")
+
     ll_test, n_subjects, n_obs = _epoce_loglik(
         model_result, data_test, subject_col, time_col, outcome_col, device=device
     )
@@ -639,6 +459,7 @@ def epoce(model_result: FastLCMMResult,
         rng.shuffle(subjects)
         folds = np.array_split(subjects, cv)
         vals = []
+        failures = []
         for i in range(cv):
             test_ids = set(folds[i])
             train_df = data_train[~data_train[subject_col].isin(test_ids)]
@@ -651,20 +472,31 @@ def epoce(model_result: FastLCMMResult,
                     model_result.fixed_formula,
                     subject=subject_col,
                     ng=model_result.ng,
-                    mixture=model_result.mixture_formula or "~ time",
+                    mixture=model_result.mixture_formula or None,
                     random=model_result.random_formula or "~ 1",
                     classmb=model_result.classmb_formula or "",
                     rep=refit_rep,
                     maxiter=refit_maxiter,
                     device=device,
+                    nwg=model_result._model_config["nwg"],
+                    idiag=model_result._model_config["idiag"],
+                    cor=(f"{model_result._cor}({model_result._cor_time_col})"
+                         if getattr(model_result, "_cor", None) else None),
+                    seed=seed + i,
                     verbose=False,
                 )
+                if m_cv.conv != 1:
+                    raise ValueError("Cross-validation fit did not satisfy convergence criteria")
                 ll_cv, n_cv, _ = _epoce_loglik(
                     m_cv, test_df, subject_col, time_col, outcome_col, device=device
                 )
                 vals.append(float(-ll_cv / max(n_cv, 1)))
-            except Exception:
+            except Exception as exc:
+                failures.append({"fold": i + 1, "error": str(exc)})
                 continue
+        out["cv_folds_requested"] = int(cv)
+        out["cv_folds_used"] = int(len(vals))
+        out["cv_failures"] = failures
         if vals:
             out["epoce_cv"] = float(np.mean(vals))
             out["epoce_cv_sd"] = float(np.std(vals, ddof=1)) if len(vals) > 1 else 0.0
@@ -680,8 +512,8 @@ def WaldMult(model_result: FastLCMMResult,
              se: Optional[np.ndarray] = None) -> dict:
     """R-name alias for wald_test.
 
-    This function currently uses the same diagonal-SE approximation as
-    wald_test. Full R parity requires the full variance-covariance matrix.
+    Uses the cached fixed-effect covariance from hessian_se when available;
+    supplied standard errors alone use an explicitly labelled diagonal approximation.
     """
     return wald_test(model_result, contrast=contrast, se=se)
 
@@ -754,16 +586,11 @@ def VarExpl(model_result: FastLCMMResult,
     VarExpl parity remains a validation item because R uses model-specific
     decomposition details.
     """
-    pred = predict_y(model_result, data, subject_col, time_col)
-    work = data[[subject_col, time_col, outcome_col]].merge(
-        pred[[subject_col if subject_col in pred.columns else "subject_id",
-              "time", "pred"]],
-        left_on=[subject_col, time_col],
-        right_on=[subject_col if subject_col in pred.columns else "subject_id", "time"],
-        how="left",
-    )
-    y = work[outcome_col].astype(float).to_numpy()
-    yhat = work["pred"].astype(float).to_numpy()
+    pred = predict_y(model_result, data, subject_col, time_col,
+                     outcome=outcome_col if hasattr(model_result, "outcomes") else None)
+    # Predictions retain observation order; a key merge duplicates repeated times.
+    y = data[outcome_col].astype(float).to_numpy()
+    yhat = pred["pred"].astype(float).to_numpy()
     mask = np.isfinite(y) & np.isfinite(yhat)
     total = float(np.var(y[mask], ddof=1)) if mask.sum() > 1 else np.nan
     resid = float(np.var(y[mask] - yhat[mask], ddof=1)) if mask.sum() > 1 else np.nan

@@ -1,0 +1,35 @@
+{
+  "subjects": 300,
+  "timepoints": 12,
+  "classes": 3,
+  "markers": 4,
+  "separation": "moderate",
+  "scenario": "clean",
+  "scenario_parameters": {
+    "separation_multiplier": 1.45,
+    "subject_shift_sd": 0.18,
+    "subject_slope_sd": 0.06,
+    "marker_sd_multiplier": 0.55,
+    "covariate_effect_multiplier": 0.35
+  },
+  "missing_rate": 0.02,
+  "seed": 20260721,
+  "rows": 3514,
+  "class_counts": {
+    "1": 135,
+    "2": 105,
+    "3": 60
+  },
+  "columns": [
+    "ID",
+    "Time",
+    "X1",
+    "X2",
+    "generated_class",
+    "Y1",
+    "Y2",
+    "Y3",
+    "Y4"
+  ],
+  "note": "generated_class is simulation metadata and must be dropped before model fitting."
+}

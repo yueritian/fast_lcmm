@@ -5,10 +5,11 @@ from dataclasses import dataclass, field
 from typing import Optional, List
 import numpy as np
 import pandas as pd
+from ._selection import FitDiagnosticsMixin
 
 
 @dataclass
-class FastLCMMResult:
+class FastLCMMResult(FitDiagnosticsMixin):
     """Container for fitted FastLCMM model results and post-fit summaries."""
 
     # Internal implementation note
@@ -48,6 +49,16 @@ class FastLCMMResult:
     _time_scale:  float = 1.0
     _degree:      int   = 1
     _n_fixed:     int   = 2
+    _model_kind: str = ""
+    _model_config: dict = field(default_factory=dict)
+    _model_state: dict = field(default_factory=dict)
+    _loglik_scale: str = ""
+    _loglik_scaled: float = np.nan
+    _covariance_time_scale_corrected: bool = False
+    rep_diagnostics: list[dict] = field(default_factory=list)
+    fixef_cov: Optional[np.ndarray] = None
+    bootstrap_diagnostics: dict = field(default_factory=dict)
+    fit_diagnostics: dict = field(default_factory=dict)
 
     # ─────────────────────────────────────────────────────
     # Internal implementation note
@@ -74,15 +85,18 @@ class FastLCMMResult:
         print(f"  BIC             : {self.BIC:.4f}")
         conv_str = ("Converged (1)"
                     if self.conv == 1 else
-                    f"Max iter ({self.niter})")
+                    f"Not converged ({self.niter} iterations)")
         print(f"  Convergence     : {conv_str}")
+        print(f"  Fit status      : {self.fit_status}")
+        if self.fit_warnings:
+            print(f"  Fit warnings    : {', '.join(self.fit_warnings)}")
         print()
 
         print("  Class proportions:")
         for k in range(self.ng):
             n_k = int((self.assigned_class == k).sum())
             pct = 100 * self.proportions[k]
-            print(f"    Class {k+1}: π={self.proportions[k]:.4f}"
+            print(f"    Class {k+1}: pi={self.proportions[k]:.4f}"
                   f"  n={n_k}  ({pct:.1f}%)")
         print()
 
@@ -95,7 +109,7 @@ class FastLCMMResult:
         hdr = f"  {'':8s}" + "".join(f"{c:>12s}" for c in col_names)
         if self.fixef_se is not None:
             hdr += "".join(f"{'SE('+c+')':>12s}" for c in col_names)
-        print("  Fixed effects β (original scale):")
+        print("  Fixed effects beta (original scale):")
         print(hdr)
         for k in range(self.ng):
             row = f"  Class {k+1:2d}" + "".join(
@@ -108,10 +122,10 @@ class FastLCMMResult:
 
         print("  Residual std dev per class:")
         for k in range(self.ng):
-            print(f"    Class {k+1}: σ={self.stderr[k]:.4f}")
+            print(f"    Class {k+1}: sigma={self.stderr[k]:.4f}")
         print()
 
-        quality = "Good ✓" if self.avg_postprob > 0.7 else "Moderate △"
+        quality = "Good" if self.avg_postprob > 0.7 else "Moderate"
         print(f"  Avg max posterior prob: "
               f"{self.avg_postprob:.4f}  [{quality}]")
         print("=" * W)

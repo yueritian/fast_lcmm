@@ -1,0 +1,201 @@
+{
+  "version": "v7 structured",
+  "source": "paper\\manuscript\\manuscript_zh_v6_reproducibility_20261023.md",
+  "source_sha256": "1761e88b2e2cf342360af5e6c062136d639920cb5b0002ff6780671cc6380264",
+  "output": "paper\\manuscript\\manuscript_zh_v7_structured_20261023.md",
+  "output_sha256": "669dc6d2086c7525a2ce85e3a9b38c6ad71389c6946600d4417fb31927cbaeb1",
+  "table_row_preservation": [
+    {
+      "old_table": 1,
+      "new_tables": [
+        1
+      ],
+      "original_rows_retained": true
+    },
+    {
+      "old_table": 2,
+      "new_tables": [
+        2
+      ],
+      "original_rows_retained": true
+    },
+    {
+      "old_table": 3,
+      "new_tables": [
+        3
+      ],
+      "original_rows_retained": true
+    },
+    {
+      "old_table": 4,
+      "new_tables": [
+        4
+      ],
+      "original_rows_retained": true
+    },
+    {
+      "old_table": 5,
+      "new_tables": [
+        6,
+        9
+      ],
+      "original_rows_retained": true
+    },
+    {
+      "old_table": 6,
+      "new_tables": [
+        10
+      ],
+      "original_rows_retained": true
+    },
+    {
+      "old_table": 7,
+      "new_tables": [
+        11
+      ],
+      "original_rows_retained": true
+    },
+    {
+      "old_table": 8,
+      "new_tables": [
+        5
+      ],
+      "original_rows_retained": true
+    },
+    {
+      "old_table": 9,
+      "new_tables": [
+        12
+      ],
+      "original_rows_retained": true
+    },
+    {
+      "old_table": 10,
+      "new_tables": [
+        13
+      ],
+      "original_rows_retained": true
+    }
+  ],
+  "main_tables": 13,
+  "main_figures": 7,
+  "main_section_order": [
+    "3.1 synthetic correctness and search",
+    "3.2 synthetic performance and scale",
+    "3.3 SICdb hourly application"
+  ],
+  "old_to_new_figures": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 6,
+    "5": 5,
+    "6": 7
+  },
+  "promoted": {
+    "old_supplement_table_S1": "main_table7",
+    "old_supplement_table_S2": "main_table8",
+    "old_supplement_figure_S1": "main_figure4"
+  },
+  "supplement": {
+    "S1": "CPU reproduction acceptance",
+    "S2": "public R parallel",
+    "S3": "SICdb R parallel"
+  },
+  "source_numeric_files": {
+    "paper\\tables\\validation_20261013\\beta_reference_diagnostic.csv": "e0db565b8c32fde639ccc261c876667bc4d7eadde4b640971494dc33cff186a2",
+    "paper\\tables\\validation_20261013\\current_end_to_end.csv": "fab04e93ac124b415316cab55adbff09fb6d6de3d57f98fecba4c4cc98f13013",
+    "paper\\tables\\validation_20261013\\full_hourly_current.csv": "3af095ae9b8e52881d5e939c93b6c051b73b5bf0e7dedba763b6391334001b0a",
+    "paper\\tables\\validation_20261013\\historical_table1_continuous_R_reference.csv": "6227c08fbf0e25ebde066458c371f51ba3f71d82d9231b76979da63c9fa470cc",
+    "paper\\tables\\validation_20261013\\historical_table5_device_pairs.csv": "128783f58a3d747e571d77e667d9b805aa32ca9ef674823157ebffa7734e3886",
+    "paper\\tables\\validation_20261013\\historical_table6_fixed_kernel.csv": "22a19428bb25836792ed28017dabf0e750724028a378529d841be9c355e98973",
+    "paper\\tables\\validation_20261013\\historical_table7_full_device_search.csv": "2d72cc1e4f216e16f74fb5fd9e885fe74942b6be737b924dd5d543d8dcec604f",
+    "paper\\tables\\validation_20261013\\historical_table8_integrated_API.csv": "e2718df94e68f355908b96c6f10aef7e31e9f967bef9895ae76f3668286611dc",
+    "paper\\tables\\validation_20261013\\historical_table9_contemporaneous_R.csv": "fc998d67a2c1c5822dfb526e558fcbcc39b17111c13b3ea4e41913b45137ea6c",
+    "paper\\tables\\validation_20261013\\search_controls.csv": "5fc08faf66940bbe964fca22cd467e22977bb8dfb18fec18751ef5a6de6058a1",
+    "paper\\tables\\validation_20261013\\simulation_all30.csv": "27ecfddc05e3965cc5bfc09edb0c4601846b70b3ca403bc83ea02c907507b6da",
+    "paper\\tables\\validation_20261013\\simulation_selected9.csv": "41ae6fa7c3b48e6ac5663b9b9d168dda1d38479792d9d56407b893f55202c3cf",
+    "paper\\tables\\validation_20261013\\small_real_R_endpoints.csv": "46aa11d24845390ce2623c84abbd1c57f58326936e508b805acb29e5bd437f97"
+  },
+  "new_aggregate_sources": {
+    "replication\\evidence\\SUPPLEMENT_S1_PUBLIC_SCALE.csv": "208bc2968e6e7e2599b12fff71e979a21f29ce6f178d640fd4ebc9e4a955d1d4",
+    "replication\\evidence\\SUPPLEMENT_S2_PUBLIC_DEVICE.csv": "d7d9d003091b003673d9d084f14d1949c534eac105de2025af63d871fe7057e5",
+    "replication\\evidence\\SUPPLEMENT_S3_R_PARALLEL.csv": "186c6836400964e3d5a1e4a29a52e17495ae8de6290bfb488b70b497010c6f52"
+  },
+  "new_fit_jobs": 0,
+  "R_jobs": 0,
+  "actual_elapsed_sec": 0.0072567000752314925,
+  "docx_table_row_preservation": [
+    {
+      "old_table": 1,
+      "new_tables": [
+        1
+      ],
+      "all_docx_data_rows_retained": true
+    },
+    {
+      "old_table": 2,
+      "new_tables": [
+        2
+      ],
+      "all_docx_data_rows_retained": true
+    },
+    {
+      "old_table": 3,
+      "new_tables": [
+        3
+      ],
+      "all_docx_data_rows_retained": true
+    },
+    {
+      "old_table": 4,
+      "new_tables": [
+        4
+      ],
+      "all_docx_data_rows_retained": true
+    },
+    {
+      "old_table": 5,
+      "new_tables": [
+        6,
+        9
+      ],
+      "all_docx_data_rows_retained": true
+    },
+    {
+      "old_table": 6,
+      "new_tables": [
+        10
+      ],
+      "all_docx_data_rows_retained": true
+    },
+    {
+      "old_table": 7,
+      "new_tables": [
+        11
+      ],
+      "all_docx_data_rows_retained": true
+    },
+    {
+      "old_table": 8,
+      "new_tables": [
+        5
+      ],
+      "all_docx_data_rows_retained": true
+    },
+    {
+      "old_table": 9,
+      "new_tables": [
+        12
+      ],
+      "all_docx_data_rows_retained": true
+    },
+    {
+      "old_table": 10,
+      "new_tables": [
+        13
+      ],
+      "all_docx_data_rows_retained": true
+    }
+  ]
+}

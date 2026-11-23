@@ -1,0 +1,2 @@
+N,L,M,K,starts,seed,input_sha256,cpu_sec,gpu_sec,cpu_over_gpu,absolute_BIC_difference,ARI,identical_starts,both_audits_pass,repeats,order,shared_K1_excluded
+6000,240000,4,2,5,20261023,0cd3bb08197ab4ee056d70f04d791bb3253adc88f353bc7bdcf6e40f668658ea,125.75215379998554,68.49359099997673,1.835969642765967,1.862645149230957e-09,1.0,True,True,1,CPU then GPU,True

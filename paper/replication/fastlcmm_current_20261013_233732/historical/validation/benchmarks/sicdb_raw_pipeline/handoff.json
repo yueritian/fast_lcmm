@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-06",
+  "purpose": "Independent authorized SICdb 1.0.8 raw-to-computational-input source program for the first JSS software-method paper",
+  "entrypoint": "pipeline.py",
+  "preflight_command": "python pipeline.py plan --raw-dir <authorized_raw> --out <private_new_output>",
+  "run_command": "python pipeline.py run --raw-dir <authorized_raw> --out <private_new_output> --authorized-use",
+  "frozen_verification_command": "python audit_frozen.py --reference-dir <authorized_frozen> --candidate-dir <private_new_output> --report <new_aggregate_json>",
+  "implementation": "complete_standalone_candidate",
+  "validation": "synthetic_end_to_end_and_read_only_frozen_audits_passed",
+  "raw_full_processing": "not_run_requires_separate_user_authorization",
+  "fitting_benchmark_R": "not_run_requires_separate_user_authorization",
+  "historical_recipe_limit": "July panel script was unversioned; raw-to-panel equivalence remains unverified",
+  "frozen_contracts_verified": true,
+  "subset_rule": "RandomState(20260702).choice(sorted_full_ids,n,replace=False); independent reset for n=50 and n=300; retain all selected rows and sort ID/Time",
+  "candidate_frozen_equivalence": "not_tested_without_authorized_raw_rebuild",
+  "public_package": "explicit_source_allowlist_only",
+  "paper_manuscript_changed": false,
+  "submission_builder_changed": false,
+  "replication_entry_changed": false,
+  "github_push": false,
+  "patient_data_in_public_program": false,
+  "cross_chat_message_sent": false
+}

@@ -63,7 +63,7 @@ python validation/run_validation.py --suite single --single-methods lcmm_thresho
 python validation/run_validation.py --suite multi --subjects 500 --timepoints 24 --ng 2 --rep 50 --maxiter 10 --r-workers 4
 ```
 
-This command runs 3 non-threshold methods:
+This command runs 3 non-threshold methods plus the dedicated thresholds case:
 
 | method | R model | Description |
 |---|---|---|
@@ -75,7 +75,7 @@ This command runs 3 non-threshold methods:
 The multivariate FastLCMM runner records:
 
 - `--optimizer-strategy staged`
-- `--start-strategies trajectory_kmeans,residual_quantile,time_slope,link_mean,link_mean`
+- `--start-strategies trajectory_kmeans,residual_quantile,time_slope,link_mean,random_minit`
 - `rep_loglik_trace.csv`, including initial loglik, staged loglik, final loglik, class proportions, and selectable status for each start.
 
 ## K-selection
@@ -151,6 +151,23 @@ The script recursively reads `comparison_summary.csv` and `validation_summary.cs
 
 Manuscripts and README summaries should cite the layered conclusions in `validation_summary.csv` together with raw values in `comparison_summary.csv`.
 
+## True-K validation
+
+The R-reference protocol remains K2-centered. Higher-K software functionality
+is evaluated against generated truth:
+
+```powershell
+python validation/benchmarks/full_model_matrix/scripts/run_matrix.py --single-input <single.csv> --multi-input <multi.csv> --out validation/reports/full_model_matrix/true_k_n100_nonthreshold --k-values 2,3,4,5 --rep 5 --single-maxiter 30 --multi-maxiter 30 --device cuda --dtype float64 --seed 20260710
+```
+
+The retained protocol uses the same 30-iteration budget for every single-marker
+and multivariate K2-K5 cell. This replaces the earlier 10-iteration single-marker
+gate rather than treating K3 `lcmm_beta` as a model-specific exception.
+
+Four-marker K-selection truth recovery is handled by
+`validation/benchmarks/simulation_truth_recovery/`. Generated labels are
+dropped before fitting and rejoined by subject ID after fitting.
+
 ## Lightweight Regression Checks
 
 ```powershell
@@ -183,13 +200,13 @@ Single-marker `lcmm_thresholds` was validated at `n=500, timepoints=24, K=2, rep
 
 | Metric | FastLCMM | R `lcmm` |
 |---|---:|---:|
-| loglik | `-13883.181641` | `-13883.141128` |
-| BIC | `27828.509362` | `27828.428338` |
+| loglik | `-13883.182319` | `-13883.141128` |
+| BIC | `27828.511315` | `27828.428338` |
 | conv | `1` | `1` |
-| runtime | `83.83 s` | `780.53 s` |
-| speedup | `9.31x` |  |
+| runtime | `62.03 s` | `780.53 s` |
+| speedup | `12.58x` |  |
 | R-vs-Fast ARI/aligned | `1.0 / 1.0` |  |
-| BIC diff Fast-R | `0.081024` |  |
+| BIC diff Fast-R | `0.082977` |  |
 
 Layered conclusion: `model_parity=same_model_family`, `classification_parity=classification_parity`, `likelihood_agreement=likelihood_agreement`, `optimization_status=converged`, and `runtime_status=faster_than_R`.
 

@@ -1,0 +1,23 @@
+{
+  "input_sha256": "bb0cde2a726a7af0ff20ded84c6998ed7aaa841a9021ddc54853bf5268b3085f",
+  "formula": "log_lactate + log_creatinine ~ Time01 + I(Time01^2)",
+  "markers": [
+    "log_lactate",
+    "log_creatinine"
+  ],
+  "scale": {
+    "log_lactate": {
+      "mean": 1.1100382427521711,
+      "sd": 0.6226914541105256
+    },
+    "log_creatinine": {
+      "mean": 0.12276978166140246,
+      "sd": 0.6390983454048216
+    }
+  },
+  "time_divisor": 72,
+  "subjects": 50,
+  "rows": 1872,
+  "input": "LOCAL_AUTHORIZED_INPUT_REQUIRED",
+  "frozen_filename": "reference_subset_n50.csv"
+}

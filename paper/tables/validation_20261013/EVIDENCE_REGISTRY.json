@@ -1,0 +1,55 @@
+{
+  "created": "2026-10-13",
+  "current_source_sha256": {
+    "src/fast_lcmm/__init__.py": "3ad094847564caa8fb8e088ac0afc3397d962e325a332e1a446fdf720af95c12",
+    "src/fast_lcmm/_beta_optimizer.py": "df60f690382be2487f9dc312815440f92d77c77a2a11bfb4a91ca5688c661e23",
+    "src/fast_lcmm/_check.py": "920215ac8e8e61cbb146b12ef61d37bd340e3281f329c1fd53c61bfe0c1a1af8",
+    "src/fast_lcmm/_core.py": "e15120ea2d86e1d35c677d56d70a3b0647ec3fa7e8d4969116e101fbe99e5837",
+    "src/fast_lcmm/_data.py": "27149f2074e185289086e245a18a747208fefc6004cf9050dce12d2698b10e99",
+    "src/fast_lcmm/_fit.py": "aa315c9591e0ae62af8f4735e565ea54265a6598248e22129581b36aedbdd362",
+    "src/fast_lcmm/_inference.py": "5121c947945ed9068def61b996e5b8b33bd405ba9f2b164321d5f39196e14893",
+    "src/fast_lcmm/_lcmm.py": "2c8b58b74d6c2520be9f05f4dea814060590ebdc990d6cfa867dcc266eb4c05b",
+    "src/fast_lcmm/_link.py": "ff4042ea91673d8b6161a12e31c71f9e45de2e7aabfa8b9e5bcf710358778072",
+    "src/fast_lcmm/_modes.py": "ee6511f9679a8c9ad7d00523d8c957dbd0c7e259a09a3f806ba2ba0affceb7cd",
+    "src/fast_lcmm/_multlcmm.py": "504f73b8bf49309d8624535fffaea0f580cd8ed365250e8e8b78e195c6f0edc0",
+    "src/fast_lcmm/_postfit.py": "23213aefbf52a596432b2c9b1d9dc49c9309dfe36d5b3b7c925919cf96189dde",
+    "src/fast_lcmm/_result.py": "ffe4cea079ad185330e3341affb8e889812b8bc194ef76b5d845de1223741063",
+    "src/fast_lcmm/_selection.py": "b17c12e46be87ecd65eb4f3d45c1602411b34cbd97afb3a46b40078333141b8a",
+    "src/fast_lcmm/_spec.py": "89c8757d54dbce9796fac32505ee2a1a8638e4ef29c8e57bb051ee246b02a4b7",
+    "src/fast_lcmm/_spline.py": "816f23d5e9bbcf89be7ed64ba647628e63c282356706c07f905c755b24edd931",
+    "src/fast_lcmm/_starts.py": "aaa5949c708b60a3acf40ea640920a3114ff64e56cbdcae8883b77201f606df0",
+    "src/fast_lcmm/_state.py": "5d89978a12a95a09839eaa3492201de4510bb6ddb2791a306f299325bec53d82",
+    "src/fast_lcmm/_stationarity.py": "5463d6ce4043e151e827235abafe086f67ed11c53e3e8bfd7ea9bbedd2f951a2",
+    "src/fast_lcmm/api.py": "3af21511d8f7cbfa6e6abbec8c6fc7c1b2153109c0e66e4bd59b3095e2e9b82e"
+  },
+  "groups": [
+    {
+      "id": "reference_20261005",
+      "scope": "eight small continuous R parity scenarios; contemporaneous R comparisons and device timings",
+      "source": "frozen_20261005 and integrated_20261005",
+      "current_engine_rerun": false
+    },
+    {
+      "id": "matrix_20261012",
+      "scope": "30 candidates,9 generated inputs",
+      "source": "matrix_20261012",
+      "current_engine_rerun": false
+    },
+    {
+      "id": "mode_numeric_20261013",
+      "scope": "small real-data search; successful numerical operations identical to current except origin labels declared earlier",
+      "source": "mode_numeric_20261013",
+      "final_current_K5_replay": true
+    },
+    {
+      "id": "current_20261013",
+      "scope": "18 full API fits, including nonlinear controls and full hourly K ladder",
+      "source": "current",
+      "all_independent_audit_pass": true
+    }
+  ],
+  "full_ladder_fit_seconds": 1553.5600736999768,
+  "patient_records_redistributed": false,
+  "new_fits_in_editorial_update": 0,
+  "new_R_jobs_in_editorial_update": 0
+}

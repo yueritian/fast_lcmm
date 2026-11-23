@@ -7,6 +7,7 @@ This page explains how to install, check, and run `fast_lcmm` from a fresh check
 ```powershell
 git clone https://github.com/yueritian/fast_lcmm.git
 cd fast_lcmm
+git checkout v1.1.1.dev1
 ```
 
 ## 2. Install the Python Environment
@@ -26,7 +27,7 @@ For runtime and validation dependencies only:
 python -m pip install -e .[validation]
 ```
 
-## 3. Check the R Environment
+## 3. Optional R Reference Environment
 
 R is only required for reference validation. It is not required to use the FastLCMM Python package. A validation environment should include R and `lcmm`:
 
@@ -72,7 +73,9 @@ fit = hlme(
     mixture="~ Time + I(Time^2)",
     rep=20,
     maxiter=10,
-    device="cuda",
+    device="cpu",
+    dtype="float64",
+    seed=13,
     verbose=False,
 )
 
@@ -80,7 +83,7 @@ print(fit.BIC)
 print(postprob(fit).head())
 ```
 
-Use `device="cpu"` if CUDA is unavailable.
+Use `device="cuda"` when a compatible CUDA environment is available. The paper replication profiles and fixed numerical versions are in [replication/README.md](../../replication/README.md).
 
 ## 6. Run Validation Commands
 

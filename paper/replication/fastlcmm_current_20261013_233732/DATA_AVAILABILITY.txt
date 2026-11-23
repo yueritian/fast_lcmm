@@ -1,0 +1,3 @@
+Only synthetic longitudinal rows, public reference outputs and aggregate research results are included.
+SICdb1.0.8 requires each reader to obtain their own authorization. No clinical rows, per-admission classes, posterior probabilities or fitted clinical states are redistributed.
+The raw pipeline is standalone; real raw-table reconstruction still requires verification against the fixed workload.

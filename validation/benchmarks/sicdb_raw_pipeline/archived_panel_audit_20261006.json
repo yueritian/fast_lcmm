@@ -1,0 +1,14 @@
+{
+  "archived_panel_shape": [
+    468072,
+    6501,
+    0,
+    71
+  ],
+  "transform_from_archived_panel_equal_frozen": true,
+  "reconstructed_rows": 237249,
+  "reconstructed_N": 6017,
+  "unique_hour_per_stay": true,
+  "panel_is_exact_72_hours_per_stay": true,
+  "interpretation": "Confirms archived panel -> computational values. Does not prove raw -> archived cohort/panel recipe. No patient rows or IDs exported."
+}

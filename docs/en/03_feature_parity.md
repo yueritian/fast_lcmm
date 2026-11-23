@@ -8,7 +8,7 @@ This page describes the feature scope of FastLCMM relative to the R `lcmm` refer
 |---|---|
 | Implemented | The code path exists and has tests or validation entry points |
 | Partially implemented | The API or core path exists, but additional R comparison or boundary validation is needed |
-| Not implemented | The feature is not available and is outside the 1.0 claims |
+| Not implemented | The feature is not available and is outside the documented scope |
 
 ## Main Model Scope
 
@@ -26,8 +26,8 @@ This page describes the feature scope of FastLCMM relative to the R `lcmm` refer
 | `multlcmm` beta link | Implemented | continuous + beta link | classification parity + likelihood-formula agreement + optimization status |
 | `multlcmm` splines link | Implemented | continuous + nonlinear marker link | model/classification/likelihood/runtime |
 | `multlcmm` thresholds link | Implemented | continuous + ordinal marker link | bounded/supplementary validation |
-| `Jointlcmm` | Not implemented | longitudinal-survival joint model | outside 1.0 |
-| `mpjlcmm` | Not implemented | joint latent class framework | outside 1.0 |
+| `Jointlcmm` | Not implemented | longitudinal-survival joint model | outside documented scope |
+| `mpjlcmm` | Not implemented | joint latent class framework | outside documented scope |
 
 ## Post-fit and Statistical Tools
 
@@ -57,20 +57,18 @@ Formal result tables use layered fields:
 | `optimization_status` | convergence codes, local optima, and start sensitivity |
 | `runtime_status` | R time, FastLCMM time, and speedup |
 
-The non-threshold validation and K-selection results support the FastLCMM 1.0 positioning. High-K candidates and nonlinear multivariate beta cases are useful for describing BIC penalty behavior, local optima, and classification stability.
+The non-threshold validation and K-selection results support the FastLCMM 1.1 positioning. High-K candidates and nonlinear multivariate beta cases are useful for describing BIC penalty behavior, local optima, and classification stability.
 
 ## `mult_linear_beta` Optimization Strategy
 
-`mult_linear_beta` combines a nonlinear beta link, K-class mixture, and common latent process, making it a nonconvex optimization case. The validation runner records a fixed and auditable optimization path:
+`mult_linear_beta` combines a nonlinear beta link, K-class mixture, and common latent process, making it a nonconvex optimization case. The validation runner records the same auditable repeated-start path used by the other supported links:
 
 | Field | Meaning |
 |---|---|
 | `optimizer_strategy` | actual optimizer strategy, e.g. `staged` |
-| `start_strategy` | repeated-start sequence, e.g. `trajectory_kmeans,residual_quantile,time_slope,link_mean,link_mean` |
-| `optimization_notes.beta_anchor_active` | whether beta K-class anchoring is active when `maxiter > 10` |
-| `optimization_notes.effective_start_maxiter` | effective repeated-start iteration budget; `10` under beta anchoring |
-| `optimization_notes.beta_refinement_active` | whether hard-class, beta-link shape, and latent-scale refinement are active |
-| `rep_loglik_trace.csv` | loglik, convergence status, class proportions, and selectable status for each start and refinement stage |
+| `start_strategy` | repeated-start sequence, e.g. `trajectory_kmeans,residual_quantile,time_slope,link_mean,random_minit` |
+| `optimization_notes.effective_start_maxiter` | repeated-start iteration budget; equal to the requested `maxiter` |
+| `rep_loglik_trace.csv` | loglik, convergence status, class proportions, and selectable status for each start |
 
 When classification agrees and R parameters evaluated under the FastLCMM likelihood are close, but either side has `conv=2` or a nearby local optimum, the result is interpreted through optimization status rather than as a formula-level discrepancy.
 
@@ -88,16 +86,16 @@ Single-marker `lcmm_thresholds` was validated at `n=500, timepoints=24, K=2, rep
 
 | Metric | FastLCMM | R `lcmm` |
 |---|---:|---:|
-| loglik | `-13883.181641` | `-13883.141128` |
-| BIC | `27828.509362` | `27828.428338` |
+| loglik | `-13883.182617` | `-13883.141128` |
+| BIC | `27828.511315` | `27828.428338` |
 | conv | `1` | `1` |
-| runtime | `83.83 s` | `780.53 s` |
-| speedup | `9.31x` |  |
+| runtime | `62.03 s` | `780.53 s` |
+| speedup | `12.58x` |  |
 | R-vs-Fast ARI/aligned | `1.0 / 1.0` |  |
-| BIC diff Fast-R | `0.081024` |  |
+| BIC diff Fast-R | `0.082977` |  |
 
 Layered conclusion: `model_parity=same_model_family`, `classification_parity=classification_parity`, `likelihood_agreement=likelihood_agreement`, `optimization_status=converged`, and `runtime_status=faster_than_R`.
 
 ## `mult_linear_thresholds` Validation Scope
 
-`mult_linear_thresholds` is a multivariate common latent process model with a thresholds link. Because R `multlcmm` thresholds reference runs are integration-heavy, this case is reported as bounded/supplementary validation in the 1.0 documentation. Additional evidence should start from bounded configurations such as `n=20, rep=5, maxiter=50, r_thresholds_nmc=100` before scaling up.
+`mult_linear_thresholds` is a multivariate common latent process model with a thresholds link. Because R `multlcmm` thresholds reference runs are integration-heavy, this case is reported as bounded/supplementary validation. Additional evidence should start from bounded configurations such as `n=20, rep=5, maxiter=50, r_thresholds_nmc=100` before scaling up.

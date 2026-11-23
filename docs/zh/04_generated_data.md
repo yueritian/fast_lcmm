@@ -31,6 +31,15 @@ FastLCMM 的公开验证使用 synthetic/generated data，并在生成脚本中�
 python validation/run_validation.py --suite single --generate-data --skip-r --skip-fast --subjects 500 --timepoints 24
 ```
 
+生成用于模型族矩阵的 true-K 数据：
+
+```powershell
+python validation/benchmarks/generated_data/generate_data.py --subjects 100 --timepoints 24 --classes 4 --seed 20260712
+```
+
+`--classes` 支持 K2-K5。K2 保持原公开 R-reference DGP 不变，新增类别用于
+FastLCMM 基于真值的功能验证。
+
 生成后数据位于：
 
 ```text

@@ -1,0 +1,530 @@
+--- a/src/fast_lcmm/_beta_optimizer.py
++++ b/src/fast_lcmm/_beta_optimizer.py
+@@ -1,5 +1,6 @@
+ """Bounded, equivalent optimizer coordinates for beta-linked models."""
+ from copy import deepcopy
++import hashlib
+ import math
+ import torch
+ 
+@@ -82,7 +83,7 @@
+                 dict(self.model.named_parameters())[name].copy_(value)
+ 
+ 
+-def _beta_curvature_direction(hessian, gradient):
++def _beta_curvature_direction(hessian, gradient, tol=None):
+     """Use damping to search weak curvature, never to certify information.
+ 
+     The unmodified information determines certification. A positive shift
+@@ -95,9 +96,24 @@
+     threshold = max(1e-10, float(eigenvalues[-1])*1e-12)
+     positive_information = bool(eigenvalues[0] > threshold)
+     damping = 0.
++    metric_floor = max(1e-8, float(eigenvalues.abs().max())*1e-6)
++    gain_diagnostics = {}
+     if not positive_information:
+-        metric_floor = max(1e-8, float(eigenvalues.abs().max())*1e-6)
+         damping = max(0., metric_floor-float(eigenvalues[0]))
++    elif tol is not None:
++        exact_step = torch.linalg.solve(normalized, gradient*scale)
++        gain_diagnostics['predicted_remaining_loglik_gain'] = max(
++            0., float(((gradient*scale)*exact_step).sum().detach())*.5)
++        values, vectors = torch.linalg.eigh(normalized)
++        projected = vectors.T@(gradient*scale)
++        weak = values < metric_floor
++        weak_gain = float((.5*projected[weak].square()/values[weak]).sum().detach())
++        gain_diagnostics['weak_information_remaining_gain'] = weak_gain
++        # Suppress motion towards a weak-information limit only when its
++        # remaining gain is already inside the existing likelihood tolerance.
++        # Certification still uses the undamped full Newton decrement above.
++        if weak_gain <= tol:
++            damping = max(0., metric_floor-float(eigenvalues[0]))
+     metric = normalized + damping*torch.eye(
+         normalized.shape[0], dtype=normalized.dtype, device=normalized.device)
+     normalized_step = torch.linalg.solve(metric, gradient*scale)
+@@ -108,7 +124,57 @@
+         'positive_information': positive_information,
+         'curvature_damping': damping,
+         'direction_method': 'newton' if damping == 0. else 'damped_newton',
++        **gain_diagnostics,
+     }
++
++
++def _beta_original_information(model, call):
++    """Certify the current stored parameters, not the optimizer chart.
++
++    Diagonal normalization fixes parameter units but its numerical eigenvalue
++    cutoff is not invariant under a general change of coordinates. Evaluate
++    the original likelihood in the same identified canonical parameters used
++    by saved-model consumers; centering and damping are search tools only.
++    """
++    bases = {name: p.detach().clone() for name, p in model.named_parameters()}
++    specs, pieces, size = [], [], 0
++    for name, parameter in model.named_parameters():
++        mask = torch.full(parameter.shape, parameter.requires_grad,
++                          dtype=torch.bool, device=parameter.device)
++        if name == 'beta': mask[0, 0] = False
++        if name == 'pi_logits': mask[-1] = False
++        if name == 'chol_D' and hasattr(model, 'link_names'): mask[:] = False
++        indices = mask.reshape(-1).nonzero().reshape(-1)
++        if not indices.numel(): continue
++        specs.append((name, indices, size, indices.numel()))
++        pieces.append(bases[name].reshape(-1)[indices])
++        size += indices.numel()
++    if not pieces:
++        return {'positive_information': False, 'information_coordinates': 'canonical',
++                'information_error': 'no identified free parameters'}
++    point = torch.cat(pieces).requires_grad_(True)
++    def objective(values):
++        parameters = dict(bases)
++        for name, indices, offset, count in specs:
++            parameters[name] = bases[name].reshape(-1).scatter(
++                0, indices, values[offset:offset+count]).reshape(bases[name].shape)
++        return torch.func.functional_call(model, parameters, call)
++    information = torch.autograd.functional.hessian(objective, point)
++    information = (information+information.T)/2
++    fingerprint = hashlib.sha256(point.detach().cpu().numpy().tobytes()).hexdigest()
++    if not bool(torch.isfinite(information).all()):
++        return {'positive_information': False, 'information_coordinates': 'canonical',
++                'canonical_parameter_sha256': fingerprint, 'information_error': 'nonfinite original information'}
++    diagonal = information.diag().abs()
++    scale = torch.where(diagonal > 0, diagonal, torch.ones_like(diagonal)).rsqrt()
++    eigenvalues = torch.linalg.eigvalsh(scale[:, None]*information*scale[None, :])
++    threshold = max(1e-10, float(eigenvalues[-1])*1e-12)
++    return {'positive_information': bool(eigenvalues[0] > threshold),
++            'scaled_min_information_eigenvalue': float(eigenvalues[0]),
++            'scaled_max_information_eigenvalue': float(eigenvalues[-1]),
++            'information_threshold': threshold, 'information_coordinates': 'canonical',
++            'canonical_parameter_sha256': fingerprint, 'free_parameters': size,
++            'curvature_damping': 0.0}
+ 
+ 
+ def _beta_location_resolution(model, call, score_tol):
+@@ -432,6 +498,7 @@
+     final_information = {}
+     n_evaluations = 0
+     lbfgs_iterations, lbfgs_rounds_attempted = 0, 0
++    newton_gains = []
+ 
+     def objective(values):
+         nonlocal n_evaluations
+@@ -450,32 +517,38 @@
+             best_state = deepcopy(model.state_dict()); best_loss = actual; best_score = score['max_abs_score']
+         return value, score
+ 
++    def lbfgs_fallback():
++        nonlocal flat, lbfgs_iterations, lbfgs_rounds_attempted
++        round_index = lbfgs_rounds_attempted
++        hessian = torch.autograd.functional.hessian(objective, flat)
++        if not bool(torch.isfinite(hessian).all()): raise FloatingPointError('non-finite beta curvature')
++        # This floor is an optimizer metric, never a likelihood bound.
++        scale = hessian.diag().abs().clamp_min(1e-12).rsqrt().detach()
++        origin = flat.detach()
++        normalized = torch.zeros_like(flat, requires_grad=True)
++        optimizer = torch.optim.LBFGS([normalized], max_iter=50, history_size=30,
++            line_search_fn='strong_wolfe', tolerance_change=1e-15, tolerance_grad=1e-12)
++        def closure():
++            optimizer.zero_grad()
++            loss = objective(origin+scale*normalized)/max(int(tensors['N']), 1)
++            loss.backward()
++            return loss
++        lbfgs_rounds_attempted += 1
++        try:
++            optimizer.step(closure)
++        finally:
++            round_iterations = int(optimizer.state.get(normalized, {}).get('n_iter', 0))
++            lbfgs_iterations += round_iterations
++        flat = (origin+scale*normalized).detach().requires_grad_(True)
++        value, score = retain(flat)
++        trace.append({'stage': 'centered_beta_scaled_lbfgs', 'round': round_index+1,
++                      'iterations': round_iterations,
++                      'loglik': -float(value.detach()), 'max_abs_score': score['max_abs_score']})
++
+     try:
+-        for round_index in range(2):
+-            hessian = torch.autograd.functional.hessian(objective, flat)
+-            if not bool(torch.isfinite(hessian).all()): raise FloatingPointError('non-finite beta curvature')
+-            # This floor is an optimizer metric, never a likelihood bound.
+-            scale = hessian.diag().abs().clamp_min(1e-12).rsqrt().detach()
+-            origin = flat.detach()
+-            normalized = torch.zeros_like(flat, requires_grad=True)
+-            optimizer = torch.optim.LBFGS([normalized], max_iter=50, history_size=30,
+-                line_search_fn='strong_wolfe', tolerance_change=1e-15, tolerance_grad=1e-12)
+-            def closure():
+-                optimizer.zero_grad()
+-                loss = objective(origin+scale*normalized)/max(int(tensors['N']), 1)
+-                loss.backward()
+-                return loss
+-            lbfgs_rounds_attempted += 1
+-            try:
+-                optimizer.step(closure)
+-            finally:
+-                round_iterations = int(optimizer.state.get(normalized, {}).get('n_iter', 0))
+-                lbfgs_iterations += round_iterations
+-            flat = (origin+scale*normalized).detach().requires_grad_(True)
+-            value, score = retain(flat)
+-            trace.append({'stage': 'centered_beta_scaled_lbfgs', 'round': round_index+1,
+-                          'iterations': round_iterations,
+-                          'loglik': -float(value.detach()), 'max_abs_score': score['max_abs_score']})
++        # Check the existing warm start before additional ultra-tight LBFGS
++        # refinement can move it towards a weak-information limit. The same
++        # two bounded LBFGS rounds remain available when Newton stalls.
+         for iteration in range(12):
+             value = objective(flat)
+             gradient = torch.autograd.grad(value, flat)[0]
+@@ -483,13 +556,13 @@
+             hessian = (hessian+hessian.T)/2
+             if not bool(torch.isfinite(hessian).all() and torch.isfinite(gradient).all()):
+                 raise FloatingPointError('non-finite beta curvature or score')
+-            step, curvature_diagnostics = _beta_curvature_direction(hessian, gradient)
++            step, curvature_diagnostics = _beta_curvature_direction(hessian, gradient, tol)
+             positive_information = curvature_diagnostics['positive_information']
+             _, score = retain(flat)
+             row = {'stage': 'centered_beta_newton', 'loglik': -float(value.detach()),
+                 'max_abs_score': score['max_abs_score'], **curvature_diagnostics}
+             trace.append(row)
+-            gain = max(0., float((gradient*step).sum().detach())*.5)
++            gain = curvature_diagnostics.get('predicted_remaining_loglik_gain', max(0., float((gradient*step).sum().detach())*.5))
+             row['predicted_remaining_loglik_gain' if positive_information
+                 else 'predicted_damped_metric_gain'] = gain
+             # Resolve canonical rounding before taking another curvature step.
+@@ -505,7 +578,7 @@
+                 gradient=torch.autograd.grad(value,flat)[0]
+                 hessian=torch.autograd.functional.hessian(objective,flat)
+                 hessian=(hessian+hessian.T)/2
+-                step,final_information=_beta_curvature_direction(hessian,gradient)
++                step,final_information=_beta_curvature_direction(hessian,gradient,tol)
+                 positive_information=final_information['positive_information']
+                 score=_score_diagnostics(model,coordinates.call)
+                 corrected_loss=-score['evaluated_loglik']
+@@ -513,14 +586,35 @@
+                         corrected_loss,score['max_abs_score'],best_loss,best_score,rounding)):
+                     best_state=deepcopy(model.state_dict())
+                     best_loss,best_score=corrected_loss,score['max_abs_score']
+-                gain=max(0.,float((gradient*step).sum().detach())*.5)
++                gain=final_information.get('predicted_remaining_loglik_gain',max(0.,float((gradient*step).sum().detach())*.5))
+                 final_information['predicted_remaining_loglik_gain']=gain
+                 trace.append({'stage':'canonical_joint_score_recheck',
+                     'loglik':score['evaluated_loglik'],'max_abs_score':score['max_abs_score'],
+                     **final_information})
+             if positive_information and score['score_satisfied'] and gain <= tol:
+-                certified_state=deepcopy(model.state_dict())
+-                converged = True; break
++                canonical_information = _beta_original_information(model, coordinates.call)
++                row['canonical_information'] = canonical_information
++                if canonical_information['positive_information']:
++                    certified_state=deepcopy(model.state_dict())
++                    converged = True; break
++            # Preserve the alternative optimizer budget for non-local or
++            # slow Newton trajectories. Forecast using two observed gain
++            # contraction ratios, never a data/case-specific threshold.
++            newton_gains.append(gain)
++            remaining = 12-iteration-1
++            insufficient = False
++            if len(newton_gains) >= 3 and gain > tol:
++                recent = newton_gains[-3:]
++                contraction = max(recent[1]/max(recent[0], 1e-300),
++                                  recent[2]/max(recent[1], 1e-300))
++                insufficient = contraction >= 1. or gain*contraction**remaining > tol
++            if lbfgs_rounds_attempted < 2 and (not positive_information or insufficient):
++                row['fallback_reason'] = ('nonpositive_search_information' if not positive_information
++                                          else 'newton_gain_forecast_exceeds_remaining_budget')
++                coordinates.apply(flat)
++                lbfgs_fallback()
++                newton_gains.clear()
++                continue
+             accepted = False
+             for exponent in range(16):
+                 candidate = (flat-step*(.5**exponent)).detach().requires_grad_(True)
+@@ -536,6 +630,13 @@
+                             -score['evaluated_loglik'], score['max_abs_score'], rounding):
+                         flat = candidate; accepted = True; break
+             if not accepted:
++                if lbfgs_rounds_attempted < 2:
++                    # Candidate evaluation applies trial states to the model.
++                    # Restore the current iterate before starting a fallback.
++                    coordinates.apply(flat)
++                    lbfgs_fallback()
++                    newton_gains.clear()
++                    continue
+                 error = ('no improving centered beta curvature step' if positive_information
+                          else 'no improving damped beta step under weak information'); break
+         if not converged and not error: error = 'beta precision iteration limit'
+@@ -551,10 +652,33 @@
+     score = _score_diagnostics(model, coordinates.call)
+     final_loss = -score['evaluated_loglik']
+     stable = math.isfinite(final_loss) and final_loss <= initial_loss+rounding
+-    converged = bool(converged and score['score_satisfied'] and positive_information and stable and not error)
+     if not stable:
+         model.load_state_dict(original); score = _score_diagnostics(model, coordinates.call)
+         converged = False; error = 'beta refinement did not preserve initial likelihood'
++    # The certificate always belongs to the exact returned canonical state,
++    # including restoration and representable-score corrections. A chart
++    # certificate is useful for steps, but its normalized cutoff is not
++    # invariant under the non-diagonal beta coordinate transformation.
++    optimizer_information = final_information
++    final_information = _beta_original_information(model, coordinates.call)
++    positive_information = final_information['positive_information']
++    # An accepted last step or final score correction also needs a fresh
++    # stopping check. This adds no search step or iteration allowance.
++    if stable and score['score_satisfied'] and positive_information and error in ('', 'beta precision iteration limit'):
++        final_chart = BetaCoordinates(model, tensors)
++        point = final_chart.initial.detach().requires_grad_(True)
++        loss = final_chart.objective(point)
++        gradient = torch.autograd.grad(loss, point)[0]
++        hessian = torch.autograd.functional.hessian(final_chart.objective, point)
++        step, optimizer_information = _beta_curvature_direction((hessian+hessian.T)/2, gradient, tol)
++        final_gain = optimizer_information.get('predicted_remaining_loglik_gain', max(0., float((gradient*step).sum().detach())*.5))
++        optimizer_information['predicted_remaining_loglik_gain'] = final_gain
++        converged = bool(optimizer_information['positive_information'] and final_gain <= tol)
++        if converged: error = ''
++    else:
++        converged = False
++    if not positive_information and not error:
++        error = 'canonical beta information certificate failed'
+     diagnostic = dict(score, likelihood_stable=converged, precision_polish='centered_beta_scaled_lbfgs_newton',
+         precision_free_parameters=coordinates.size, precision_positive_information=positive_information,
+         precision_polish_error=error, precision_polish_trace=trace,
+@@ -569,6 +693,7 @@
+         precision_plateau_selection='canonical_score_within_likelihood_rounding',
+         precision_loglik_gain=score['evaluated_loglik']+initial_loss,
+         precision_final_information=final_information,
++        precision_final_optimizer_information=optimizer_information,
+         **rounding_diagnostics,**joint_diagnostics)
+     if not converged:
+         try:
+--- a/src/fast_lcmm/_multlcmm.py
++++ b/src/fast_lcmm/_multlcmm.py
+@@ -2306,11 +2306,16 @@
+         precision = polish_stationarity(polish_model, tens, tol)
+         precision_diagnostics = (precision.get('diagnostics', precision)
+                                  if precision is not None else {})
++        # A failed earlier line-search trial is historical evidence, not a
++        # certificate for the state returned by a later successful precision
++        # stage. Preserve the error while allowing that stage's complete
++        # current-state certificate to determine convergence. _record_candidate
++        # additionally rechecks the actual score and posterior below.
+         precision_certified = bool(precision is not None and
+-                                   precision.get('converged', False) and not polish_error)
++                                   precision.get('converged', False))
+         if precision is not None and 'loglik' in precision:
+             polish_ll = precision['loglik']
+-            polish_conv = bool(precision['converged'] and not polish_error)
++            polish_conv = bool(precision['converged'])
+             polish_nit += precision['iterations']
+         if finalist.metadata.get('requires_information_certificate', False):
+             polish_conv = bool(polish_conv and precision_certified)
+@@ -2328,6 +2333,8 @@
+             **getattr(polish_model, '_optimization_diagnostics', {}),
+             **precision_diagnostics, **certified,
+             'precision_certified': precision_certified,
++            'precision_recovered_optimizer_error': bool(polish_error and precision_certified),
++            'preceding_optimizer_error': polish_error,
+         })
+ 
+     chosen, selection_status, constraint_satisfied = bank.choose()
+--- /dev/null
++++ b/tests/test_beta_canonical_certificate.py
+@@ -0,0 +1,160 @@
++"""Canonical information is an acceptance criterion, independent of search chart."""
++import hashlib
++
++import pytest
++import torch
++
++from fast_lcmm._beta_optimizer import _beta_original_information
++
++
++class Quadratic(torch.nn.Module):
++    def __init__(self, matrix):
++        super().__init__()
++        self.x = torch.nn.Parameter(torch.zeros(2, dtype=torch.float64))
++        self.register_buffer('matrix', torch.tensor(matrix, dtype=torch.float64))
++
++    def forward(self):
++        return .5 * self.x @ self.matrix @ self.x
++
++
++def test_diagonal_normalization_cutoff_is_not_invariant_to_shear():
++    # Same positive quadratic form, represented in two invertibly related
++    # coordinate systems. Sylvester inertia agrees; a quantitative normalized
++    # eigenvalue cutoff need not. Only canonical coordinates define acceptance.
++    matrix = torch.tensor([[1., 1.-5e-11], [1.-5e-11, 1.]], dtype=torch.float64)
++    chart = torch.linalg.inv(torch.linalg.cholesky(matrix).T)
++    model = Quadratic(matrix.tolist())
++    canonical = _beta_original_information(model, ())
++    transformed = _beta_original_information(Quadratic((chart.T@matrix@chart).tolist()), ())
++    assert not canonical['positive_information']
++    assert canonical['scaled_min_information_eigenvalue'] > 0.
++    assert canonical['information_threshold'] == 1e-10
++    assert transformed['positive_information']
++    assert canonical['curvature_damping'] == 0.
++
++
++@pytest.mark.parametrize('matrix,positive', [([[4., 1.], [1., 2.]], True),
++    ([[1., 1.], [1., 1.]], False), ([[1., 2.], [2., 1.]], False)])
++def test_certificate_uses_undamped_information_and_exact_current_state(matrix, positive):
++    model = Quadratic(matrix)
++    before = {name: value.clone() for name, value in model.state_dict().items()}
++    first = _beta_original_information(model, ())
++    assert first['positive_information'] == positive
++    assert first['canonical_parameter_sha256'] == hashlib.sha256(model.x.detach().numpy().tobytes()).hexdigest()
++    for name, value in model.state_dict().items():
++        torch.testing.assert_close(value, before[name], atol=0, rtol=0)
++    with torch.no_grad():
++        model.x[0] = 1.
++    second = _beta_original_information(model, ())
++    assert second['canonical_parameter_sha256'] != first['canonical_parameter_sha256']
++    assert second['positive_information'] == positive
++
++
++def test_certificate_excludes_only_fixed_identification_coordinates():
++    class Identified(torch.nn.Module):
++        def __init__(self):
++            super().__init__()
++            self.link_names = ['beta']
++            self.beta = torch.nn.Parameter(torch.zeros((2, 2), dtype=torch.float64))
++            self.pi_logits = torch.nn.Parameter(torch.zeros(2, dtype=torch.float64))
++            self.chol_D = torch.nn.Parameter(torch.zeros((1, 1), dtype=torch.float64))
++            self.frozen = torch.nn.Parameter(torch.zeros(1, dtype=torch.float64), requires_grad=False)
++
++        def forward(self):
++            # Excluded coordinates have deliberately negative information.
++            return (.5*self.beta.reshape(-1)[1:].square().sum()+.5*self.pi_logits[0].square()
++                    -self.beta[0, 0].square()-self.pi_logits[-1].square()
++                    -self.chol_D.square().sum()-self.frozen.square().sum())
++
++    certificate = _beta_original_information(Identified(), ())
++    assert certificate['free_parameters'] == 4
++    assert certificate['positive_information']
++
++
++@pytest.mark.parametrize('canonical_pass', [True, False])
++def test_stopping_requires_canonical_certificate_on_returned_state(monkeypatch, canonical_pass):
++    import fast_lcmm._beta_optimizer as module
++
++    class Stationary(torch.nn.Module):
++        def __init__(self):
++            super().__init__()
++            self.link_names = []
++            self.beta = torch.nn.Parameter(torch.zeros((1, 2), dtype=torch.float64))
++
++        def forward(self, *args):
++            return .5*self.beta[0, 1].square()
++
++    model = Stationary()
++    tensors = {'X': torch.ones((1, 2), dtype=torch.float64),
++        'Z': torch.ones((1, 1), dtype=torch.float64), 'Y': torch.ones((1, 1), dtype=torch.float64),
++        'subject_idx': torch.zeros(1, dtype=torch.long), 'N': 1}
++    original = module._beta_original_information
++    fingerprints = []
++
++    def certificate(current, call):
++        result = original(current, call)
++        fingerprints.append(result['canonical_parameter_sha256'])
++        result['positive_information'] = canonical_pass
++        return result
++
++    monkeypatch.setattr(module, '_beta_original_information', certificate)
++    result = module.polish_beta_stationarity(model, tensors, 1e-5)
++    assert result['converged'] == canonical_pass
++    diagnostic = result['diagnostics']
++    assert diagnostic['precision_final_information']['canonical_parameter_sha256'] == original(model, ())['canonical_parameter_sha256']
++    assert fingerprints[-1] == diagnostic['precision_final_information']['canonical_parameter_sha256']
++    assert diagnostic['precision_lbfgs_rounds_attempted'] <= 2
++    assert diagnostic['precision_lbfgs_iterations'] <= 100
++    assert sum(row['stage'] == 'centered_beta_newton' for row in diagnostic['precision_polish_trace']) <= 12
++    if canonical_pass:
++        assert diagnostic['precision_lbfgs_rounds_attempted'] == 0
++
++
++def test_last_allowed_step_is_certified_after_actual_state_recheck(monkeypatch):
++    import fast_lcmm._beta_optimizer as module
++
++    class QuadraticStep(torch.nn.Module):
++        def __init__(self):
++            super().__init__()
++            self.link_names = []
++            self.beta = torch.nn.Parameter(torch.tensor([[0., .4]], dtype=torch.float64))
++
++        def forward(self, *args):
++            return .5*self.beta[0, 1].square()
++
++    direction = module._beta_curvature_direction
++
++    def half_step(hessian, gradient, tol=None):
++        step, diagnostic = direction(hessian, gradient, tol)
++        return .5*step, diagnostic
++
++    monkeypatch.setattr(module, '_beta_curvature_direction', half_step)
++    tensors = {'X': torch.ones((1, 2), dtype=torch.float64),
++        'Z': torch.ones((1, 1), dtype=torch.float64), 'Y': torch.ones((1, 1), dtype=torch.float64),
++        'subject_idx': torch.zeros(1, dtype=torch.long), 'N': 1}
++    model = QuadraticStep()
++    result = module.polish_beta_stationarity(model, tensors, 1e-5)
++    diagnostic = result['diagnostics']
++    assert result['converged'], result
++    assert diagnostic['max_abs_score'] == pytest.approx(.4/2**12)
++    assert sum(row['stage'] == 'centered_beta_newton' for row in diagnostic['precision_polish_trace']) == 12
++    assert diagnostic['precision_lbfgs_rounds_attempted'] == 0
++    assert diagnostic['precision_final_information']['canonical_parameter_sha256'] == module._beta_original_information(model, ())['canonical_parameter_sha256']
++
++
++@pytest.mark.parametrize('magnitude,damped', [(1e-7, True), (1e-5, False)])
++def test_weak_direction_damping_keeps_undamped_stopping_gain(magnitude, damped):
++    from fast_lcmm._beta_optimizer import _beta_curvature_direction
++    hessian=torch.tensor([[1.,1.-1e-8],[1.-1e-8,1.]],dtype=torch.float64)
++    gradient=torch.tensor([magnitude,-magnitude],dtype=torch.float64)
++    exact=torch.linalg.solve(hessian,gradient)
++    step,diagnostic=_beta_curvature_direction(hessian,gradient,1e-5)
++    exact_gain=float(.5*gradient@exact)
++    assert diagnostic['positive_information']
++    assert diagnostic['predicted_remaining_loglik_gain']==pytest.approx(exact_gain,rel=1e-7)
++    assert (diagnostic['curvature_damping']>0.)==damped
++    if damped:
++        assert float(.5*gradient@step)<exact_gain/10
++        assert diagnostic['weak_information_remaining_gain']<=1e-5
++    else:
++        torch.testing.assert_close(step,exact,atol=1e-10,rtol=1e-10)
+--- /dev/null
++++ b/tests/test_final_certificate_selection.py
+@@ -0,0 +1,39 @@
++"""A current certificate may recover a historical search error; scores still veto."""
++import importlib
++import pytest
++import torch
++from test_multlcmm_finalists import balanced_data
++
++
++@pytest.mark.parametrize('precision_converged', [False, True])
++@pytest.mark.parametrize('actual_score_passes', [False, True])
++def test_current_precision_certificate_and_actual_score_control_finalist_selection(
++        monkeypatch, precision_converged, actual_score_passes):
++    module = importlib.import_module('fast_lcmm._multlcmm')
++
++    def quadratic(model, *args):
++        return sum(.5*parameter.square().sum() for parameter in model.parameters() if parameter.requires_grad)
++
++    def unfinished(model, tensors, *args, **kwargs):
++        with torch.no_grad():
++            for parameter in model.parameters():parameter.zero_()
++        return module._current_ll(model, tensors), False, 1, {}
++
++    def precision(model, tensors, *args):
++        if not actual_score_passes:
++            with torch.no_grad():model.beta[0, 1] = .5
++        return dict(loglik=module._current_ll(model, tensors),converged=precision_converged,iterations=1,
++            diagnostics=dict(precision_certified=precision_converged))
++
++    monkeypatch.setattr(module.CommonLatentProcessLCMM,'forward',quadratic)
++    monkeypatch.setattr(module,'_fit_one',unfinished)
++    monkeypatch.setattr(module,'_lbfgs_loop',lambda m,t,*args:(module._current_ll(m,t),False,1,'earlier trial failed'))
++    monkeypatch.setattr('fast_lcmm._stationarity.polish_stationarity',precision)
++    result=module.multlcmm(balanced_data(),'Y1 + Y2 ~ Time','ID',ng=1,rep=1,maxiter=1,
++        device='cpu',dtype='float64',verbose=False)
++    assert (result.conv==1) == (precision_converged and actual_score_passes)
++    rows=[r for r in result.rep_diagnostics if r['start_strategy']=='polish_finalist']
++    assert rows and all(r['preceding_optimizer_error']=='earlier trial failed' for r in rows)
++    assert all(r['precision_recovered_optimizer_error']==precision_converged for r in rows)
++    if not actual_score_passes:
++        assert not any(r['verified_converged'] for r in rows)
