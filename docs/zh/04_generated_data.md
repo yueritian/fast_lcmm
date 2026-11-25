@@ -1,5 +1,7 @@
 # 04 Generated Data 与公开数据边界
 
+下述规则针对日常生成输出；`paper/replication/`内固定的公开合成参照及`replication/evidence/`汇总证据是明确归档的例外。临床原始记录及临床拟合状态仍不纳入仓库。
+
 FastLCMM 的公开验证使用 synthetic/generated data，并在生成脚本中固定随机种子、样本量、时间点数、类别结构和噪声设置。这样做的目标是让模型对标、分类对标、BIC/loglik 对标和 runtime 对标可以在没有任何私有数据访问权限的情况下复现。
 
 ## 公开仓库包含

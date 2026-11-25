@@ -1,0 +1,38 @@
+[
+  {
+    "link": "linear",
+    "step": 0.01,
+    "min_information_eigenvalue": 0.6295451585405607,
+    "full_covariance_norm_relative_difference": 5.7412196029213795e-06
+  },
+  {
+    "link": "linear",
+    "step": 0.001,
+    "min_information_eigenvalue": 0.6294553150595162,
+    "full_covariance_norm_relative_difference": 0.00024588457418619336
+  },
+  {
+    "link": "I-spline",
+    "step": 0.01,
+    "min_information_eigenvalue": 0.0045364027986164995,
+    "full_covariance_norm_relative_difference": 1.0142447196074991e-05
+  },
+  {
+    "link": "I-spline",
+    "step": 0.001,
+    "min_information_eigenvalue": 0.0045372094184690055,
+    "full_covariance_norm_relative_difference": 0.00018201407380087368
+  },
+  {
+    "link": "beta",
+    "step": 0.01,
+    "min_information_eigenvalue": 2.1559844560905876,
+    "full_covariance_norm_relative_difference": 3.607003095029781e-06
+  },
+  {
+    "link": "beta",
+    "step": 0.001,
+    "min_information_eigenvalue": 2.1552706649907525,
+    "full_covariance_norm_relative_difference": 0.0010110789822479727
+  }
+]

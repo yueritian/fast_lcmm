@@ -1,1 +1,9 @@
 include CHANGELOG.md
+include RELEASE.md
+include CITATION.cff
+include CONTRIBUTING.md
+include docs/multivariate_inference.md
+recursive-include docs/en *.md
+recursive-include docs/zh *.md
+recursive-include docs/assets *.png
+recursive-include paper/examples *.py

@@ -1,0 +1,30 @@
+{
+  "review_date": "2026-11-25",
+  "reviewed_module_sha256": "7d8889ecc3637a7eb4be165f2d4490408c3e238a0734b44bba07113eabb0b137",
+  "patched_module_sha256": "d65a8880ef8b0f7e6df4d7cf77fd2374ee0c6e3edb4fcf2b70ef0e0247f4381e",
+  "original_engine_modules_unchanged": 20,
+  "statistical_calculation_body_unchanged": true,
+  "contract_tests_passed": 38,
+  "post_fix_saved_cases": 4,
+  "post_fix_numbers_bitwise_equal": true,
+  "confirmed_issues_fixed": [
+    "Reject nonfinite/nonpositive/invalid resource limits before model work",
+    "Keep inference status and warnings in standalone coefficient exports"
+  ],
+  "original_R_covariance_reproduced_relative_SE": {
+    "public_N500": 7.43917947262741e-14,
+    "restricted_N50_aggregate_only": 4.034864874762e-15
+  },
+  "weak_beta_max_fd_SE_relative_difference": 0.0016639994352465246,
+  "regular_beta_max_fd_SE_relative_difference": 9.321996988212909e-07,
+  "model_refits_this_review": 0,
+  "R_optimizer_runs_this_review": 0,
+  "limitations": [
+    "Coverage not simulated",
+    "Ordinal/random-slope SE not included",
+    "Weak beta intervals uninformative",
+    "Cross-platform packaged reproduction not yet independently verified"
+  ],
+  "paper_updated": false,
+  "new_version_released": false
+}

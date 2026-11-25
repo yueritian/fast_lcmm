@@ -1,0 +1,63 @@
+{
+  "core_inference_checks_pass": true,
+  "saved_model_cases": 10,
+  "finite_difference_cases": 9,
+  "portable_new_contracts_passed": 17,
+  "existing_single_outcome_regressions_passed": 2,
+  "actual_lcmm_fixed_point_checks": [
+    {
+      "link": "linear",
+      "max_SE_relative_difference": 0.000203227777341402,
+      "median_SE_relative_difference": 6.12461557964621e-05,
+      "steps": [
+        0.01,
+        0.001
+      ],
+      "source": "C:\\chenph\\python\\fast_lcmm\\replication_results\\inference_20261125\\linear500_lcmm_kernel_v2"
+    },
+    {
+      "link": "I-spline",
+      "max_SE_relative_difference": 0.00122104527258155,
+      "median_SE_relative_difference": 8.07589948630986e-05,
+      "steps": [
+        0.01,
+        0.001
+      ],
+      "source": "C:\\chenph\\python\\fast_lcmm\\replication_results\\inference_20261125\\spline50_lcmm_kernel"
+    },
+    {
+      "link": "beta",
+      "max_SE_relative_difference": 0.00061689533454237,
+      "median_SE_relative_difference": 1.3540503824535e-05,
+      "steps": [
+        0.01,
+        0.001
+      ],
+      "source": "C:\\chenph\\python\\fast_lcmm\\replication_results\\inference_20261125\\beta60_lcmm_kernel"
+    }
+  ],
+  "CPU_CUDA_max_SE_relative_difference": 5.217839881914135e-13,
+  "old_model_modules_unchanged": 20,
+  "inference_module_sha256": "7d8889ecc3637a7eb4be165f2d4490408c3e238a0734b44bba07113eabb0b137",
+  "native_saved_R_SE_strict_parity": {
+    "permutation_R_to_Fast": [
+      2,
+      1
+    ],
+    "max_estimate_absolute_difference": 2.5178838232164935e-05,
+    "max_SE_relative_difference": 0.037661235207209404,
+    "median_SE_relative_difference": 0.012086105827764175,
+    "parameter_pass": true,
+    "SE_pass": false
+  },
+  "model_refits": 0,
+  "R_optimizer_calls": 0,
+  "package_version_unchanged": "1.1.1.dev1",
+  "paper_modified": false,
+  "limitations": [
+    "Conditional model-based inference; no coverage simulation",
+    "Ordinal and random-slope inference not included",
+    "Weak-information beta example has broad intervals and explicit warnings",
+    "Stored R covariance strict criterion remains failed; fixed-point kernel differentiation reported separately"
+  ]
+}

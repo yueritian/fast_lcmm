@@ -1,6 +1,6 @@
 # FastLCMM 中文文档
 
-本目录对应已验证的 `v1.1.1.dev1` 论文基准版。FastLCMM 提供基于 Python/PyTorch 的潜在类别及潜在过程混合模型，R `lcmm` 为独立数值参照。版本和证据范围见[发布记录](../../RELEASE.md)。
+本目录说明 `v1.1.1.dev1` 之后的开发快照。拟合模块保留已验证基线，新增多指标观测信息推断模块。请记录实际Git提交号；旧标签保持不变。
 
 建议阅读顺序：
 
@@ -20,3 +20,7 @@
 ## 文档范围
 
 中文文档覆盖快速试用、公开 API、验证协议、生成数据、项目结构和 R wrapper。英文入口以根目录 `README.md`、`validation/README.md` 和 `r/README.md` 为主。
+
+## 多指标参数推断
+
+见[标准误与协方差说明](09_multivariate_inference.md)及[独立示例](../../paper/examples/two_marker_example.py)。

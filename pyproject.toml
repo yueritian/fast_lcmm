@@ -38,12 +38,12 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=7", "ruff>=0.4"]
 paper = ["jupyter", "seaborn"]
-validation = ["pyyaml>=6"]
+validation = ["pyyaml>=6", "psutil>=5.9"]
 r = []
 
 [project.urls]
 Homepage = "https://github.com/yueritian/fast_lcmm"
-Documentation = "https://github.com/yueritian/fast_lcmm#documentation"
+Documentation = "https://github.com/yueritian/fast_lcmm#documentation-and-checks"
 Repository = "https://github.com/yueritian/fast_lcmm"
 Issues = "https://github.com/yueritian/fast_lcmm/issues"
 

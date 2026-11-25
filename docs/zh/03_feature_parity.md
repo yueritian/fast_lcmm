@@ -101,3 +101,7 @@
 `mult_linear_thresholds` 是多指标 common latent process + thresholds link。由于 R `multlcmm` thresholds reference 的积分和 gridsearch 耗时较高，该 case 作为 targeted/supplementary validation 呈现。需要补充证据时，可优先使用 `n=20, rep=5, maxiter=50, r_thresholds_nmc=100` 等有明确边界的 targeted 配置，再扩展到更大规模运行。
 
 
+
+## 开发快照的多指标参数不确定性
+
+`fast_lcmm.inference_mult.infer` 对共同随机截距、K≥1、M≥2、linear/beta/I-spline连续链接提供完整观测信息协方差及模型型SE。有序及随机斜率SE尚未支持。上表描述实现能力，不表示全部选项均已完成独立跨软件验证。见[验证范围与数值状态](09_multivariate_inference.md)。

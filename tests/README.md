@@ -1,6 +1,14 @@
 # Tests
 
-`tests/` contains lightweight automated checks for package integrity and basic model behavior. These tests are designed to run quickly in continuous integration and do not replace the R parity workflow under `validation/`.
+`tests/` includes import, analytic numerical, optimizer and model-fitting tests.
+The full suite can fit models and take longer than a smoke check. It does not
+replace the R parity workflow under `validation/`.
+
+For a CPU-only inference and delivery check without benchmark fits or R:
+
+```text
+python -m pytest tests/test_public_api.py tests/test_inference_mult.py tests/test_job_logger.py tests/test_replication_atomic_io.py tests/test_replication_resource_resume.py -q
+```
 
 | File | Scope |
 |---|---|

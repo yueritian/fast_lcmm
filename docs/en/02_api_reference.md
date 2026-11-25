@@ -1,5 +1,7 @@
 # 02 API Reference
 
+The current development checkout adds `fast_lcmm.inference_mult.infer` for continuous multivariate shared-random-intercept models. It returns full covariance, SE, transformed intervals and warnings without refitting. See the [inference API and scope](../multivariate_inference.md). The dated baseline notes below describe the unchanged fitting APIs.
+
 > **1.1.1.dev1 paper baseline (2026-11-23).** See the [release record](../../RELEASE.md) for validated profiles. Single-outcome
 > `hlme` and `lcmm` accept `dtype="auto"` (float64), `"float64"` or `"float32"`.
 > Bootstrap preserves the fitted precision. Fixed formulas
@@ -22,7 +24,7 @@
 > complete saved Gaussian states only and is a marginal score. Incomplete legacy
 > states are rejected. Spline bootstrap/B initialization is unsupported.
 > Bootstrap needs at least max(10, requested//5) converged repetitions.
-> See the [fix report](../reviews/fix_report_20261005.md).
+> See the [release notes](../../RELEASE.md).
 
 This page describes the current public APIs, key arguments, and intended use cases.
 
@@ -171,10 +173,7 @@ Notes:
 - Float64 continuous random-intercept fits can receive bounded precision refinement (at most 64 identified coordinates). Multivariate optimization scales its objective by analysis-unit count, but convergence still checks the total score against `1e-4`. Newton steps require positive observed information; failed refinement does not certify convergence. Beta probabilities use a differentiable continued fraction and complementary tails, avoiding fixed-quadrature errors at extreme shapes. The Jacobian uses the analytic log density instead of flooring tiny densities at `1e-12`. Beta shapes and scale retain their actual positive values; unrepresentable values fail explicitly. See [NIST DLMF 8.17](https://dlmf.nist.gov/8.17#v).
 - Multiple final candidates receive refinement; selection, class support, and convergence follow the shared diagnostic rules below.
 - `multlcmm_likelihood_diagnostic()` evaluates fixed parameters without optimization. It defaults to `float64`, accepts an explicit `dtype`, and reports its actual precision so single-precision rounding is not mistaken for likelihood disagreement.
-- Current numerical parity for multivariate `linear+beta` remains unresolved:
-  the cached R endpoint is not converged and optimization endpoints differ.
-  Do not treat matching classifications as proof of likelihood equivalence.
-  This limitation is distinct from the validated single-marker beta case.
+- The retained N=50 `linear+beta` R reference has `conv=2` and is not counted as a converged endpoint comparison. The current FastLCMM nonlinear profile completes its 12 declared protocols; post-fit inference additionally agrees with independent differentiation of the actual lcmm likelihood at fixed parameter points. Saved-R covariance and same-point curvature comparisons are reported separately in the inference evidence.
 
 ## Result selection and failure diagnostics (development change, 2026-10-08)
 

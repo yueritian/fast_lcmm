@@ -1,4 +1,19 @@
-# Paper baseline: v1.1.1.dev1
+# Development snapshot and paper baseline
+
+## Development checkout — 2026-11-25
+
+This checkout adds `fast_lcmm.inference_mult` and its documented examples/tests.
+It retains the version number `1.1.1.dev1` until a separate versioned release.
+Use the Git commit and `replication/DEVELOPMENT_SOURCE.json` to identify this
+snapshot; the old tag and wheel do not contain the new inference module.
+
+The fitting modules match the baseline below. SE is a post-fit calculation,
+so the earlier fitting and performance measurements are not rerun or relabeled
+as new experiments. The new module has analytical, finite-difference and
+same-point lcmm-kernel checks. A weak-information result retains its warnings;
+the checks do not establish finite-sample coverage.
+
+## Paper baseline: v1.1.1.dev1
 
 Date: 2026-11-23. Package/import version: `1.1.1.dev1`.
 

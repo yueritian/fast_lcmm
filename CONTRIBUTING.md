@@ -12,8 +12,12 @@ case whenever possible.
 git clone https://github.com/yueritian/fast_lcmm.git
 cd fast_lcmm
 python -m pip install -e .[dev,validation]
-python -m pytest tests -q
+python -m pytest tests/test_public_api.py tests/test_inference_mult.py -q
 ```
+
+The full `python -m pytest tests -q` suite also runs model fits. Do not use it
+as a no-fit delivery check. Logging/resume tests and longer numerical workflows
+are listed in [tests/README.md](tests/README.md).
 
 ## Validation Contributions
 

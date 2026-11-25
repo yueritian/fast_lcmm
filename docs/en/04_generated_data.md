@@ -1,5 +1,7 @@
 # 04 Generated Data and Public Data Boundaries
 
+Dated public synthetic references and aggregate evidence under `paper/replication/` and `replication/evidence/` are explicit repository exceptions to the ordinary generated-output policy below. Clinical records and fitted clinical states remain excluded.
+
 FastLCMM public validation uses synthetic/generated data. Generation scripts fix random seeds, sample sizes, timepoints, class structure, and noise settings so that model parity, classification parity, BIC/loglik comparison, and runtime comparison can be reproduced without access to private data.
 
 ## Public Repository Contents

@@ -2,14 +2,18 @@
 
 # FastLCMM
 
-**Paper baseline: [v1.1.1.dev1](https://github.com/yueritian/fast_lcmm/tree/v1.1.1.dev1).**
+**Development checkout with multivariate standard errors.**
+The fitted-model paper baseline remains
+[v1.1.1.dev1](https://github.com/yueritian/fast_lcmm/tree/v1.1.1.dev1).
 FastLCMM implements latent class mixed models and latent process mixed models in
 Python/PyTorch. It combines analytic Gaussian random-effect marginalization,
 exact aggregation for common-random-intercept models, automatic differentiation
 and multi-start search on CPU or a compatible CUDA device.
 
-The engine in this tag is byte-identical to the independently validated paper
-version. See [release notes](RELEASE.md), [citation](CITATION.cff) and the
+The fitting modules retain that baseline; the development checkout adds
+post-fit inference without changing likelihoods or search. The package version
+remains `1.1.1.dev1` pending a separate release: record the Git commit when using
+the new module. See [release notes](RELEASE.md), [citation](CITATION.cff) and the
 [replication guide](replication/README.md).
 
 ## Installation
@@ -20,7 +24,7 @@ does not require R or CUDA. Install a suitable PyTorch build first, then:
 ```text
 git clone https://github.com/yueritian/fast_lcmm.git
 cd fast_lcmm
-git checkout v1.1.1.dev1
+git checkout main
 python -m pip install -e ".[dev,validation]"
 python -m pip install -r replication/requirements-replication.txt
 ```
@@ -54,7 +58,35 @@ print(m2.pprob.head())
 
 `B` supplies the lower-class model used to initialize the search. Results expose
 log-likelihood, BIC, posterior classification and per-start diagnostics. The
-[two-marker example](replication/worked_example.py) generates its own input.
+[two-marker example](paper/examples/two_marker_example.py) generates its own input.
+
+## Multivariate parameter uncertainty
+
+The development module supports observed-information standard errors for
+continuous multivariate models with a shared random intercept and linear,
+beta or I-spline links. Use the fitted object and its original input:
+
+```python
+from fast_lcmm.inference_mult import infer
+
+uncertainty = infer(fitted, original_data, subject="ID")
+if uncertainty.status == "ok":
+    print(uncertainty.coef_table())
+    covariance = uncertainty.vcov(scale="reported")
+```
+
+The coefficient table includes numerical status and any weak-information
+warnings. This calculation does not refit the model. See the
+[inference guide](docs/multivariate_inference.md) for coordinates, supported
+scope, intervals and failure states. A complete CPU example runs explicitly:
+
+```text
+python paper/examples/two_marker_example.py --fit --out replication_results/example
+```
+
+The nonlinear K=1-3 example can take several minutes. It saves each completed
+model and a progress log before starting the next K. Use `--model` and `--input`
+to recompute SE from a completed local model without refitting.
 
 ## Model scope
 
@@ -69,7 +101,8 @@ See the [English](docs/en/02_api_reference.md) and
 [Chinese](docs/zh/02_api_reference.md) API guides for broader implementation scope.
 Joint longitudinal-survival models, multivariate class-membership covariates and
 prediction intervals are not provided. Multivariate residual `sigma` is not a
-parameter standard error. The optional R interface uses [reticulate](r/README.md).
+parameter standard error; parameter uncertainty is reported by the separate
+inference module. The optional R interface uses [reticulate](r/README.md).
 
 ## Replication
 
@@ -136,9 +169,11 @@ Archived engines are selected explicitly.
 
 ## Citation and license
 
-Cite [v1.1.1.dev1](https://github.com/yueritian/fast_lcmm/tree/v1.1.1.dev1) and
-[CITATION.cff](CITATION.cff). Add the manuscript citation when published. This
-tag is the reproducible development snapshot used by the paper.
+[CITATION.cff](CITATION.cff) identifies the tagged fitting baseline
+[v1.1.1.dev1](https://github.com/yueritian/fast_lcmm/tree/v1.1.1.dev1).
+For this subsequent development checkout, additionally record the Git commit
+and [source manifest](replication/DEVELOPMENT_SOURCE.json). Add the manuscript
+citation when published. The baseline tag is retained unchanged.
 
 FastLCMM uses [Apache License 2.0](LICENSE), compatible with GPLv3. R `lcmm` is a
 separately installed reference implementation, not a Python runtime requirement.

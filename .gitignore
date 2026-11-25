@@ -70,3 +70,11 @@ paper/tables/
 # Paper assembly utilities are explicitly selected by the release allowlist.
 /paper/scripts/
 /docs/reviews/
+
+# Local deliveries and historical export copies are not repository sources.
+/paper/submission/
+/paper/supplement/
+/replication/wheels/fast_lcmm-1.1.1.dev0-py3-none-any.whl
+/replication/evidence/current_release_20261024/*.log
+/validation/benchmarks/sicdb_raw_pipeline/sicdb_raw_pipeline_source_20261006.zip
+/validation/benchmarks/sicdb_raw_pipeline/delivery_check_20261006.json

@@ -1,0 +1,10 @@
+# Read installed R implementation for diagnosing covariance conventions.
+args <- commandArgs(trailingOnly=TRUE)
+stopifnot(length(args)==1L)
+suppressPackageStartupMessages(library(lcmm))
+dir.create(args[[1]],recursive=TRUE,showWarnings=FALSE)
+writeLines(deparse(lcmm::multlcmm),file.path(args[[1]],'multlcmm_installed_source.txt'))
+writeLines(deparse(lcmm::VarCov),file.path(args[[1]],'VarCov_installed_source.txt'))
+writeLines(deparse(marqLevAlg::marqLevAlg),file.path(args[[1]],'marqLevAlg_installed_source.txt'))
+writeLines(capture.output(sessionInfo()),file.path(args[[1]],'session.txt'))
+cat('Read installed implementation; no likelihood evaluations or fits.\n')

@@ -1,8 +1,47 @@
 # FastLCMM: public and full replication
 
+## Development additions after the paper baseline
+
+The fitting baseline below remains unchanged. This development checkout adds
+[post-fit multivariate SE](../docs/multivariate_inference.md); identify it by Git
+commit and `DEVELOPMENT_SOURCE.json`, not by the old tag or wheel.
+
+`paper/examples/two_marker_example.py --fit --out NEW_DIR` demonstrates fitting,
+classification and SE. `--model TRUSTED_LOCAL.pt --input ORIGINAL.csv --out NEW_DIR`
+recomputes inference without fitting. Only load saved Python objects you trust.
+
+The current timing controller now prepares public inputs from checked-in
+synthetic generators. Preparation launches no R or model fit:
+
+```text
+python replication/run_current_timing.py --prepare --out replication_results/timing_public
+```
+
+This declares 30 public tasks (two inputs, five configurations, three repeats).
+Execution is separate: `--run --max-round 1` starts both R and FastLCMM tasks and
+requires an installed R/lcmm environment. Supply `--rscript` if Rscript is not on
+PATH. To include the 15 SICdb tasks, preparation additionally requires
+`--authorized-sicdb --sicdb-input LOCAL_SUBSET50.csv --sicdb-reference LOCAL_POSTERIOR.csv`.
+These local files are not distributed. The historical 45-task results retain
+their original protocol and source checksums.
+
+`run_thread_baseline.py --prepare --baseline PUBLIC_DEVICE_RUN --out NEW_DIR`
+uses a prior public device run's input, K1 and actual five starts. It verifies
+every baseline fitting module while recording any additive post-fit module.
+Changing a fitting source still prevents preparation. Do not use edited helpers
+to silently resume earlier frozen runs.
+
+The latest author manuscript integrates the SE results after v13. The legacy
+`build_bundle.py` v6–v13 profiles and `run_figures.py` describe their dated
+bundles; they are not a complete v18 submission builder. The final manuscript
+package needs a separate table/figure crosswalk and acceptance check. Current
+timing and inference aggregate evidence is under `evidence/timing_20261124/`
+and `evidence/inference_20261125/`.
+
+
 Chinese new-device instructions: [2026-11-22 Codex执行说明](../给新设备Codex的复现说明_20261122.md).
 
-The current Chinese manuscript is the **v13 current-release verification revision**: synthetic correctness
+The historical bundled Chinese manuscript is the **v13 current-release verification revision**: synthetic correctness
 and search (Section 3.1), synthetic performance and public scale (Section 3.2),
 then SICdb hourly applications (Section 3.3). The v7 section order is retained. Table7/Figure4 and Table8 now use the new independent
 6,000-unit/240,000-row public design; other experimental results and model source are unchanged. The crosswalk and row-preservation
@@ -195,7 +234,7 @@ selects current source by default. Add `--engine archived` to select the histori
 engine used by Table9. Its outputs stay
 private. This avoids launching unrelated full-cohort tasks for a single paired row.
 
-## Current manuscript coverage (v13; table numbering retained)
+## Historical bundle coverage (v13 table numbering)
 
 | Current result | Publicly regenerable fitting input? | R requirement / original complete route |
 |---|---|---|

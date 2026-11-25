@@ -1,4 +1,7 @@
-"""Package allowlisted public assets, never local replication results or clinical inputs."""
+"""Build historical v6-v13 public bundles, not the latest manuscript submission.
+
+Package allowlisted public assets, never local replication results or clinical inputs.
+"""
 from pathlib import Path
 import argparse
 import time

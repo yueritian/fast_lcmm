@@ -1,0 +1,11 @@
+﻿case,K,N,L,M,parameters,links,status,SE_seconds,sampled_peak_RSS_GiB,condition_number,warnings,finite_difference_pass,model_unchanged
+final_linear50,2,50,1177,2,12,linear/linear,ok,0.7553048999980092,0.5303306579589844,1205.5088272524124,,True,True
+final_linear500,2,500,11766,2,12,linear/linear,ok,1.0961567000485957,0.6065216064453125,1344.822918460687,,True,True
+final_spline50,2,50,1177,2,17,linear/splines,ok,0.9173580999486148,0.5340156555175781,12994.714915950273,,True,True
+final_spline500,2,500,11766,2,17,linear/splines,ok,0.8582062000641599,0.6124343872070312,6973.519535191398,,True,True
+final_beta60,2,60,300,2,14,linear/beta,ok,1.5753232999704778,0.6089591979980469,1567.2904490392395,,True,True
+final_beta50_difficult,2,50,1177,2,14,linear/beta,ok,0.9649616000242531,0.6160202026367188,18630894767.351173,weak_information: inspect parameter uncertainty and numerical sensitivity; large_nonlinear_coordinate_uncertainty: local normal intervals may be uninformative,True,True
+final_linear_K1,1,500,11766,2,8,linear/linear,ok,0.7556016999296844,0.5336074829101562,235.5262317532096,,True,True
+final_beta_K1,1,60,300,2,10,linear/beta,ok,0.9364349000388756,0.6111488342285156,1788.9495945907445,,True,True
+final_four_marker_K3,3,300,3514,4,22,linear/linear/linear/linear,ok,1.515556100057438,0.6017837524414062,1243.9638734155942,,True,True
+final_GPU_fit_to_CPU,2,500,11766,2,12,linear/linear,ok,0.8128093999112025,0.5335845947265625,1674.3112558332773,,,True

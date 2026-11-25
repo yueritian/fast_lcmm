@@ -1,0 +1,104 @@
+{
+  "mode": "after_fix",
+  "records": [
+    {
+      "case": "final_linear500",
+      "status": "ok",
+      "checks": {
+        "estimated_values": {
+          "exactly_equal": true,
+          "max_absolute_difference": 0.0
+        },
+        "estimated_covariance": {
+          "exactly_equal": true,
+          "max_absolute_difference": 0.0
+        },
+        "reported_covariance": {
+          "exactly_equal": true,
+          "max_absolute_difference": 0.0
+        },
+        "derived_covariance": {
+          "exactly_equal": true,
+          "max_absolute_difference": 0.0
+        }
+      },
+      "model_and_input_files_unchanged": true,
+      "warnings_exported": false
+    },
+    {
+      "case": "final_spline50",
+      "status": "ok",
+      "checks": {
+        "estimated_values": {
+          "exactly_equal": true,
+          "max_absolute_difference": 0.0
+        },
+        "estimated_covariance": {
+          "exactly_equal": true,
+          "max_absolute_difference": 0.0
+        },
+        "reported_covariance": {
+          "exactly_equal": true,
+          "max_absolute_difference": 0.0
+        },
+        "derived_covariance": {
+          "exactly_equal": true,
+          "max_absolute_difference": 0.0
+        }
+      },
+      "model_and_input_files_unchanged": true,
+      "warnings_exported": false
+    },
+    {
+      "case": "final_beta60",
+      "status": "ok",
+      "checks": {
+        "estimated_values": {
+          "exactly_equal": true,
+          "max_absolute_difference": 0.0
+        },
+        "estimated_covariance": {
+          "exactly_equal": true,
+          "max_absolute_difference": 0.0
+        },
+        "reported_covariance": {
+          "exactly_equal": true,
+          "max_absolute_difference": 0.0
+        },
+        "derived_covariance": {
+          "exactly_equal": true,
+          "max_absolute_difference": 0.0
+        }
+      },
+      "model_and_input_files_unchanged": true,
+      "warnings_exported": false
+    },
+    {
+      "case": "final_beta50_difficult",
+      "status": "ok",
+      "checks": {
+        "estimated_values": {
+          "exactly_equal": true,
+          "max_absolute_difference": 0.0
+        },
+        "estimated_covariance": {
+          "exactly_equal": true,
+          "max_absolute_difference": 0.0
+        },
+        "reported_covariance": {
+          "exactly_equal": true,
+          "max_absolute_difference": 0.0
+        },
+        "derived_covariance": {
+          "exactly_equal": true,
+          "max_absolute_difference": 0.0
+        }
+      },
+      "model_and_input_files_unchanged": true,
+      "warnings_exported": true
+    }
+  ],
+  "inference_sha256": "d65a8880ef8b0f7e6df4d7cf77fd2374ee0c6e3edb4fcf2b70ef0e0247f4381e",
+  "model_refits": 0,
+  "R_jobs": 0
+}

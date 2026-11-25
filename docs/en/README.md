@@ -1,6 +1,6 @@
 # FastLCMM Documentation
 
-This documentation accompanies the validated `v1.1.1.dev1` paper baseline. FastLCMM implements latent class and latent process mixed models in Python/PyTorch; R `lcmm` is a separate numerical reference. See [RELEASE.md](../../RELEASE.md) for the source snapshot and accepted evidence.
+This documentation describes the development checkout after `v1.1.1.dev1`. Fitting retains the validated baseline; multivariate observed-information inference is an additive module. Record the Git commit for this checkout; the baseline tag is unchanged.
 
 Suggested reading order:
 
@@ -24,3 +24,7 @@ Historical validation suites retain their original protocols and reference recor
 ## Documentation Scope
 
 The English documentation covers quick use, public APIs, validation protocol, generated data, project structure, and the R wrapper. The root `README.md`, `validation/README.md`, and `r/README.md` remain the main GitHub-facing entry points.
+
+## Multivariate inference
+
+See [standard errors and covariance](../multivariate_inference.md) and the [standalone example](../../paper/examples/two_marker_example.py).

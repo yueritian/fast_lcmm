@@ -1,5 +1,19 @@
 # Changelog
 
+## Development after 1.1.1.dev1 — 2026-11-25
+
+- Add a separate multivariate observed-information inference module, covering
+  shared random intercepts and continuous linear, beta and I-spline links.
+- Report full covariance, transformed SE and intervals, derived class proportions
+  and numerical warnings. No fitting implementation or budget is changed.
+- Reject invalid inference resource options and retain warnings in exported tables.
+- Connect the public two-marker example and English/Chinese guides to inference.
+- Make timing-input preparation public by default; require explicit authorized
+  inputs for SICdb. Preserve the earlier benchmark protocols and results.
+- Keep v1.1.1.dev1 and its wheel as historical fitting references. This development
+  checkout is identified by Git commit and DEVELOPMENT_SOURCE.json; no new PyPI
+  release or replacement tag is implied.
+
 ## 1.1.1.dev1 paper baseline — 2026-11-23
 
 - Publish the validated engine and paper replication entry points together under
