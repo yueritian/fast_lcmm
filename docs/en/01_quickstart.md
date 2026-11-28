@@ -1,151 +1,76 @@
-# 01 Quick Start
+# Quick start
 
-This page explains how to install, check, and run `fast_lcmm` from a fresh checkout. Public repository examples use only synthetic/generated validation data and do not require private clinical datasets.
+## Install
 
-## 1. Clone the Repository
+Use Python 3.11 for the tested replication environment. Create an isolated
+environment for the fixed source:
 
-```powershell
+```text
 git clone https://github.com/yueritian/fast_lcmm.git
 cd fast_lcmm
 git checkout v1.2.0
-```
-
-## 2. Install the Python Environment
-
-Python 3.11 or 3.12 is recommended. CUDA is not required for smoke tests; the minimal checks can run on CPU.
-
-```powershell
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -e .[dev,validation]
 ```
 
-For runtime and validation dependencies only:
+Activate the environment (`.venv\Scripts\Activate.ps1` in Windows PowerShell,
+or `source .venv/bin/activate` on Linux/macOS). Install a PyTorch build suitable
+for this device, then install FastLCMM:
 
-```powershell
-python -m pip install -e .[validation]
+```text
+python -m pip install ".[dev,validation]"
 ```
 
-## 3. Optional R Reference Environment
-
-R is only required for reference validation. It is not required to use the FastLCMM Python package. A validation environment should include R and `lcmm`:
-
-```powershell
-Rscript --vanilla -e "library(lcmm); packageVersion('lcmm')"
-```
-
-Recommended setup:
-
-| Item | Recommendation |
-|---|---|
-| R | 4.5.1 or later |
-| `lcmm` | 2.2.2 or later |
-| R workers | 4 |
-
-## 4. Run Python Smoke Tests and Unit Tests
-
-Minimal Python API smoke test:
-
-```powershell
-python tests/smoke_python_api.py
-```
-
-Unit tests:
-
-```powershell
-python -m pytest tests -q
-```
-
-## 5. Minimal Python Example
+## Fit on CPU
 
 ```python
-from fast_lcmm import hlme, postprob, simulate_lcmm
+from fast_lcmm import hlme, simulate_lcmm, summarytable
 
-df = simulate_lcmm(n_subjects=200, n_timepoints=24, seed=20260613)
-
-fit = hlme(
-    df,
-    "Y ~ Time + I(Time^2)",
-    subject="ID",
-    ng=2,
-    random="~ 1",
-    mixture="~ Time + I(Time^2)",
-    rep=20,
-    maxiter=10,
-    device="cpu",
-    dtype="float64",
-    seed=13,
-    verbose=False,
-)
-
-print(fit.BIC)
-print(postprob(fit).head())
+data = simulate_lcmm(n_subjects=50, n_timepoints=10, n_classes=2, seed=42)
+data = data.drop(columns=["true_class"])
+m1 = hlme(data, "Y ~ Time", subject="ID", ng=1, random="~ 1",
+          rep=1, maxiter=100, seed=13, device="cpu", verbose=False)
+m2 = hlme(data, "Y ~ Time", subject="ID", ng=2, random="~ 1",
+          mixture="~ Time", B=m1, rep=5, maxiter=100, seed=13,
+          device="cpu", verbose=False)
+print(summarytable(m1, m2))
+print(m2.pprob.head())
 ```
 
-Use `device="cuda"` when a compatible CUDA environment is available. The paper replication profiles and fixed numerical versions are in [replication/README.md](../../replication/README.md).
+`B=m1` supplies the single-class fit for initialization. `ng` is the class
+count and `rep` is the number of search starts. Compare fit statistics and
+inspect convergence and per-start diagnostics. Use `device="cuda"` with a
+compatible CUDA PyTorch installation.
 
-## 6. Run Validation Commands
+## Multivariate fitting and SE
 
-Generate synthetic data only, without running R or FastLCMM:
+The [two-marker example](../../paper/examples/two_marker_example.py) generates
+input, fits K=1–3 and reports K=2 parameter uncertainty:
 
-```powershell
-python validation/run_validation.py --suite single --generate-data --skip-r --skip-fast --subjects 500 --timepoints 24
+```text
+python paper/examples/two_marker_example.py --fit --out replication_results/example
 ```
 
-Default single-marker validation, excluding thresholds:
+It saves each completed fit. To recompute SE from a trusted local model:
 
-```powershell
-python validation/run_validation.py --suite single --subjects 500 --timepoints 24 --ng 2 --rep 50 --maxiter 10 --r-workers 4
+```text
+python paper/examples/two_marker_example.py --model MODEL.pt --input ORIGINAL.csv --out replication_results/saved_inference
 ```
 
-Default multivariate validation:
+See [multivariate inference](../multivariate_inference.md) for supported
+models, covariance coordinates and numerical status.
 
-```powershell
-python validation/run_validation.py --suite multi --subjects 500 --timepoints 24 --ng 2 --rep 50 --maxiter 10 --r-workers 4
+## Checks and replication
+
+```text
+python -m pip install -r replication/requirements-replication.txt
+python replication/validate_release.py --out replication_results/release_checks
+python replication/run_default.py --out replication_results/default_cpu
 ```
 
-Single-marker thresholds validation:
+The release check verifies source, SE/API and logging contracts without
+fitting. The default profile runs representative CPU fits without starting R.
+Use a new output directory for each command. [Full protocols](../../replication/README.md)
+include numerical comparisons, simulation recovery, scale and device tests.
 
-```powershell
-python validation/run_validation.py --suite single --single-methods lcmm_thresholds --subjects 500 --timepoints 24 --ng 2 --rep 50 --maxiter 10 --r-workers 4 --timeout-sec 7200
-```
-
-Bounded multivariate `linear+thresholds` validation:
-
-```powershell
-python validation/run_validation.py --suite thresholds-special --thresholds-subjects 10 --timepoints 24 --ng 2 --rep 1 --maxiter 10 --r-workers 4 --gh-nodes 100 --r-thresholds-nmc 100 --allow-long-thresholds-r --timeout-sec 600
-```
-
-## 7. Output Locations
-
-| Path | Description |
-|---|---|
-| `validation/data/generated/` | generated validation datasets |
-| `validation/reports/benchmarks/` | validation outputs |
-
-These directories are ignored by default.
-
-## 8. Smoke Check Summary
-
-Python API smoke test:
-
-```powershell
-python tests/smoke_python_api.py
-```
-
-R wrapper smoke test:
-
-```powershell
-Rscript --vanilla r/smoke_test.R
-```
-
-When testing directly from a source tree before installing the package, point R/reticulate to the Python executable and local `src` directory:
-
-```powershell
-$env:FASTLCMM_PYTHON="C:\path\to\python.exe"
-$env:PYTHONPATH="C:\path\to\fast_lcmm\src"
-Rscript --vanilla r/smoke_test.R
-```
-
-Smoke tests check package import, data generation, small-scale fitting, and posterior output. They do not replace R `lcmm` parity validation.
+R is optional for Python use. For the R wrapper, see the
+[R interface](07_r_interface.md); new lcmm reference runs need R and lcmm.

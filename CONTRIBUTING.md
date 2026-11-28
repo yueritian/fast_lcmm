@@ -1,17 +1,14 @@
 # Contributing
 
-Thank you for your interest in `fast_lcmm`.
-
-The project welcomes issues, benchmark reproductions, documentation fixes, and
-well-scoped pull requests. For statistical code, please include a validation
-case whenever possible.
+Report reproducible issues, documentation corrections or focused code changes.
+Include a numerical validation case for changes to statistical code.
 
 ## Development Setup
 
 ```powershell
 git clone https://github.com/yueritian/fast_lcmm.git
 cd fast_lcmm
-python -m pip install -e .[dev,validation]
+python -m pip install -e ".[dev,validation]"
 python -m pytest tests/test_public_api.py tests/test_inference_mult.py -q
 ```
 

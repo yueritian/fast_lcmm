@@ -1,105 +1,55 @@
-# 03 Feature Parity and Validation Layers
+# Supported features
 
-This page describes the feature scope of FastLCMM relative to the R `lcmm` reference implementation and the layered validation outputs. Validation focuses on model specification, classification, fit statistics, optimization status, and runtime.
+## Models
 
-## Status Definitions
-
-| Status | Meaning |
+| Capability | FastLCMM |
 |---|---|
-| Implemented | The code path exists and has tests or validation entry points |
-| Partially implemented | The API or core path exists, but additional R comparison or boundary validation is needed |
-| Not implemented | The feature is not available and is outside the documented scope |
+| Gaussian single-outcome models | `hlme()`; random intercept/slope, class-membership covariates, BM/AR residual correlation |
+| Single-outcome latent process | `lcmm()`; linear, beta, I-spline and threshold links |
+| Multiple markers sharing a latent process | `multlcmm()`; marker-specific links |
+| Multi-start search | `rep`, reproducible seeds, start strategies and per-start diagnostics |
+| Alternative local solutions | Retention and inspection through the model-search interfaces |
+| Execution | CPU or a single CUDA device |
+| Longitudinal-survival joint models | Not implemented |
+| Multivariate class-membership covariates | Not implemented |
 
-## Main Model Scope
+Formulas and option combinations are described in the [API reference](02_api_reference.md).
 
-| R `lcmm` feature | FastLCMM status | FastLCMM entry point | Validation layer |
-|---|---|---|---|
-| `hlme` Gaussian single marker | Implemented | `hlme()` | model/classification/likelihood/runtime |
-| `hlme` random intercept | Implemented | `random="~ 1"` | model/classification/likelihood/runtime |
-| `hlme` random slope | Implemented | `random="~ Time"` | model/classification/likelihood/runtime |
-| `hlme` classmb | Implemented | `classmb="~ X1 + X2"` | model/classification/likelihood/runtime |
-| `lcmm` linear link | Implemented | `lcmm(link="linear")` | model/classification/likelihood/runtime |
-| `lcmm` beta link | Implemented | R-style beta parameterization and stabilized beta CDF integration | model/classification/likelihood/runtime |
-| `lcmm` splines link | Implemented | `lcmm(link="splines", intnodes=5)` | model/classification/likelihood/runtime |
-| `lcmm` thresholds link | Implemented | ordinal link; computationally heavier | model/classification/likelihood/runtime or bounded validation |
-| `multlcmm` continuous Gaussian common latent process | Implemented | multivariate continuous common latent process | model/classification/likelihood/runtime |
-| `multlcmm` beta link | Implemented | continuous + beta link | classification parity + likelihood-formula agreement + optimization status |
-| `multlcmm` splines link | Implemented | continuous + nonlinear marker link | model/classification/likelihood/runtime |
-| `multlcmm` thresholds link | Implemented | continuous + ordinal marker link | bounded/supplementary validation |
-| `Jointlcmm` | Not implemented | longitudinal-survival joint model | outside documented scope |
-| `mpjlcmm` | Not implemented | joint latent class framework | outside documented scope |
+## Results and inference
 
-## Post-fit and Statistical Tools
+| Output | Interface |
+|---|---|
+| Log-likelihood, AIC, BIC | Result attributes and `summarytable()` |
+| Posterior class probabilities | `.pprob`, `postprob()` |
+| Predictions and trajectories | `predict_y()`, `plot_trajectories()` |
+| Search diagnostics | Per-start records, `plot_rep_logliks()` |
+| Continuous multivariate covariance, SE and intervals | `inference_mult.infer()` for shared random intercepts; linear, beta and I-spline links |
+| Single-outcome SE and Wald contrasts | Hessian path for complete converged fitted states |
 
-| Feature | FastLCMM status | Notes |
-|---|---|---|
-| posterior class probability | Implemented | `postprob()` / result `.pprob` |
-| class assignment | Implemented | result `.assigned_class` |
-| ARI | Implemented | `adjusted_rand_index()` |
-| label-aligned classification agreement | Implemented | validation helper |
-| BIC / AIC / loglik | Implemented | result attributes |
-| trajectory prediction | Implemented | `predict_y()` |
-| trajectory plotting | Implemented | `plot_trajectories()` |
-| repeated-start loglik plotting | Implemented | `plot_rep_logliks()` |
-| EPOCE / Diffepoce | Implemented | helper API; interpret with the relevant validation scope before using as a main claim |
-| Wald test | Implemented | helper API; interpret with the relevant validation scope before using as a main claim |
-| externVar / VarExpl | Partially implemented | API exists; additional R result checks are needed |
+Multivariate inference checks observed information and reports numerical
+status. Ordinal and random-slope multivariate SE are unsupported. See the
+[inference guide](../multivariate_inference.md) for numerical conditions.
 
-## Validation Fields
+Predictions are fixed-effect locations on the original outcome scale;
+nonlinear inverse links are not integrated marginal means. Prediction
+intervals and ordinal category probabilities are unsupported. EPOCE uses
+complete saved Gaussian states; `externVar` and `VarExpl` have partial support.
 
-Formal result tables use layered fields:
+## Validation records
+
+The [paper protocols](../../replication/README.md) cover continuous numerical
+references, known-class recovery, nonlinear models and performance. Additional
+threshold-link studies have their own integration settings and budgets under
+[validation](../../validation/README.md).
 
 | Field | Meaning |
 |---|---|
-| `model_parity` | whether FastLCMM and R reference are in the same statistical model family |
-| `classification_parity` | R-vs-FastLCMM ARI and label-aligned rate |
-| `likelihood_agreement` | loglik/BIC differences and interpretation |
-| `optimization_status` | convergence codes, local optima, and start sensitivity |
-| `runtime_status` | R time, FastLCMM time, and speedup |
+| `model_parity` | Statistical model agreement |
+| `classification_parity` | ARI and label-aligned agreement |
+| `likelihood_agreement` | Log-likelihood and BIC differences |
+| `optimization_status` | Convergence, local solutions and start sensitivity |
+| `runtime_status` | Recorded times and their comparison |
 
-The non-threshold validation and K-selection results support the FastLCMM 1.1 positioning. High-K candidates and nonlinear multivariate beta cases are useful for describing BIC penalty behavior, local optima, and classification stability.
-
-## `mult_linear_beta` Optimization Strategy
-
-`mult_linear_beta` combines a nonlinear beta link, K-class mixture, and common latent process, making it a nonconvex optimization case. The validation runner records the same auditable repeated-start path used by the other supported links:
-
-| Field | Meaning |
-|---|---|
-| `optimizer_strategy` | actual optimizer strategy, e.g. `staged` |
-| `start_strategy` | repeated-start sequence, e.g. `trajectory_kmeans,residual_quantile,time_slope,link_mean,random_minit` |
-| `optimization_notes.effective_start_maxiter` | repeated-start iteration budget; equal to the requested `maxiter` |
-| `rep_loglik_trace.csv` | loglik, convergence status, class proportions, and selectable status for each start |
-
-When classification agrees and R parameters evaluated under the FastLCMM likelihood are close, but either side has `conv=2` or a nearby local optimum, the result is interpreted through optimization status rather than as a formula-level discrepancy.
-
-## Thresholds Status
-
-`lcmm_thresholds` and `mult_linear_thresholds` are implemented. Threshold links involve ordinal probabilities and integration paths, so they are heavier than linear, beta, and splines links.
-
-- Single-marker `lcmm_thresholds`: formal-scale evidence is available at `n=500, timepoints=24, K=2, rep=50, maxiter=10, r-workers=4`.
-- Multivariate `mult_linear_thresholds`: reported through thresholds-special, bounded, or supplementary validation.
-- Dedicated long runs should record sample size, `rep`, `maxiter`, `gh_nodes`, `r_thresholds_nmc`, R workers, and timeout.
-
-## `lcmm_thresholds` rep=50 Result
-
-Single-marker `lcmm_thresholds` was validated at `n=500, timepoints=24, K=2, rep=50, maxiter=10, r-workers=4`.
-
-| Metric | FastLCMM | R `lcmm` |
-|---|---:|---:|
-| loglik | `-13883.182617` | `-13883.141128` |
-| BIC | `27828.511315` | `27828.428338` |
-| conv | `1` | `1` |
-| runtime | `62.03 s` | `780.53 s` |
-| speedup | `12.58x` |  |
-| R-vs-Fast ARI/aligned | `1.0 / 1.0` |  |
-| BIC diff Fast-R | `0.082977` |  |
-
-Layered conclusion: `model_parity=same_model_family`, `classification_parity=classification_parity`, `likelihood_agreement=likelihood_agreement`, `optimization_status=converged`, and `runtime_status=faster_than_R`.
-
-## `mult_linear_thresholds` Validation Scope
-
-`mult_linear_thresholds` is a multivariate common latent process model with a thresholds link. Because R `multlcmm` thresholds reference runs are integration-heavy, this case is reported as bounded/supplementary validation. Additional evidence should start from bounded configurations such as `n=20, rep=5, maxiter=50, r_thresholds_nmc=100` before scaling up.
-
-## Multivariate parameter uncertainty
-
-`fast_lcmm.inference_mult.infer` provides full observed-information covariance and model-based SE for shared random intercepts, K >= 1, M >= 2, with linear, beta and I-spline links. Ordinal and random-slope SE are unsupported. The implementation matrix above is not a claim that every option has independent cross-software validation. See [validation and numerical status](../multivariate_inference.md).
+Each experiment keeps its model settings and source identifiers. Capabilities
+and validation records are listed separately so an implemented option can be
+distinguished from a tested protocol.

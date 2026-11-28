@@ -1,9 +1,7 @@
 # Scalability validation
 
 FastLCMM is evaluated against likelihood-based R `lcmm`/`hlme` workflows and
-against increasing n, marker count, K, and repeated starts. Longitudinal
-k-means and distance-clustering packages are not equivalent statistical
-comparators.
+against increasing n, marker count, K, and repeated starts.
 
 Retained evidence includes:
 

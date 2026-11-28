@@ -1,19 +1,19 @@
 # 07 R 接口
 
-FastLCMM 的主实现是 Python 包。为了方便 R 用户快速试用，仓库提供一个基于 `reticulate` 的轻量 R wrapper：
+通过基于 `reticulate` 的 R 接口调用 FastLCMM：
 
 ```text
 r/fastlcmm.R
 ```
 
-这不是 CRAN 风格的完整 R 包，而是一个可 `source()` 的桥接脚本。它调用 Python `fast_lcmm` API，不改变核心模型实现。
+使用 `source()` 加载该脚本后，即可调用 Python `fast_lcmm` API。
 
 ## 安装准备
 
 先在 Python 环境中安装 FastLCMM：
 
 ```powershell
-python -m pip install -e .[validation]
+python -m pip install -e ".[validation]"
 ```
 
 在 R 中安装 `reticulate`：

@@ -1,70 +1,35 @@
-# 04 Generated Data 与公开数据边界
+# 生成数据
 
-下述规则针对日常生成输出；`paper/replication/`内固定的公开合成参照及`replication/evidence/`汇总证据是明确归档的例外。临床原始记录及临床拟合状态仍不纳入仓库。
+公开实验使用合成纵向数据，固定随机种子、类别结构、观测时间和噪声设置，无须 SICdb 访问权限。
 
-FastLCMM 的公开验证使用 synthetic/generated data，并在生成脚本中固定随机种子、样本量、时间点数、类别结构和噪声设置。这样做的目标是让模型对标、分类对标、BIC/loglik 对标和 runtime 对标可以在没有任何私有数据访问权限的情况下复现。
+## 论文输入
 
-## 公开仓库包含
+重新生成数值参照及类别恢复实验的输入：
 
-| 内容 | 是否提交 | 说明 |
-|---|---|---|
-| 数据生成脚本 | 是 | 位于 `validation/benchmarks/generated_data/` |
-| R reference 脚本 | 是 | 位于 `validation/benchmarks/*/reference.R` |
-| FastLCMM benchmark runner | 是 | 位于 `validation/benchmarks/*/run_fast_lcmm.py` |
-| validation protocol | 是 | 位于 `validation/README.md` 与 `docs/zh/05_validation_protocol.md` |
-| generated CSV/parquet | 否 | 由用户本地运行脚本生成 |
-| benchmark logs/results | 否 | 默认写入 `validation/reports/benchmarks/` |
-
-## 不提交的数据类型
-
-公开 GitHub 仓库不应包含：
-
-- 未公开或受访问控制的临床数据；
-- 本地 derived parquet/csv；
-- 病例级研究输出；
-- 依赖本机绝对路径才能运行的示例；
-- 下游项目的私有数据处理产物。
-
-## 生成数据命令
-
-只生成 synthetic data：
-
-```powershell
-python validation/run_validation.py --suite single --generate-data --skip-r --skip-fast --subjects 500 --timepoints 24
+```text
+python replication/run_public.py --generate-only --out replication_results/public_inputs
 ```
 
-生成用于模型族矩阵的 true-K 数据：
+生成独立的四指标规模基准输入：
 
-```powershell
+```text
+python replication/make_large_synthetic_data.py --out replication_results/scale_input
+```
+
+规模基准包含 6,000 个分析单位、240,000 行记录。后续拟合使用生成的
+`MANIFEST.json`；命令和输入核对方法见[复现说明](../../replication/README.md)。
+
+## 其他模拟
+
+```text
 python validation/benchmarks/generated_data/generate_data.py --subjects 100 --timepoints 24 --classes 4 --seed 20260712
 ```
 
-`--classes` 支持 K2-K5。K2 保持原公开 R-reference DGP 不变，新增类别用于
-FastLCMM 基于真值的功能验证。
+该生成器支持 K=2–5。各套件使用的生成器见[验证目录](../../validation/README.md)。
 
-生成后数据位于：
+## 数据保存
 
-```text
-validation/data/generated/
-```
+参照归档保留公开合成输入和参照输出，`replication/evidence/` 保存汇总结果及校验值。
+新运行输出在本地生成，由 Git 忽略。临床记录、临床后验和临床拟合状态不随公开材料分发。
 
-该目录默认不提交。
-
-## 结果复现原则
-
-公开 benchmark 应同时记录：
-
-- FastLCMM version / commit；
-- Python、PyTorch、CUDA 或 CPU 信息；
-- R version 和 `lcmm` version；
-- 随机种子；
-- `subjects`、`timepoints`、`ng`、`rep`、`maxiter`；
-- optimizer strategy 和 start strategies；
-- R workers；
-- timeout 设置；
-- `validation_summary.csv` 的分层结论。
-
-## 下游真实数据应用
-
-真实医学数据应用应放在相应数据项目中完成数据抽取、清洗和队列构建；FastLCMM 仓库只作为建模引擎和公开 synthetic validation 的承载仓库。下游项目可以调用 FastLCMM API，但不应把受控数据或本地病例级输出复制到 FastLCMM 公开仓库。
-
+每项实验记录输入校验值、种子、模型设置、实际源码、软件版本、设备、优化预算和计时范围。

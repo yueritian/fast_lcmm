@@ -1,95 +1,31 @@
-# 06 项目结构
+# 项目结构
 
-项目目录结构：
-
-```text
-fast_lcmm/
-  README.md
-  LICENSE
-  CITATION.cff
-  CONTRIBUTING.md
-  pyproject.toml
-  requirements.txt
-  src/
-    fast_lcmm/
-  tests/
-  validation/
-    README.md
-    run_validation.py
-    benchmarks/
-      generated_data/
-      synthetic_method_suite/
-      multi_marker_suite/
-      r_lcmm_reference/
-      full_model_matrix/
-      simulation_truth_recovery/
-      scalability/
-      sicdb_showcase/
-  paper/
-    manuscript/
-    scripts/
-    tables/
-  docs/
-    assets/
-      logo.png
-    zh/
-      01_quickstart.md
-      02_api_reference.md
-      03_feature_parity.md
-      04_generated_data.md
-      05_validation_protocol.md
-      06_project_structure.md
-      07_r_interface.md
-      08_parameterization.md
-  data/
-    README.md
-    generated/        # ignored
-```
-
-## 根目录
-
-| 路径 | 用途 |
+| 路径 | 内容 |
 |---|---|
-| `README.md` | GitHub 主页，包含 logo、简介、quickstart、功能状态、验证入口 |
-| `LICENSE` | Apache License 2.0 |
-| `CITATION.cff` | GitHub citation metadata |
-| `CONTRIBUTING.md` | 贡献说明 |
-| `pyproject.toml` | Python 包配置 |
-| `requirements.txt` | pip 基础依赖 |
+| `src/fast_lcmm/` | 似然、拟合、搜索、结果对象与参数推断 |
+| `docs/en/`、`docs/zh/` | 用户文档 |
+| `r/` | 可选的 reticulate 接口 |
+| `tests/` | API、数值、优化、日志和恢复测试 |
+| `replication/` | 论文协议、公开生成器和版本检查 |
+| `replication/evidence/` | 汇总数值结果与来源记录 |
+| `replication/RELEASE_SOURCE.json` | 当前源码与安装包校验值 |
+| `validation/benchmarks/` | 其他 R 对照与模拟套件 |
+| `paper/examples/` | 可独立运行的示例 |
+| `paper/figures/`、`paper/tables/` | 选定的图形与汇总表来源 |
+| `paper/replication/fastlcmm_current_20261013_233732/` | 历史公开参照归档 |
 
-## 主程序
+## 主程序模块
 
-| 路径 | 用途 |
+| 模块 | 用途 |
 |---|---|
-| `src/fast_lcmm/_fit.py` | `hlme` |
-| `src/fast_lcmm/_lcmm.py` | `lcmm` |
-| `src/fast_lcmm/_link.py` | link functions |
-| `src/fast_lcmm/_multlcmm.py` | `multlcmm` |
-| `src/fast_lcmm/_postfit.py` | 后处理、ARI、EPOCE、Wald 等 |
-| `src/fast_lcmm/_result.py` | result object |
-| `src/fast_lcmm/api.py` | public API alias |
+| `_fit.py` | Gaussian `hlme` 拟合 |
+| `_lcmm.py`、`_link.py` | 单指标潜在过程模型及链接函数 |
+| `_multlcmm.py` | 多指标模型与多初值拟合 |
+| `_selection.py`、`_modes.py` | 模型搜索与局部解保留 |
+| `_result.py`、`_state.py` | 结果对象与状态保存 |
+| `_postfit.py` | 预测、绘图及其他拟合后工具 |
+| `inference_mult.py` | 多指标观测信息推断 |
+| `api.py`、`__init__.py` | 公开接口 |
 
-## 单元测试
-
-`tests/` 用于快速检查主程序基本行为，不承担完整 R 对标职责。
-
-## 验证程序
-
-`validation/` 用于公开复现 R-vs-FastLCMM 对标。社区人员主要看这里。
-
-| 路径 | 用途 |
-|---|---|
-| `validation/run_validation.py` | 统一入口 |
-| `validation/benchmarks/generated_data/generate_data.py` | 生成公开验证数据 |
-| `validation/benchmarks/synthetic_method_suite/reference.R` | 单指标 R reference |
-| `validation/benchmarks/synthetic_method_suite/run_fast_lcmm.py` | 单指标 FastLCMM |
-| `validation/benchmarks/multi_marker_suite/reference.R` | 多指标 R reference |
-| `validation/benchmarks/multi_marker_suite/run_fast_lcmm.py` | 多指标 FastLCMM |
-| `validation/benchmarks/full_model_matrix/` | true-K K2-K5 模型族验证 |
-| `validation/benchmarks/simulation_truth_recovery/` | 四指标隐藏标签真值恢复 |
-| `validation/benchmarks/sicdb_showcase/` | ICU 规模 benchmark 程序；Git 不含患者级数据 |
-
-## 论文组装
-
-`paper/` 只保存论文文本、机器生成表格和组装脚本。正式运行及大型输出位于
-被忽略的 `validation/` 路径；生成报告和本地运行日志不进入受版本控制的源码目录。
+新运行结果写入已忽略的 `replication_results/` 或 `validation/reports/`。
+临床输入和临床模型状态保存在具有授权的本地位置。作者工作稿与稿件编辑工具不纳入软件跟踪。

@@ -102,5 +102,5 @@ Aggregate evidence is under `replication/evidence/`, including repeated timing
 (`se_semantics_20261128`). Those dated records retain their original source and
 version fields. `CURRENT_RELEASE_SOURCE.json`, `DEVELOPMENT_SOURCE.json` and
 the older wheel document historical snapshots; `RELEASE_SOURCE.json` identifies
-1.2.0. The legacy `build_bundle.py` creates dated manuscript bundles; current
-release archives use `build_release_bundle.py`.
+1.2.0. Create a source archive with `build_release_bundle.py`; it packages
+exact committed files and writes a checksum manifest.

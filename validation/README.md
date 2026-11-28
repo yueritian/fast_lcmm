@@ -1,13 +1,12 @@
 # Validation
 
-> Paper baseline `v1.1.1.dev1`: current-source entry points, pinned environment and evidence are described in [replication/README.md](../replication/README.md). The individual legacy suites below retain their own inputs and protocols.
+For the FastLCMM 1.2.0 paper protocols and tested environment, start with the [replication guide](../replication/README.md). The additional suites below retain their own inputs and settings.
 
 
 This directory contains reproducible R-vs-FastLCMM validation programs. R
 `lcmm` is used as a reference implementation for model structure,
-classification, fit statistics, and runtime. The validation system does not
-treat pass/fail as a sufficient scientific conclusion; it writes layered
-summary tables for interpretation.
+classification, fit statistics, and runtime. Outputs separate model agreement, classification, likelihood,
+optimization status and runtime.
 
 Generated data and benchmark outputs are intentionally ignored by Git. The
 repository should contain scripts, generation parameters, and report templates;
@@ -69,9 +68,8 @@ Single-marker thresholds should also be launched explicitly:
 python validation/run_validation.py --suite single --single-methods lcmm_thresholds --subjects 500 --timepoints 24 --ng 2 --rep 50 --maxiter 10 --r-workers 4 --timeout-sec 7200
 ```
 
-Long multivariate thresholds R runs should only be launched after an explicit
-run plan is agreed, because this path can take hours even at modest sample
-sizes.
+Multivariate thresholds R runs can take hours even at modest sample sizes.
+Set an explicit timeout and retain the integration and iteration settings.
 
 ## Output
 

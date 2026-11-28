@@ -2,8 +2,7 @@
 
 FastLCMM 1.2.0 includes `fast_lcmm.inference_mult`, which computes observed-information
 standard errors after fitting. It uses the saved model parameters and the same
-input data, without rerunning the optimizer. The existing fitting entry points
-and their default runtime are unchanged.
+input data, without rerunning the optimizer.
 
 ```python
 from fast_lcmm.inference_mult import infer

@@ -6,14 +6,14 @@ FastLCMM is implemented as a Python package. The repository includes a lightweig
 r/fastlcmm.R
 ```
 
-This is not a CRAN-style R package. It is a sourceable bridge that calls the Python `fast_lcmm` API without changing the core model implementation.
+Source this file to call the Python `fast_lcmm` API from R.
 
 ## Setup
 
 Install FastLCMM in the Python environment:
 
 ```powershell
-python -m pip install -e .[validation]
+python -m pip install -e ".[validation]"
 ```
 
 Install `reticulate` in R:

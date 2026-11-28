@@ -1,30 +1,19 @@
-# FastLCMM Documentation
+# FastLCMM documentation
 
-This documentation describes FastLCMM 1.2.0, including model fitting, classification and multivariate observed-information inference. Install the fixed `v1.2.0` tag; source checksums are in `replication/RELEASE_SOURCE.json`.
+FastLCMM 1.2.0 provides model fitting, classification and multivariate
+observed-information inference. The paper source is fixed at
+[v1.2.0](https://github.com/yueritian/fast_lcmm/tree/v1.2.0).
 
-Suggested reading order:
+1. [Quick start](01_quickstart.md): installation, a CPU example and checks.
+2. [API reference](02_api_reference.md): models, arguments and post-fit tools.
+3. [Supported features](03_feature_parity.md): model capabilities and validation fields.
+4. [Generated data](04_generated_data.md): public inputs and data generation.
+5. [Validation protocols](05_validation_protocol.md): R comparisons and experiment settings.
+6. [Project structure](06_project_structure.md): source, tests and replication materials.
+7. [R interface](07_r_interface.md): calling FastLCMM through reticulate.
+8. [Parameterization](08_parameterization.md): model scale and start-vector transformations.
+9. [Multivariate inference](../multivariate_inference.md): SE, covariance and numerical status.
 
-1. [Quick Start](01_quickstart.md): installation, minimal examples, and common validation commands.
-2. [API Reference](02_api_reference.md): `hlme()`, `lcmm()`, `multlcmm()`, and post-fit utilities.
-3. [Feature Parity and Validation Layers](03_feature_parity.md): supported scope and layered validation fields.
-4. [Generated Data](04_generated_data.md): public validation data generation and data-boundary rules.
-5. [Validation Protocol](05_validation_protocol.md): single-marker, multivariate, K-selection, and thresholds validation.
-6. [Project Structure](06_project_structure.md): repository layout and public artifact boundaries.
-7. [R Interface](07_r_interface.md): using FastLCMM from R through `reticulate`.
-8. [Parameterization](08_parameterization.md): model scale, constrained optimization, and reproducible start-vector transformations.
-
-## Status Summary
-
-The current continuous paper profile includes 13 numerical references, 30
-simulation candidates and 12 nonlinear protocols, plus public scale and matched
-device comparisons. The independent-device reproduction and 16 delivery tests
-passed. Implemented ordinal interfaces are separate from this continuous profile.
-Historical validation suites retain their original protocols and reference records.
-
-## Documentation Scope
-
-The English documentation covers quick use, public APIs, validation protocol, generated data, project structure, and the R wrapper. The root `README.md`, `validation/README.md`, and `r/README.md` remain the main GitHub-facing entry points.
-
-## Multivariate inference
-
-See [standard errors and covariance](../multivariate_inference.md) and the [standalone example](../../paper/examples/two_marker_example.py).
+For the paper experiments, use the [replication guide](../../replication/README.md).
+The [standalone example](../../paper/examples/two_marker_example.py) generates
+input and runs fitting and SE together.

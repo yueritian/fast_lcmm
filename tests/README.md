@@ -7,13 +7,15 @@ replace the R parity workflow under `validation/`.
 For a CPU-only inference and delivery check without benchmark fits or R:
 
 ```text
-python -m pytest tests/test_public_api.py tests/test_inference_mult.py tests/test_job_logger.py tests/test_replication_atomic_io.py tests/test_replication_resource_resume.py -q
+python replication/validate_release.py --out replication_results/release_checks
 ```
 
 | File | Scope |
 |---|---|
 | `smoke_python_api.py` | direct user-facing Python smoke check; runnable without pytest |
 | `test_public_api.py` | verifies public imports and package exports |
+| `test_inference_mult.py` | analytic information, inference states and coordinate transforms |
+| `test_release_source.py` | source identity and metadata-only saved-fit compatibility |
 | `test_single_outcome_smoke.py` | small `hlme()` fit check |
 | `test_validation_summary_schema.py` | locks layered validation status fields |
 | `test_p5_epoce.py` | `epoce()` and `Diffepoce()` smoke check |

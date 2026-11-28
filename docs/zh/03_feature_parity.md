@@ -1,107 +1,50 @@
-# 03 功能与验证层级
+# 功能范围
 
-本页描述 FastLCMM 与 R `lcmm` reference 的功能范围和验证层级。验证重点包括模型设定、分类结果、拟合统计量、优化状态和运行时间。
+## 模型
 
-## 状态定义
-
-| 状态 | 含义 |
+| 能力 | FastLCMM |
 |---|---|
-| 已实现 | 当前代码具备对应功能，并有测试或 validation 入口 |
-| 部分实现 | API 或核心路径存在，仍需补充 R 对照或边界条件验证 |
-| 未实现 | 当前代码没有该功能，不纳入文档声明范围 |
+| Gaussian 单指标模型 | `hlme()`；随机截距/斜率、类别成员协变量、BM/AR 残差相关 |
+| 单指标潜在过程 | `lcmm()`；linear、beta、I-spline 和 thresholds 链接 |
+| 多指标共同潜在过程 | `multlcmm()`；指标特异链接 |
+| 多初值搜索 | `rep`、可复现种子、起点策略与逐起点诊断 |
+| 替代局部解 | 通过模型搜索接口保留和检查 |
+| 执行环境 | CPU 或单个 CUDA 设备 |
+| 纵向与生存联合模型 | 未实现 |
+| 多指标类别成员协变量 | 未实现 |
 
-## 主模型范围
+公式和参数组合见 [API 参考](02_api_reference.md)。
 
-| R `lcmm` 功能 | FastLCMM 状态 | FastLCMM 入口 | 验证层级 |
-|---|---|---|---|
-| `hlme` Gaussian 单指标 | 已实现 | `hlme()` | model/classification/likelihood/runtime |
-| `hlme` random intercept | 已实现 | `random="~ 1"` | model/classification/likelihood/runtime |
-| `hlme` random slope | 已实现 | `random="~ Time"` | model/classification/likelihood/runtime |
-| `hlme` classmb | 已实现 | `classmb="~ X1 + X2"` | model/classification/likelihood/runtime |
-| `lcmm` linear link | 已实现 | `lcmm(link="linear")` | model/classification/likelihood/runtime |
-| `lcmm` beta link | 已实现 | R-style beta 参数化和稳定 beta CDF 数值积分 | model/classification/likelihood/runtime |
-| `lcmm` splines link | 已实现 | `lcmm(link="splines", intnodes=5)` | model/classification/likelihood/runtime |
-| `lcmm` thresholds link | 已实现 | 有序分类 link；计算较重 | model/classification/likelihood/runtime 或 专项验证 |
-| `multlcmm` continuous Gaussian common latent process | 已实现 | 多连续指标 common latent process | model/classification/likelihood/runtime |
-| `multlcmm` beta link | 已实现 | 连续 + beta link | classification parity + likelihood-formula agreement + optimization status |
-| `multlcmm` splines link | 已实现 | continuous + nonlinear marker link | model/classification/likelihood/runtime |
-| `multlcmm` thresholds link | 已实现 | continuous + ordinal marker link | targeted/supplementary validation |
-| `Jointlcmm` | 未实现 | 纵向-生存联合模型 | 不纳入文档声明范围 |
-| `mpjlcmm` | 未实现 | joint latent class framework | 不纳入文档声明范围 |
+## 结果与推断
 
-## 后处理与统计工具
+| 输出 | 接口 |
+|---|---|
+| 对数似然、AIC、BIC | 结果属性及 `summarytable()` |
+| 后验类别概率 | `.pprob`、`postprob()` |
+| 预测与轨迹 | `predict_y()`、`plot_trajectories()` |
+| 搜索诊断 | 逐起点记录、`plot_rep_logliks()` |
+| 连续多指标协方差、SE 和区间 | 共同随机截距模型的 `inference_mult.infer()`；支持 linear、beta、I-spline |
+| 单指标 SE 与 Wald 对比 | 完整收敛状态的 Hessian 路径 |
 
-| 功能 | FastLCMM 状态 | 说明 |
-|---|---|---|
-| posterior class probability | 已实现 | `postprob()` / result `.pprob` |
-| class assignment | 已实现 | result `.assigned_class` |
-| ARI | 已实现 | `adjusted_rand_index()` |
-| label-aligned classification agreement | 已实现 | validation helper |
-| BIC / AIC / loglik | 已实现 | result attributes |
-| trajectory prediction | 已实现 | `predict_y()` |
-| trajectory plotting | 已实现 | `plot_trajectories()` |
-| repeated-start loglik plotting | 已实现 | `plot_rep_logliks()` |
-| EPOCE / Diffepoce | 已实现 | helper API；作为主结论使用时需结合对应验证范围 |
-| Wald test | 已实现 | helper API；作为主结论使用时需结合对应验证范围 |
-| externVar / VarExpl | 部分实现 | API 存在，需要与 R 结果继续复核 |
+多指标推断检查观测信息并返回数值状态，暂不支持多指标有序链接和随机斜率 SE。
+具体条件见[推断说明](09_multivariate_inference.md)。
 
-## 验证结论字段
+预测是原始指标尺度上的固定效应位置；非线性逆链接没有积分成边际均值。
+预测区间和有序类别概率未提供。EPOCE 使用完整的 Gaussian 保存状态；
+`externVar`、`VarExpl` 为部分支持。
 
-正式结果表使用分层字段描述不同证据来源：
+## 验证记录
+
+[论文协议](../../replication/README.md)覆盖连续结果数值参照、类别恢复、非线性模型
+和性能实验。其他 thresholds 实验在[验证目录](../../validation/README.md)中
+单独记录积分设置和运行预算。
 
 | 字段 | 含义 |
 |---|---|
-| `model_parity` | 是否为同一统计模型框架 |
-| `classification_parity` | R-vs-FastLCMM ARI 和 label-aligned rate |
-| `likelihood_agreement` | loglik/BIC 差异及其解释 |
-| `optimization_status` | 收敛代码、局部最优、起点敏感性 |
-| `runtime_status` | R time、FastLCMM time、speedup |
+| `model_parity` | 统计模型是否一致 |
+| `classification_parity` | ARI 与标签对齐后的一致率 |
+| `likelihood_agreement` | 对数似然与 BIC 差异 |
+| `optimization_status` | 收敛、局部解及起点敏感性 |
+| `runtime_status` | 实测时间与时间比较 |
 
-非 thresholds 主验证与 K-selection 主结论支持 FastLCMM 的 1.1 定位。高 K 候选和 nonlinear beta 多指标 case 用于呈现 BIC 惩罚、局部最优和分类稳定性。
-
-## `mult_linear_beta` 优化策略
-
-`mult_linear_beta` 属于 nonlinear beta link + K-class mixture + common latent process 的非凸优化 case。FastLCMM validation runner 使用并记录与其他支持 link 相同的可审计多起点路径：
-
-| 字段 | 含义 |
-|---|---|
-| `optimizer_strategy` | 实际使用的优化器策略，例如 `staged` |
-| `start_strategy` | repeated-start 起点序列，例如 `trajectory_kmeans,residual_quantile,time_slope,link_mean,random_minit` |
-| `optimization_notes.effective_start_maxiter` | repeated-start 实际迭代预算，与请求的 `maxiter` 一致 |
-| `rep_loglik_trace.csv` | 每个起点的 loglik、收敛状态、class proportion 和 selectable 状态 |
-
-当分类一致、R 参数代入 FastLCMM likelihood 接近，但 Fast/R 任一侧存在 `conv=2` 或相邻局部最优时，结果会归入 optimization-status review，而不是归入公式层面的差异。
-
-## thresholds 状态
-
-`lcmm_thresholds` 和 `mult_linear_thresholds` 已实现。thresholds link 涉及离散概率和积分路径，计算量高于 linear、beta 和 splines，因此验证按模型复杂度分层呈现：
-
-- 单指标 `lcmm_thresholds`：已有 `n=500, timepoints=24, K=2, rep=50, maxiter=10, r-workers=4` 的正式规模证据；
-- 多指标 `mult_linear_thresholds`：作为 thresholds-special、targeted 或 supplementary validation 报告；
-- dedicated long run：需要在运行记录中注明样本量、`rep`、`maxiter`、`gh_nodes`、`r_thresholds_nmc`、R workers 和 timeout。
-
-## `lcmm_thresholds` rep=50 结果
-
-单指标 `lcmm_thresholds` 已完成 `n=500, timepoints=24, K=2, rep=50, maxiter=10, r-workers=4` 的 R-vs-FastLCMM 验证。结果：
-
-| 指标 | FastLCMM | R `lcmm` |
-|---|---:|---:|
-| loglik | `-13883.182617` | `-13883.141128` |
-| BIC | `27828.511315` | `27828.428338` |
-| conv | `1` | `1` |
-| runtime | `62.03 s` | `780.53 s` |
-| speedup | `12.58x` |  |
-| R-vs-Fast ARI/aligned | `1.0 / 1.0` |  |
-| BIC diff Fast-R | `0.082977` |  |
-
-分层结论：`model_parity=same_model_family`、`classification_parity=classification_parity`、`likelihood_agreement=likelihood_agreement`、`optimization_status=converged`、`runtime_status=faster_than_R`。
-
-## `mult_linear_thresholds` 验证范围
-
-`mult_linear_thresholds` 是多指标 common latent process + thresholds link。由于 R `multlcmm` thresholds reference 的积分和 gridsearch 耗时较高，该 case 作为 targeted/supplementary validation 呈现。需要补充证据时，可优先使用 `n=20, rep=5, maxiter=50, r_thresholds_nmc=100` 等有明确边界的 targeted 配置，再扩展到更大规模运行。
-
-
-
-## 多指标参数不确定性
-
-`fast_lcmm.inference_mult.infer` 对共同随机截距、K≥1、M≥2、linear/beta/I-spline连续链接提供完整观测信息协方差及模型型SE。有序及随机斜率SE尚未支持。上表描述实现能力，不表示全部选项均已完成独立跨软件验证。见[验证范围与数值状态](09_multivariate_inference.md)。
+每项实验保留实际模型设置和源码标识。功能实现与已运行协议分别列明，便于查找对应证据。

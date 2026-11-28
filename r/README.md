@@ -1,6 +1,6 @@
 # R Interface
 
-> This optional wrapper accompanies `v1.1.1.dev1`. The default Python/CPU reproduction does not require R; matched R reference experiments are separate protocols.
+This optional interface calls FastLCMM 1.2.0 from R through reticulate. R reference benchmarks use the separately installed lcmm package.
 
 
 FastLCMM is implemented in Python. This directory provides a lightweight R bridge through `reticulate` for users who prefer to start from R scripts.

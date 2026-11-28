@@ -1,152 +1,71 @@
-# 01 快速开始
+# 快速开始
 
-本文档用于从零开始安装、检查和运行 `fast_lcmm`。公开仓库示例只依赖 synthetic/generated validation data，不依赖任何本地临床数据。
+## 安装
 
-## 1. 克隆项目
+论文复现使用 Python 3.11。取得固定版本，并创建独立环境：
 
-```powershell
+```text
 git clone https://github.com/yueritian/fast_lcmm.git
 cd fast_lcmm
 git checkout v1.2.0
-```
-
-## 2. 安装 Python 环境
-
-推荐 Python 3.11 或 3.12。CUDA 不是 smoke test 的必要条件；最小检查默认使用 CPU。
-
-```powershell
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -e .[dev,validation]
 ```
 
-只安装运行和验证依赖时可使用：
+Windows PowerShell 使用 `.venv\Scripts\Activate.ps1` 激活环境；Linux/macOS 使用
+`source .venv/bin/activate`。在该环境中安装适合本机 CPU 或 GPU 的 PyTorch，随后安装 FastLCMM：
 
-```powershell
-python -m pip install -e .[validation]
+```text
+python -m pip install ".[dev,validation]"
 ```
 
-## 3. 可选的 R 参照环境
-
-R 仅用于运行 reference validation，不是 FastLCMM 主程序的必要运行条件。验证环境建议安装 R 和 `lcmm`：
-
-```powershell
-Rscript --vanilla -e "library(lcmm); packageVersion('lcmm')"
-```
-
-推荐配置：
-
-| 项目 | 建议 |
-|---|---|
-| R | 4.5.1 或更新版本 |
-| `lcmm` | 2.2.2 或更新版本 |
-| R workers | 4 |
-
-## 4. 运行 Python smoke 和单元测试
-
-先运行最小 Python 入口检查：
-
-```powershell
-python tests/smoke_python_api.py
-```
-
-再运行单元测试：
-
-```powershell
-python -m pytest tests -q
-```
-
-## 5. 最小 Python 示例
+## CPU 拟合示例
 
 ```python
-from fast_lcmm import hlme, postprob, simulate_lcmm
+from fast_lcmm import hlme, simulate_lcmm, summarytable
 
-df = simulate_lcmm(n_subjects=200, n_timepoints=24, seed=20260613)
-
-fit = hlme(
-    df,
-    "Y ~ Time + I(Time^2)",
-    subject="ID",
-    ng=2,
-    random="~ 1",
-    mixture="~ Time + I(Time^2)",
-    rep=20,
-    maxiter=10,
-    device="cpu",
-    dtype="float64",
-    seed=13,
-    verbose=False,
-)
-
-print(fit.BIC)
-print(postprob(fit).head())
+data = simulate_lcmm(n_subjects=50, n_timepoints=10, n_classes=2, seed=42)
+data = data.drop(columns=["true_class"])
+m1 = hlme(data, "Y ~ Time", subject="ID", ng=1, random="~ 1",
+          rep=1, maxiter=100, seed=13, device="cpu", verbose=False)
+m2 = hlme(data, "Y ~ Time", subject="ID", ng=2, random="~ 1",
+          mixture="~ Time", B=m1, rep=5, maxiter=100, seed=13,
+          device="cpu", verbose=False)
+print(summarytable(m1, m2))
+print(m2.pprob.head())
 ```
 
-如果没有 CUDA GPU，可以把 `device="cuda"` 改成 `device="cpu"`。
+`B=m1` 使用单类拟合作为初始化依据，`ng` 是类别数，`rep` 是搜索起点数。
+比较拟合统计量时，同时查看收敛状态与逐起点诊断。安装兼容的 CUDA PyTorch 后，
+可用 `device="cuda"` 在 GPU 上拟合。
 
-## 6. 运行验证入口
+## 多指标拟合与标准误
 
-只生成 synthetic data，不运行 R 或 FastLCMM：
+[双指标示例](../../paper/examples/two_marker_example.py)生成输入，拟合 K=1–3，
+并计算 K=2 的参数不确定性：
 
-```powershell
-python validation/run_validation.py --suite single --generate-data --skip-r --skip-fast --subjects 500 --timepoints 24
+```text
+python paper/examples/two_marker_example.py --fit --out replication_results/example
 ```
 
-单指标常规对标，默认不包含 thresholds：
+每个模型完成后立即保存。也可从可信的本地模型及原输入重新计算 SE：
 
-```powershell
-python validation/run_validation.py --suite single --subjects 500 --timepoints 24 --ng 2 --rep 50 --maxiter 10 --r-workers 4
+```text
+python paper/examples/two_marker_example.py --model MODEL.pt --input ORIGINAL.csv --out replication_results/saved_inference
 ```
 
-多指标常规对标：
+模型范围、协方差尺度和数值状态见[多指标推断](09_multivariate_inference.md)。
 
-```powershell
-python validation/run_validation.py --suite multi --subjects 500 --timepoints 24 --ng 2 --rep 50 --maxiter 10 --r-workers 4
+## 检查与复现
+
+```text
+python -m pip install -r replication/requirements-replication.txt
+python replication/validate_release.py --out replication_results/release_checks
+python replication/run_default.py --out replication_results/default_cpu
 ```
 
-单指标 `thresholds` 单独运行：
+版本检查核对源码、SE/API 与日志契约，不拟合模型。默认档执行代表性 CPU 拟合，不启动 R。
+每条命令使用新的输出目录。[完整协议](../../replication/README.md)另含数值对照、
+模拟恢复、规模和设备实验。
 
-```powershell
-python validation/run_validation.py --suite single --single-methods lcmm_thresholds --subjects 500 --timepoints 24 --ng 2 --rep 50 --maxiter 10 --r-workers 4 --timeout-sec 7200
-```
-
-多指标 `linear+thresholds` 有界小样本验证：
-
-```powershell
-python validation/run_validation.py --suite thresholds-special --thresholds-subjects 10 --timepoints 24 --ng 2 --rep 1 --maxiter 10 --r-workers 4 --gh-nodes 100 --r-thresholds-nmc 100 --allow-long-thresholds-r --timeout-sec 600
-```
-
-## 7. 输出位置
-
-| 路径 | 说明 |
-|---|---|
-| `validation/data/generated/` | generated validation datasets |
-| `validation/reports/benchmarks/` | validation outputs |
-
-这两个目录默认不提交到 GitHub。
-
-## 8. 快速 smoke 检查汇总
-
-最小 Python API 检查：
-
-```powershell
-python tests/smoke_python_api.py
-```
-
-R wrapper 检查：
-
-```powershell
-Rscript --vanilla r/smoke_test.R
-```
-
-源码树内测试 R wrapper 时，如果 Python 环境尚未安装 FastLCMM，可临时设置：
-
-```powershell
-$env:FASTLCMM_PYTHON="C:\path\to\python.exe"
-$env:PYTHONPATH="C:\path\to\fast_lcmm\src"
-Rscript --vanilla r/smoke_test.R
-```
-
-这些 smoke 检查只确认包入口、数据生成、小规模拟合和 posterior 输出是否可用，不替代 R `lcmm` 对标验证。
-
+Python 使用不依赖 R。[R 接口](07_r_interface.md)说明如何从 R 调用本软件；
+重新运行 lcmm 参照需要另装 R 和 lcmm。

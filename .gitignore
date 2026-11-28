@@ -78,3 +78,12 @@ paper/tables/
 /replication/evidence/current_release_20261024/*.log
 /validation/benchmarks/sicdb_raw_pipeline/sicdb_raw_pipeline_source_20261006.zip
 /validation/benchmarks/sicdb_raw_pipeline/delivery_check_20261006.json
+
+# Internal handoffs and manuscript editing tools stay local.
+/给新设备Codex的*.md
+/docs/repository_review_20261125.md
+/replication/新设备复现指南_20261023.md
+/replication/build_bundle.py
+/validation/paper1/finalize_beta_optimizer_report.py
+/validation/paper1/finalize_contemporaneous_delivery.py
+/validation/paper1/write_final_handover.py
