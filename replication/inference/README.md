@@ -34,3 +34,12 @@ checks sequentially with durable logs. A manifest is a JSON list with `id`,
 `model`, `input` and optional `chunk_units`, `scaled` and `finite_difference`.
 Paths may be absolute or relative to the checkout. No local author-run directory
 is required by the API or the standalone two-marker example.
+
+Weak-information output has status `ok_weak_information`. The default strict
+check rejects it. Derivative diagnostics may explicitly pass
+`--allow-weak-inference --expected-status ok_weak_information`; the runner
+manifest uses `allow_weak_inference: true` and `expected_status` for the same
+purpose. This does not relabel the result as ordinary `ok`.
+The fixed-endpoint exporter likewise requires `--allow-weak-inference` and
+writes a qualification receipt. Historical evidence files retain their original
+status semantics; they are not rewritten after an interface change.

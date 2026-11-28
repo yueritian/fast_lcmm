@@ -10,9 +10,14 @@ from fast_lcmm._state import restore_model
 from fast_lcmm.inference_mult import _FreeSpec
 
 p=argparse.ArgumentParser();p.add_argument('--model',type=Path,required=True);p.add_argument('--inference',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
+p.add_argument('--allow-weak-inference',action='store_true',help='Explicit diagnostic access; preserve weak-information qualification')
 a=p.parse_args();a.out.mkdir(parents=True,exist_ok=False)
 r=torch.load(a.model,map_location='cpu',weights_only=False);m=restore_model(r,'cpu',torch.float64);spec=_FreeSpec(m)
-answer=json.loads(a.inference.read_text());assert answer['status']=='ok'
+answer=json.loads(a.inference.read_text())
+assert answer['status']=='ok' or (a.allow_weak_inference and answer['status']=='ok_weak_information')
+(a.out/'INFERENCE_QUALIFICATION.json').write_text(json.dumps({
+    'status':answer['status'],'warnings':answer.get('diagnostics',{}).get('warnings',[]),
+    'weak_information_explicitly_allowed':a.allow_weak_inference},indent=2),encoding='utf-8')
 v=spec.point.detach().requires_grad_(True)
 def coordinates(v):
  q=spec.parameters(v);beta=q['beta'].clone();beta[0,0]=0.

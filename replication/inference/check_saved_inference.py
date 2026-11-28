@@ -31,6 +31,9 @@ def main():
     parser.add_argument('--scaled-differences',action='store_true')
     parser.add_argument('--r-reference',type=Path)
     parser.add_argument('--require-ok',action='store_true')
+    parser.add_argument('--allow-weak-inference',action='store_true',
+                        help='Explicitly permit weak-information output for derivative diagnostics')
+    parser.add_argument('--expected-status',choices=['ok','ok_weak_information'])
     a=parser.parse_args();a.out.mkdir(parents=True,exist_ok=False)
     def save(name,x):
         p=a.out/name;t=p.with_suffix(p.suffix+'.partial')
@@ -61,13 +64,15 @@ def main():
     output.coef_table().to_csv(a.out/'coefficients.csv',index=False)
     assert state==pickle.dumps(result,protocol=5),'In-memory fitted object mutated'
     assert context['model_sha256']==sha(a.model)
-    checks={'status':output.status,'model_unchanged':True,'optimizer_calls':0}
-    if output.status=='ok':
+    accepted=output.status=='ok' or (a.allow_weak_inference and output.status=='ok_weak_information')
+    checks={'status':output.status,'model_unchanged':True,'optimizer_calls':0,
+            'weak_information_explicitly_allowed':a.allow_weak_inference}
+    if accepted:
         pd.DataFrame(output.information,index=output.estimated_names,columns=output.estimated_names).to_csv(a.out/'information.csv')
         for scale in ['estimated','reported']:
             names=output.estimated_names if scale=='estimated' else output.names
-            pd.DataFrame(output.vcov(scale),index=names,columns=names).to_csv(a.out/f'vcov_{scale}.csv')
-    if output.status=='ok' and (a.finite_difference or a.r_reference):
+            pd.DataFrame(output.vcov(scale,allow_weak=a.allow_weak_inference),index=names,columns=names).to_csv(a.out/f'vcov_{scale}.csv')
+    if accepted and (a.finite_difference or a.r_reference):
         model=restore_model(result,'cpu',torch.float64);spec=_FreeSpec(model)
         tensors=_prepare_multivariate(data,result.fixed_formula,'ID',result.random_formula,
             torch.device('cpu'),time_scale=result._time_scale,tensor_dtype=torch.float64,standardize_y=False)
@@ -159,7 +164,8 @@ def main():
             assert checks['R_comparison']['parameter_pass'] and checks['R_comparison']['SE_pass'],checks['R_comparison']
     save('CHECKS.json',checks)
     event({'event':'finished','status':output.status,'elapsed_sec':output.diagnostics['elapsed_sec']})
-    if a.require_ok:assert output.status=='ok',output.diagnostics
+    if a.expected_status:assert output.status==a.expected_status,output.diagnostics
+    if a.require_ok:assert accepted,output.diagnostics
 
 
 if __name__=='__main__': main()

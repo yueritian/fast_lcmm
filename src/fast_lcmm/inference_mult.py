@@ -40,10 +40,12 @@ class MultInference:
     derived_covariance: np.ndarray = field(default_factory=lambda: np.empty((0, 0)))
     fixed: tuple[tuple[str, float], ...] = ()
 
-    def vcov(self, scale="reported"):
-        """Return a copy; estimated coordinates include logs/spline roots."""
-        if self.status != "ok":
+    def vcov(self, scale="reported", *, allow_weak=False):
+        """Return a copy; weak information requires explicit diagnostic access."""
+        if self.status not in {"ok", "ok_weak_information"}:
             raise ValueError(f"No reliable covariance: {self.status}")
+        if self.status == "ok_weak_information" and not allow_weak:
+            raise ValueError("Weak information: inspect diagnostics; use allow_weak=True for diagnostic access")
         matrices = {"estimated": self.estimated_covariance,
                     "reported": self.reported_covariance,
                     "derived": self.derived_covariance}
@@ -61,29 +63,40 @@ class MultInference:
         if not 0 < alpha < 1:
             raise ValueError("alpha must be between zero and one")
         columns = ["parameter", "kind", "estimate", "SE", "z", "p", "lower", "upper", "interval"]
-        metadata = ["inference_status", "inference_warnings"]
-        if self.status != "ok":
+        metadata = ["SE_method", "parameter_warnings", "inference_status", "inference_warnings"]
+        if self.status not in {"ok", "ok_weak_information"}:
             return pd.DataFrame(columns=columns+metadata)
         q = float(norm.ppf(1-alpha/2))
         se = np.sqrt(np.diag(self.reported_covariance))
         raw_se = np.sqrt(np.diag(self.estimated_covariance))
-        rows = []
+        rows, methods, row_warnings = [], [], []
         for i, name in enumerate(self.names):
             value, uncertainty = float(self.estimates[i]), float(se[i])
             lo, hi = self.raw_values[i] + np.array([-q, q])*raw_se[i]
             mode = self.transforms[i]
+            warning = ""
+            interval = "normal" if mode == "identity" else "transformed_normal"
             if mode == "exp":
                 with np.errstate(over="ignore"):
                     lo, hi = np.exp([lo, hi])
+                if self.estimated_covariance[i, i] > 1.:
+                    warning = "large_log_coordinate_uncertainty"
+                    interval = "uninformative"
             elif mode == "square":
+                if lo <= 0 <= hi:
+                    warning = "near_zero_spline_increment"
+                    interval = "transformed_normal_includes_zero"
                 lo, hi = (0. if lo <= 0 <= hi else min(lo*lo, hi*hi)), max(lo*lo, hi*hi)
-            testable = mode == "identity"
+            testable = mode == "identity" and name.startswith(("latent|", "membership|"))
             z = value/uncertainty if testable and uncertainty > 0 else np.nan
             rows.append([name, "free", value, uncertainty, z,
                          float(2*norm.sf(abs(z))) if np.isfinite(z) else np.nan,
-                         float(lo), float(hi), "normal" if mode == "identity" else "transformed_normal"])
+                         float(lo), float(hi), interval])
+            methods.append("identity_normal" if mode == "identity" else "delta_reported_scale")
+            row_warnings.append(warning)
         for name, value in self.fixed:
             rows.append([name, "fixed", value, np.nan, np.nan, np.nan, np.nan, np.nan, "not_applicable"])
+            methods.append("not_applicable"); row_warnings.append("")
         for i, name in enumerate(self.derived_names):
             value = float(self.derived_values[i])
             uncertainty = float(np.sqrt(self.derived_covariance[i, i]))
@@ -94,9 +107,13 @@ class MultInference:
                 lo, hi = expit([center-width, center+width])
                 rows.append([name, "derived", value, uncertainty, np.nan, np.nan,
                              float(lo), float(hi), "logit_delta"])
+                methods.append("delta_reported_scale"); row_warnings.append("")
             else:
                 rows.append([name, "fixed", value, np.nan, np.nan, np.nan, np.nan, np.nan, "not_applicable"])
+                methods.append("not_applicable"); row_warnings.append("")
         table = pd.DataFrame(rows, columns=columns)
+        table["SE_method"] = methods
+        table["parameter_warnings"] = row_warnings
         # CSV exports must retain the same qualification as the result object.
         table["inference_status"] = self.status
         table["inference_warnings"] = "; ".join(self.diagnostics.get("warnings", []))
@@ -202,6 +219,25 @@ def _covariance(information):
     if not np.isfinite(covariance).all() or np.any(np.diag(covariance) <= 0):
         return "nonfinite_information", None, diagnostic
     return "ok", covariance, diagnostic
+
+
+def _information_qualifications(certificate, transforms, covariance, names):
+    """Conservative interface flags, not tests of statistical identifiability.
+
+    Log-coordinate uncertainty is dimensionless. A variance cutoff is not
+    applied to squared spline roots: their units depend on the marker scale.
+    """
+    condition_limit, log_variance_limit = 1e8, 1.
+    warnings = []
+    if certificate['normalized_condition_number'] > condition_limit:
+        warnings.append('weak_information: inspect parameter uncertainty and numerical sensitivity')
+    affected = [name for name, mode, variance in zip(names, transforms, np.diag(covariance))
+                if mode == 'exp' and variance > log_variance_limit]
+    if affected:
+        warnings.append('large_log_coordinate_uncertainty: local normal intervals may be uninformative')
+    return dict(warnings=warnings, weak_log_parameters=affected,
+                weak_information_condition_limit=condition_limit,
+                log_coordinate_variance_warning_limit=log_variance_limit)
 
 
 def infer(result, data, *, subject, device="cpu", chunk_units=None,
@@ -330,11 +366,8 @@ def infer(result, data, *, subject, device="cpu", chunk_units=None,
         status, covariance, certificate = _covariance(h)
         diagnostic.update(certificate)
         if status != 'ok': return finish(status)
-        if certificate['normalized_condition_number'] > 1e8:
-            diagnostic['warnings'].append('weak_information: inspect parameter uncertainty and numerical sensitivity')
-        if any(mode != 'identity' and variance > 1
-               for mode, variance in zip(spec.transforms, np.diag(covariance))):
-            diagnostic['warnings'].append('large_nonlinear_coordinate_uncertainty: local normal intervals may be uninformative')
+        diagnostic.update(_information_qualifications(certificate, spec.transforms, covariance, spec.names))
+        diagnostic['newton_decrement_squared'] = float(g@covariance@g)
         jacobian = torch.autograd.functional.jacobian(spec.reported, point).detach().cpu().numpy()
         reported = spec.reported(point).detach().cpu().numpy()
         rep_cov = jacobian@covariance@jacobian.T
@@ -349,7 +382,8 @@ def infer(result, data, *, subject, device="cpu", chunk_units=None,
             return finish('nonfinite_information')
         fixed = ((f'membership|class{model.K}_reference|logit', 0.),
                  ('latent|class1|intercept', 0.), ('random|intercept_variance_latent', 1.))
-        return finish('ok', names=tuple(spec.names), estimated_names=tuple(spec.raw_names), transforms=tuple(spec.transforms),
+        inference_status = 'ok_weak_information' if diagnostic['warnings'] else 'ok'
+        return finish(inference_status, names=tuple(spec.names), estimated_names=tuple(spec.raw_names), transforms=tuple(spec.transforms),
                       raw_values=point.detach().cpu().numpy().copy(), estimates=reported,
                       information=(h+h.T)/2, estimated_covariance=covariance,
                       reported_covariance=(rep_cov+rep_cov.T)/2,

@@ -1,0 +1,21 @@
+{
+  "case": "final_beta50_difficult",
+  "status": "ok_weak_information",
+  "bitwise_equal": {
+    "raw_values": true,
+    "estimates": true,
+    "information": true,
+    "estimated_covariance": true,
+    "reported_covariance": true,
+    "derived_values": true,
+    "derived_covariance": true
+  },
+  "equals_original_saved_evidence": true,
+  "weak_covariance_blocked_by_default": true,
+  "chunk_comparison": null,
+  "model_and_input_unchanged": true,
+  "model_fits": 0,
+  "optimizer_calls": 0,
+  "newton_decrement_squared": 1.5263859276807805e-05,
+  "elapsed_sec": 4.075959299923852
+}

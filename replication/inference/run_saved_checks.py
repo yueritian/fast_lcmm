@@ -13,6 +13,8 @@ for case in json.loads(a.manifest.read_text(encoding='utf-8')):
  if case.get('finite_difference',True):command+=['--finite-difference']
  if case.get('scaled'):command+=['--scaled-differences']
  if case.get('chunk_units'):command+=['--chunk-units',str(case['chunk_units'])]
+ if case.get('allow_weak_inference'):command+=['--allow-weak-inference']
+ if case.get('expected_status'):command+=['--expected-status',case['expected_status']]
  code=subprocess.run(command,cwd=ROOT).returncode
  records.append(dict(id=case['id'],exit_code=code))
  temp=a.out/'FINAL_MATRIX.json.partial'

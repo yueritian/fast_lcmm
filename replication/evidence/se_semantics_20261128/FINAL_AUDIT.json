@@ -1,0 +1,354 @@
+{
+  "date": "2026-11-28",
+  "before_source_sha256": "d65a8880ef8b0f7e6df4d7cf77fd2374ee0c6e3edb4fcf2b70ef0e0247f4381e",
+  "after_source_sha256": "7b9a5cc4349b0c024a155b84fad23dc133a8a857f78359fc13c46eef73d58735",
+  "engine_modules_unchanged": 20,
+  "tests": {
+    "tests": 52,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "saved_cases": [
+    {
+      "case": "final_linear50",
+      "status": "ok",
+      "bitwise_equal": {
+        "raw_values": true,
+        "estimates": true,
+        "information": true,
+        "estimated_covariance": true,
+        "reported_covariance": true,
+        "derived_values": true,
+        "derived_covariance": true
+      },
+      "equals_original_saved_evidence": true,
+      "weak_covariance_blocked_by_default": false,
+      "chunk_comparison": null,
+      "model_and_input_unchanged": true,
+      "model_fits": 0,
+      "optimizer_calls": 0,
+      "newton_decrement_squared": 8.645711997787765e-12,
+      "elapsed_sec": 4.8113049999810755
+    },
+    {
+      "case": "final_linear500",
+      "status": "ok",
+      "bitwise_equal": {
+        "raw_values": true,
+        "estimates": true,
+        "information": true,
+        "estimated_covariance": true,
+        "reported_covariance": true,
+        "derived_values": true,
+        "derived_covariance": true
+      },
+      "equals_original_saved_evidence": true,
+      "weak_covariance_blocked_by_default": false,
+      "chunk_comparison": null,
+      "model_and_input_unchanged": true,
+      "model_fits": 0,
+      "optimizer_calls": 0,
+      "newton_decrement_squared": 6.818914751213212e-24,
+      "elapsed_sec": 3.790726500097662
+    },
+    {
+      "case": "final_spline50",
+      "status": "ok",
+      "bitwise_equal": {
+        "raw_values": true,
+        "estimates": true,
+        "information": true,
+        "estimated_covariance": true,
+        "reported_covariance": true,
+        "derived_values": true,
+        "derived_covariance": true
+      },
+      "equals_original_saved_evidence": true,
+      "weak_covariance_blocked_by_default": false,
+      "chunk_comparison": {
+        "full_batches": 1,
+        "chunk_batches": 5,
+        "information_norm_relative_difference": 2.8345720487780755e-16,
+        "covariance_norm_relative_difference": 1.6258700817683235e-13
+      },
+      "model_and_input_unchanged": true,
+      "model_fits": 0,
+      "optimizer_calls": 0,
+      "newton_decrement_squared": 1.4806923233600825e-09,
+      "elapsed_sec": 3.762905500130728
+    },
+    {
+      "case": "final_spline500",
+      "status": "ok",
+      "bitwise_equal": {
+        "raw_values": true,
+        "estimates": true,
+        "information": true,
+        "estimated_covariance": true,
+        "reported_covariance": true,
+        "derived_values": true,
+        "derived_covariance": true
+      },
+      "equals_original_saved_evidence": true,
+      "weak_covariance_blocked_by_default": false,
+      "chunk_comparison": null,
+      "model_and_input_unchanged": true,
+      "model_fits": 0,
+      "optimizer_calls": 0,
+      "newton_decrement_squared": 3.526454944843028e-18,
+      "elapsed_sec": 3.38216400006786
+    },
+    {
+      "case": "final_beta60",
+      "status": "ok",
+      "bitwise_equal": {
+        "raw_values": true,
+        "estimates": true,
+        "information": true,
+        "estimated_covariance": true,
+        "reported_covariance": true,
+        "derived_values": true,
+        "derived_covariance": true
+      },
+      "equals_original_saved_evidence": true,
+      "weak_covariance_blocked_by_default": false,
+      "chunk_comparison": {
+        "full_batches": 1,
+        "chunk_batches": 3,
+        "information_norm_relative_difference": 1.2439893319082342e-16,
+        "covariance_norm_relative_difference": 2.1639779364440017e-14
+      },
+      "model_and_input_unchanged": true,
+      "model_fits": 0,
+      "optimizer_calls": 0,
+      "newton_decrement_squared": 1.1426298487103722e-09,
+      "elapsed_sec": 5.419261900009587
+    },
+    {
+      "case": "final_beta50_difficult",
+      "status": "ok_weak_information",
+      "bitwise_equal": {
+        "raw_values": true,
+        "estimates": true,
+        "information": true,
+        "estimated_covariance": true,
+        "reported_covariance": true,
+        "derived_values": true,
+        "derived_covariance": true
+      },
+      "equals_original_saved_evidence": true,
+      "weak_covariance_blocked_by_default": true,
+      "chunk_comparison": null,
+      "model_and_input_unchanged": true,
+      "model_fits": 0,
+      "optimizer_calls": 0,
+      "newton_decrement_squared": 1.5263859276807805e-05,
+      "elapsed_sec": 4.075959299923852
+    },
+    {
+      "case": "final_linear_K1",
+      "status": "ok",
+      "bitwise_equal": {
+        "raw_values": true,
+        "estimates": true,
+        "information": true,
+        "estimated_covariance": true,
+        "reported_covariance": true,
+        "derived_values": true,
+        "derived_covariance": true
+      },
+      "equals_original_saved_evidence": true,
+      "weak_covariance_blocked_by_default": false,
+      "chunk_comparison": null,
+      "model_and_input_unchanged": true,
+      "model_fits": 0,
+      "optimizer_calls": 0,
+      "newton_decrement_squared": 4.5128192866613656e-23,
+      "elapsed_sec": 3.1753777000121772
+    },
+    {
+      "case": "final_beta_K1",
+      "status": "ok",
+      "bitwise_equal": {
+        "raw_values": true,
+        "estimates": true,
+        "information": true,
+        "estimated_covariance": true,
+        "reported_covariance": true,
+        "derived_values": true,
+        "derived_covariance": true
+      },
+      "equals_original_saved_evidence": true,
+      "weak_covariance_blocked_by_default": false,
+      "chunk_comparison": null,
+      "model_and_input_unchanged": true,
+      "model_fits": 0,
+      "optimizer_calls": 0,
+      "newton_decrement_squared": 1.176365667967481e-21,
+      "elapsed_sec": 3.554255099967122
+    },
+    {
+      "case": "final_four_marker_K3",
+      "status": "ok",
+      "bitwise_equal": {
+        "raw_values": true,
+        "estimates": true,
+        "information": true,
+        "estimated_covariance": true,
+        "reported_covariance": true,
+        "derived_values": true,
+        "derived_covariance": true
+      },
+      "equals_original_saved_evidence": true,
+      "weak_covariance_blocked_by_default": false,
+      "chunk_comparison": null,
+      "model_and_input_unchanged": true,
+      "model_fits": 0,
+      "optimizer_calls": 0,
+      "newton_decrement_squared": 1.8759739943180096e-18,
+      "elapsed_sec": 4.656442400068045
+    },
+    {
+      "case": "final_GPU_fit_to_CPU",
+      "status": "ok",
+      "bitwise_equal": {
+        "raw_values": true,
+        "estimates": true,
+        "information": true,
+        "estimated_covariance": true,
+        "reported_covariance": true,
+        "derived_values": true,
+        "derived_covariance": true
+      },
+      "equals_original_saved_evidence": true,
+      "weak_covariance_blocked_by_default": false,
+      "chunk_comparison": null,
+      "model_and_input_unchanged": true,
+      "model_fits": 0,
+      "optimizer_calls": 0,
+      "newton_decrement_squared": 1.1800924479350378e-23,
+      "elapsed_sec": 3.30892839981243
+    }
+  ],
+  "interface_checks_passed": 5,
+  "states": {
+    "ok": 9,
+    "ok_weak_information": 1
+  },
+  "R_runs": 0,
+  "model_fits": 0,
+  "independent_device_SE_verified": false,
+  "coverage_simulation_performed": false,
+  "jobs": [
+    {
+      "job": "final_beta50_difficult",
+      "state": "completed",
+      "elapsed_sec": 6.043,
+      "peak_rss_bytes": 648491008,
+      "exit_code": 0
+    },
+    {
+      "job": "final_beta60",
+      "state": "completed",
+      "elapsed_sec": 8.052,
+      "peak_rss_bytes": 640991232,
+      "exit_code": 0
+    },
+    {
+      "job": "final_beta_K1",
+      "state": "completed",
+      "elapsed_sec": 6.042,
+      "peak_rss_bytes": 576229376,
+      "exit_code": 0
+    },
+    {
+      "job": "final_four_marker_K3",
+      "state": "completed",
+      "elapsed_sec": 6.044,
+      "peak_rss_bytes": 635109376,
+      "exit_code": 0
+    },
+    {
+      "job": "final_GPU_fit_to_CPU",
+      "state": "completed",
+      "elapsed_sec": 6.042,
+      "peak_rss_bytes": 577277952,
+      "exit_code": 0
+    },
+    {
+      "job": "final_linear50",
+      "state": "completed",
+      "elapsed_sec": 6.043,
+      "peak_rss_bytes": 630353920,
+      "exit_code": 0
+    },
+    {
+      "job": "final_linear500",
+      "state": "completed",
+      "elapsed_sec": 6.052,
+      "peak_rss_bytes": 636362752,
+      "exit_code": 0
+    },
+    {
+      "job": "final_linear_K1",
+      "state": "completed",
+      "elapsed_sec": 6.048,
+      "peak_rss_bytes": 578953216,
+      "exit_code": 0
+    },
+    {
+      "job": "final_spline50",
+      "state": "completed",
+      "elapsed_sec": 6.046,
+      "peak_rss_bytes": 634748928,
+      "exit_code": 0
+    },
+    {
+      "job": "final_spline500",
+      "state": "completed",
+      "elapsed_sec": 6.049,
+      "peak_rss_bytes": 579244032,
+      "exit_code": 0
+    },
+    {
+      "job": "interface_checks",
+      "state": "completed",
+      "elapsed_sec": 20.123,
+      "peak_rss_bytes": 648859648,
+      "exit_code": 0
+    },
+    {
+      "job": "se_contract_tests",
+      "state": "failed",
+      "elapsed_sec": 18.097,
+      "peak_rss_bytes": 648257536,
+      "exit_code": 1
+    },
+    {
+      "job": "se_contract_tests_corrected",
+      "state": "completed",
+      "elapsed_sec": 8.057,
+      "peak_rss_bytes": 664092672,
+      "exit_code": 0
+    },
+    {
+      "job": "isolated_install_tests",
+      "state": "completed",
+      "elapsed_sec": 8.048,
+      "peak_rss_bytes": 648826880,
+      "exit_code": 0
+    }
+  ],
+  "first_test_attempt": "One new test wrongly expected exp(-17+1.96*256) to overflow. Corrected that assertion and added a separate genuine-overflow JSON test; production numerical calculations were unchanged.",
+  "isolated_wheel_installation": {
+    "module_hash_matches": true,
+    "tests": {
+      "tests": 52,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "fresh_OS_or_device": false
+  }
+}

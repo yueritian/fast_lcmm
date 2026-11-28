@@ -1,5 +1,15 @@
 # Changelog
 
+## Development inference semantics — 2026-11-28
+
+- Distinguish numerically computed weak information with `ok_weak_information`;
+  covariance access requires explicit `allow_weak=True` in that state.
+- Keep squared-spline increment SE on the reported scale, and flag intervals
+  whose root-coordinate interval includes zero. Preserve row qualifications in exports.
+- Default zero-null tests to regression coefficients; add a Newton diagnostic
+  without changing convergence checks, Hessians, covariance solves or fitting modules.
+- Adapt saved-model diagnostics and documentation; no new tag or version is implied.
+
 ## Development after 1.1.1.dev1 — 2026-11-25
 
 - Add a separate multivariate observed-information inference module, covering

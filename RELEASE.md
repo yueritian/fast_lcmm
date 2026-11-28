@@ -1,5 +1,14 @@
 # Development snapshot and paper baseline
 
+## Inference interface revision — 2026-11-28
+
+Weak information has a separate `ok_weak_information` state. Covariance access
+requires explicit diagnostic opt-in; squared-spline increments retain their
+reported-scale SE with a near-zero row flag. Regression coefficients have the
+default zero-null z/p output, and a Newton diagnostic is recorded separately.
+These changes preserve the Hessian and covariance calculations and all 20
+fitting modules. Version/tag assignment remains a separate release step.
+
 ## Development checkout — 2026-11-25
 
 This checkout adds `fast_lcmm.inference_mult` and its documented examples/tests.

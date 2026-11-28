@@ -1,0 +1,21 @@
+{
+  "case": "final_linear_K1",
+  "status": "ok",
+  "bitwise_equal": {
+    "raw_values": true,
+    "estimates": true,
+    "information": true,
+    "estimated_covariance": true,
+    "reported_covariance": true,
+    "derived_values": true,
+    "derived_covariance": true
+  },
+  "equals_original_saved_evidence": true,
+  "weak_covariance_blocked_by_default": false,
+  "chunk_comparison": null,
+  "model_and_input_unchanged": true,
+  "model_fits": 0,
+  "optimizer_calls": 0,
+  "newton_decrement_squared": 4.5128192866613656e-23,
+  "elapsed_sec": 3.1753777000121772
+}

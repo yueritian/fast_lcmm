@@ -1,0 +1,21 @@
+{
+  "case": "final_spline500",
+  "status": "ok",
+  "bitwise_equal": {
+    "raw_values": true,
+    "estimates": true,
+    "information": true,
+    "estimated_covariance": true,
+    "reported_covariance": true,
+    "derived_values": true,
+    "derived_covariance": true
+  },
+  "equals_original_saved_evidence": true,
+  "weak_covariance_blocked_by_default": false,
+  "chunk_comparison": null,
+  "model_and_input_unchanged": true,
+  "model_fits": 0,
+  "optimizer_calls": 0,
+  "newton_decrement_squared": 3.526454944843028e-18,
+  "elapsed_sec": 3.38216400006786
+}

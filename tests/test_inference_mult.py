@@ -6,7 +6,8 @@ import pytest
 import torch
 
 from fast_lcmm._multlcmm import CommonLatentProcessLCMM
-from fast_lcmm.inference_mult import _FreeSpec, _covariance, MultInference, infer
+from fast_lcmm.inference_mult import (_FreeSpec, _covariance, _information_qualifications,
+                                     MultInference, infer)
 
 
 @pytest.mark.parametrize('classes,markers,links', [
@@ -207,3 +208,99 @@ def test_actual_model_guard_and_identical_classes_are_rejected():
     answer=infer(result,data,subject='ID')
     assert answer.status=='numeric_guard_boundary'
     assert 'identical_mixture_components' in answer.diagnostics['guards']
+
+
+def _one_parameter_output(mode, value, variance, *, status='ok', name='marker1|link|parameter'):
+    estimate = math.exp(value) if mode == 'exp' else value*value if mode == 'square' else value
+    derivative = estimate if mode == 'exp' else 2*value if mode == 'square' else 1.
+    return MultInference(status, names=(name,), raw_values=np.array([value]), transforms=(mode,),
+                         estimates=np.array([estimate]), estimated_covariance=np.array([[variance]]),
+                         reported_covariance=np.array([[derivative**2*variance]]))
+
+
+def test_weak_information_requires_explicit_covariance_access_and_survives_exports():
+    from io import StringIO
+    import pandas as pd
+    result=_one_parameter_output('exp', -17., 256.**2, status='ok_weak_information')
+    result.diagnostics={'warnings':['weak_information: inspect uncertainty']}
+    with pytest.raises(ValueError,match='allow_weak=True'):
+        result.vcov()
+    assert result.vcov(allow_weak=True)[0,0] == result.reported_covariance[0,0]
+    table=pd.read_csv(StringIO(result.coef_table().to_csv(index=False)))
+    assert table.loc[0,'inference_status']=='ok_weak_information'
+    assert table.loc[0,'interval']=='uninformative'
+    assert table.loc[0,'parameter_warnings']=='large_log_coordinate_uncertainty'
+    assert table.loc[0,'SE']>0 and 'weak_information' in table.loc[0,'inference_warnings']
+    document=result.to_json()
+    assert document['status']=='ok_weak_information'
+    assert document['coefficients'][0]['upper'] == table.loc[0,'upper']
+    json.dumps(document,allow_nan=False)
+
+
+def test_overflowing_weak_log_interval_remains_json_safe():
+    result=_one_parameter_output('exp',-17.,512.**2,status='ok_weak_information')
+    document=result.to_json()
+    assert document['coefficients'][0]['upper'] is None
+    assert document['coefficients'][0]['interval']=='uninformative'
+    json.dumps(document,allow_nan=False)
+
+
+def test_allow_weak_never_bypasses_failed_information():
+    with pytest.raises(ValueError,match='No reliable covariance'):
+        MultInference('ill_conditioned').vcov(allow_weak=True)
+
+
+def test_numerically_solvable_weak_information_is_separately_qualified():
+    status,covariance,certificate=_covariance(np.array([[1.,1.-1e-9],[1.-1e-9,1.]]))
+    assert status=='ok'  # the solve succeeds; inference has a separate qualification
+    result=_information_qualifications(certificate,['identity']*2,covariance,['a','b'])
+    assert any('weak_information:' in x for x in result['warnings'])
+
+
+@pytest.mark.parametrize('variance,expected', [(1.,False),(1.01,True)])
+def test_log_uncertainty_is_flagged_without_a_marker_unit_cutoff(variance,expected):
+    certificate={'normalized_condition_number':10.}
+    qualification=_information_qualifications(certificate,['exp'],np.array([[variance]]),['scale'])
+    assert bool(qualification['weak_log_parameters']) is expected
+    # Squared roots have marker-dependent units, unlike log coordinates.
+    roots=_information_qualifications(certificate,['square'],np.array([[variance*1e12]]),['spline'])
+    assert not roots['warnings']
+
+
+@pytest.mark.parametrize('root', [1e-8,-1e-8])
+def test_near_zero_spline_keeps_reported_scale_and_flags_the_row(root):
+    result=_one_parameter_output('square',root,.2**2)
+    row=result.coef_table().iloc[0]
+    assert row['estimate']==root**2
+    assert row['SE']==pytest.approx(2*abs(root)*.2)
+    assert row['lower']==0
+    assert row['parameter_warnings']=='near_zero_spline_increment'
+    assert row['SE_method']=='delta_reported_scale'
+    assert row['interval']=='transformed_normal_includes_zero'
+    assert np.isnan(row['p'])
+    # Unit changes scale root and SE together, retaining the same warning.
+    scaled=_one_parameter_output('square',root*1e6,(.2*1e6)**2).coef_table().iloc[0]
+    assert scaled['parameter_warnings']==row['parameter_warnings']
+    assert scaled['SE']==pytest.approx(row['SE']*1e12)
+
+
+def test_spline_row_warning_uses_requested_confidence_level():
+    result=_one_parameter_output('square',.21,.1**2)
+    assert result.coef_table(alpha=.05).iloc[0]['parameter_warnings']==''
+    assert result.coef_table(alpha=.01).iloc[0]['parameter_warnings']=='near_zero_spline_increment'
+
+
+@pytest.mark.parametrize('name,testable', [('latent|class1|slope',True),
+    ('membership|class1_vs_class2|logit',True),('marker1|linear|intercept',False),
+    ('marker1|beta|beta1',False)])
+def test_zero_null_tests_only_default_to_regression_coefficients(name,testable):
+    row=_one_parameter_output('identity',2.,.25,name=name).coef_table().iloc[0]
+    assert bool(np.isfinite(row['p'])) is testable
+    assert row['SE']==.5
+
+
+def test_newton_diagnostic_is_reported_without_changing_the_endpoint():
+    result,data=_analytic_multivariate()
+    answer=infer(result,data,subject='ID')
+    assert answer.status=='ok'
+    assert 0 <= answer.diagnostics['newton_decrement_squared'] < 1e-20

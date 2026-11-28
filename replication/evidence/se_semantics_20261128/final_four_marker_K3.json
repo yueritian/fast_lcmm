@@ -1,0 +1,21 @@
+{
+  "case": "final_four_marker_K3",
+  "status": "ok",
+  "bitwise_equal": {
+    "raw_values": true,
+    "estimates": true,
+    "information": true,
+    "estimated_covariance": true,
+    "reported_covariance": true,
+    "derived_values": true,
+    "derived_covariance": true
+  },
+  "equals_original_saved_evidence": true,
+  "weak_covariance_blocked_by_default": false,
+  "chunk_comparison": null,
+  "model_and_input_unchanged": true,
+  "model_fits": 0,
+  "optimizer_calls": 0,
+  "newton_decrement_squared": 1.8759739943180096e-18,
+  "elapsed_sec": 4.656442400068045
+}

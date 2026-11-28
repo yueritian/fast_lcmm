@@ -48,19 +48,35 @@ information matrix.
 Intervals use a normal approximation in the fitting coordinates, transformed
 for positive scales and squared spline coefficients. Class proportion intervals
 use a logit-delta approximation. Ordinary zero-null z tests are omitted for
-positive scales, fixed parameters and derived proportions. These are local
+link nuisance parameters, positive scales, fixed parameters and derived proportions.
+Zero-null z/p output defaults to latent and membership regression coefficients. These are local
 model-based approximations conditional on the specified K and selected fit;
 they do not incorporate model selection or correct model misspecification.
 
 ## Numerical status and resource control
 
-`ok` means the endpoint and numerical information checks passed, with possible
-warnings. Inspect `weak_information` and `large_nonlinear_coordinate_uncertainty`
-warnings: broad or unstable local-normal intervals can be uninformative even
-when a matrix is positive definite. Coverage is not certified by this status.
+`ok` means the endpoint and numerical information checks passed without the
+global weak-information flags below. `ok_weak_information` means the numerical
+solve completed but a normalized information condition number above `1e8` or
+a log-coordinate variance above `1` calls for qualified interpretation.
+These are conservative software warning rules, not statistical identifiability
+tests or coverage guarantees. Log-coordinate variance is dimensionless; the
+same variance cutoff is not applied to marker-dependent spline root coordinates.
+In the weak state, `vcov()` raises by default. Diagnostic access requires
+`vcov(allow_weak=True)` and retains the original covariance without regularization.
+`coef_table()` and `to_json()` preserve the weak state and numerical results;
+large-log-uncertainty rows have `interval="uninformative"` and a parameter warning.
 The coefficient table includes `inference_status` and `inference_warnings` on
-each row, so these qualifications survive a standalone CSV export. An `ok`
-status with warnings should not be interpreted as an unqualified inference result.
+each row, so these qualifications survive a standalone CSV export.
+`parameter_warnings` flags a squared spline increment when its root-coordinate
+interval contains zero at the requested confidence level. Its SE remains the
+delta approximation on the reported squared-increment scale, identified by
+`SE_method="delta_reported_scale"`; it is never replaced by a root-scale SE.
+The squared interval has lower bound zero in that case. A row-specific warning
+does not assert that every parameter is uninformative.
+
+`newton_decrement_squared` reports `g.T @ covariance @ g` after a successful solve,
+as a diagnostic invariant to linear coordinate scaling; it is not a new gate.
 
 Failures distinguish nonconvergence, input/objective mismatch, lack of
 stationarity, numerical protection boundaries, non-finite/indefinite/ill-
@@ -102,6 +118,10 @@ a fixed exported endpoint. It intercepts the local optimization callback before
 optimization, without changing the installed R namespace. This is distinct from
 comparing the covariance returned in an older fitted R object. Both forms of
 comparison are retained in the development evidence.
+
+The beta link differentiates a numerically truncated continued fraction. The
+finite-difference and lcmm-kernel checks validate the recorded representative
+endpoints, not every possible extreme shape parameter configuration.
 
 This addition has not been released as a new package version. The original
 1.1.1.dev1 fitting modules remain unchanged. The Chinese manuscript snapshot of

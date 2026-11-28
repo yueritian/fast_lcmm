@@ -1,0 +1,26 @@
+{
+  "case": "final_beta60",
+  "status": "ok",
+  "bitwise_equal": {
+    "raw_values": true,
+    "estimates": true,
+    "information": true,
+    "estimated_covariance": true,
+    "reported_covariance": true,
+    "derived_values": true,
+    "derived_covariance": true
+  },
+  "equals_original_saved_evidence": true,
+  "weak_covariance_blocked_by_default": false,
+  "chunk_comparison": {
+    "full_batches": 1,
+    "chunk_batches": 3,
+    "information_norm_relative_difference": 1.2439893319082342e-16,
+    "covariance_norm_relative_difference": 2.1639779364440017e-14
+  },
+  "model_and_input_unchanged": true,
+  "model_fits": 0,
+  "optimizer_calls": 0,
+  "newton_decrement_squared": 1.1426298487103722e-09,
+  "elapsed_sec": 5.419261900009587
+}

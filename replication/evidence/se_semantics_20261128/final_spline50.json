@@ -1,0 +1,26 @@
+{
+  "case": "final_spline50",
+  "status": "ok",
+  "bitwise_equal": {
+    "raw_values": true,
+    "estimates": true,
+    "information": true,
+    "estimated_covariance": true,
+    "reported_covariance": true,
+    "derived_values": true,
+    "derived_covariance": true
+  },
+  "equals_original_saved_evidence": true,
+  "weak_covariance_blocked_by_default": false,
+  "chunk_comparison": {
+    "full_batches": 1,
+    "chunk_batches": 5,
+    "information_norm_relative_difference": 2.8345720487780755e-16,
+    "covariance_norm_relative_difference": 1.6258700817683235e-13
+  },
+  "model_and_input_unchanged": true,
+  "model_fits": 0,
+  "optimizer_calls": 0,
+  "newton_decrement_squared": 1.4806923233600825e-09,
+  "elapsed_sec": 3.762905500130728
+}

@@ -130,9 +130,9 @@ def main():
     (args.out/'inference_K2.json').write_text(
         json.dumps(uncertainty.to_json(), allow_nan=False, indent=2), encoding='utf-8')
     print('Inference status:', uncertainty.status)
-    if uncertainty.status != 'ok':
-        raise RuntimeError('Inference unavailable; inspect retained inference_K2.json')
     uncertainty.coef_table().to_csv(args.out/'parameters_K2.csv', index=False)
+    if uncertainty.status != 'ok':
+        raise RuntimeError('Inference is unavailable or weak; inspect retained inference_K2.json and parameters_K2.csv')
     print(uncertainty.coef_table().to_string(index=False))
     print('Residual SD and parameter SE are reported separately.')
     print("K=2 illustrates posterior output; use BIC to select the model separately.")
