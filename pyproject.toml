@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fast-lcmm"
-version = "1.1.1.dev1"
+version = "1.2.0"
 description = "GPU-accelerated latent class mixed models for longitudinal trajectory modeling"
 readme = "README.md"
 requires-python = ">=3.11"

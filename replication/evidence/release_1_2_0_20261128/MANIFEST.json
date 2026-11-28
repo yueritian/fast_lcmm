@@ -1,0 +1,45 @@
+{
+  "files": [
+    {
+      "path": "replication/evidence/release_1_2_0_20261128/ACCEPTANCE_SUMMARY.json",
+      "sha256": "d35ae7c07afac5dbacd0fb295d0ccaacdaedd39ca45b838415342f6ec39831c7"
+    },
+    {
+      "path": "replication/evidence/release_1_2_0_20261128/isolated_install_acceptance.json",
+      "sha256": "342bdec8ba510b9e357708bf35431dae23987533a26ec7dcc027acee3c5db89f"
+    },
+    {
+      "path": "replication/evidence/release_1_2_0_20261128/isolated_install_tests.xml",
+      "sha256": "b9698b9af9752905271532088aec60a745827d532e2d43499f62524b2d3f141b"
+    },
+    {
+      "path": "replication/evidence/release_1_2_0_20261128/MANUSCRIPT_CONTENT_AUDIT.json",
+      "sha256": "8faa2cc9035a27c282d3f46c51059e6a347092435bed0dd78e4fd135ef21290e"
+    },
+    {
+      "path": "replication/evidence/release_1_2_0_20261128/preservation_job.json",
+      "sha256": "6ce0df393fb03da92466e5eab9a5b34ab173b3b40744a8c140b5d69338a43789"
+    },
+    {
+      "path": "replication/evidence/release_1_2_0_20261128/public_prepare_job.json",
+      "sha256": "ba2415b0f7cd4c40d9073a7dcf3804066dfd435cc82e284f79be42290a675333"
+    },
+    {
+      "path": "replication/evidence/release_1_2_0_20261128/README.md",
+      "sha256": "83869997291e58b270bbaea290395167d973b73bc5928551399d293503ee9a53"
+    },
+    {
+      "path": "replication/evidence/release_1_2_0_20261128/source_acceptance.json",
+      "sha256": "7447a4d466d513eab32e816b12ac4e5bf5ed35cacbe6338f371d24809c3922c7"
+    },
+    {
+      "path": "replication/evidence/release_1_2_0_20261128/source_tests.xml",
+      "sha256": "d22cef98bb4a4477cd0e9b051a8874b07ce9275b2a494c599f5400db54f8ffd1"
+    },
+    {
+      "path": "replication/evidence/release_1_2_0_20261128/thread_prepare_job.json",
+      "sha256": "1f179b33bf9b4e99d2b04d37a5cf8671f5cb50abdb5958162b6c8c134738019b"
+    }
+  ],
+  "restricted_records_included": false
+}

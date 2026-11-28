@@ -1,0 +1,407 @@
+{
+  "all_pass": true,
+  "checks": [
+    {
+      "check": "main table count",
+      "passed": true
+    },
+    {
+      "check": "main complete table unchanged 0",
+      "passed": true
+    },
+    {
+      "check": "main complete table unchanged 1",
+      "passed": true
+    },
+    {
+      "check": "main complete table unchanged 2",
+      "passed": true
+    },
+    {
+      "check": "main complete table unchanged 3",
+      "passed": true
+    },
+    {
+      "check": "main complete table unchanged 4",
+      "passed": true
+    },
+    {
+      "check": "main complete table unchanged 5",
+      "passed": true
+    },
+    {
+      "check": "main complete table unchanged 6",
+      "passed": true
+    },
+    {
+      "check": "main complete table unchanged 7",
+      "passed": true
+    },
+    {
+      "check": "main complete table unchanged 8",
+      "passed": true
+    },
+    {
+      "check": "main complete table unchanged 9",
+      "passed": true
+    },
+    {
+      "check": "main complete table unchanged 10",
+      "passed": true
+    },
+    {
+      "check": "main complete table unchanged 11",
+      "passed": true
+    },
+    {
+      "check": "main complete table unchanged 12",
+      "passed": true
+    },
+    {
+      "check": "main complete table unchanged 13",
+      "passed": true
+    },
+    {
+      "check": "supplement table count",
+      "passed": true
+    },
+    {
+      "check": "supplement complete table unchanged 0",
+      "passed": true
+    },
+    {
+      "check": "supplement complete table unchanged 1",
+      "passed": true
+    },
+    {
+      "check": "supplement complete table unchanged 2",
+      "passed": true
+    },
+    {
+      "check": "supplement complete table unchanged 3",
+      "passed": true
+    },
+    {
+      "check": "supplement complete table unchanged 4",
+      "passed": true
+    },
+    {
+      "check": "supplement complete table unchanged 5",
+      "passed": true
+    },
+    {
+      "check": "supplement complete table unchanged 6",
+      "passed": true
+    },
+    {
+      "check": "supplement complete table unchanged 7",
+      "passed": true
+    },
+    {
+      "check": "supplement complete table unchanged 8",
+      "passed": true
+    },
+    {
+      "check": "supplement complete table unchanged 9",
+      "passed": true
+    },
+    {
+      "check": "supplement complete table unchanged 10",
+      "passed": true
+    },
+    {
+      "check": "supplement complete table unchanged 11",
+      "passed": true
+    },
+    {
+      "check": "supplement complete table unchanged 12",
+      "passed": true
+    },
+    {
+      "check": "supplement complete table unchanged 13",
+      "passed": true
+    },
+    {
+      "check": "supplement complete table unchanged 14",
+      "passed": true
+    },
+    {
+      "check": "reference section identical",
+      "passed": true
+    },
+    {
+      "check": "result section order unchanged",
+      "passed": true
+    },
+    {
+      "check": "old version absent from article",
+      "passed": true
+    },
+    {
+      "check": "one integrated release identified",
+      "passed": true
+    },
+    {
+      "check": "SE methods and weak-information status retained",
+      "passed": true
+    },
+    {
+      "check": "coverage qualification retained",
+      "passed": true
+    },
+    {
+      "check": "R saved-SE discrepancy retained",
+      "passed": true
+    },
+    {
+      "check": "main/supplement assembly consistent",
+      "passed": true
+    },
+    {
+      "check": "29 Word tables",
+      "passed": true
+    },
+    {
+      "check": "Word table unchanged 0",
+      "passed": true
+    },
+    {
+      "check": "Word table unchanged 1",
+      "passed": true
+    },
+    {
+      "check": "Word table unchanged 2",
+      "passed": true
+    },
+    {
+      "check": "Word table unchanged 3",
+      "passed": true
+    },
+    {
+      "check": "Word table unchanged 4",
+      "passed": true
+    },
+    {
+      "check": "Word table unchanged 5",
+      "passed": true
+    },
+    {
+      "check": "Word table unchanged 6",
+      "passed": true
+    },
+    {
+      "check": "Word table unchanged 7",
+      "passed": true
+    },
+    {
+      "check": "Word table unchanged 8",
+      "passed": true
+    },
+    {
+      "check": "Word table unchanged 9",
+      "passed": true
+    },
+    {
+      "check": "Word table unchanged 10",
+      "passed": true
+    },
+    {
+      "check": "Word table unchanged 11",
+      "passed": true
+    },
+    {
+      "check": "Word table unchanged 12",
+      "passed": true
+    },
+    {
+      "check": "Word table unchanged 13",
+      "passed": true
+    },
+    {
+      "check": "Word table unchanged 14",
+      "passed": true
+    },
+    {
+      "check": "Word table unchanged 15",
+      "passed": true
+    },
+    {
+      "check": "Word table unchanged 16",
+      "passed": true
+    },
+    {
+      "check": "Word table unchanged 17",
+      "passed": true
+    },
+    {
+      "check": "Word table unchanged 18",
+      "passed": true
+    },
+    {
+      "check": "Word table unchanged 19",
+      "passed": true
+    },
+    {
+      "check": "Word table unchanged 20",
+      "passed": true
+    },
+    {
+      "check": "Word table unchanged 21",
+      "passed": true
+    },
+    {
+      "check": "Word table unchanged 22",
+      "passed": true
+    },
+    {
+      "check": "Word table unchanged 23",
+      "passed": true
+    },
+    {
+      "check": "Word table unchanged 24",
+      "passed": true
+    },
+    {
+      "check": "Word table unchanged 25",
+      "passed": true
+    },
+    {
+      "check": "Word table unchanged 26",
+      "passed": true
+    },
+    {
+      "check": "Word table unchanged 27",
+      "passed": true
+    },
+    {
+      "check": "Word table unchanged 28",
+      "passed": true
+    },
+    {
+      "check": "Word ZIP valid",
+      "passed": true
+    },
+    {
+      "check": "seven figures byte-identical",
+      "passed": true
+    },
+    {
+      "check": "50 equations unchanged",
+      "passed": true
+    },
+    {
+      "check": "release version agrees",
+      "passed": true
+    },
+    {
+      "check": "source manifest src/fast_lcmm/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "source manifest src/fast_lcmm/_beta_optimizer.py",
+      "passed": true
+    },
+    {
+      "check": "source manifest src/fast_lcmm/_check.py",
+      "passed": true
+    },
+    {
+      "check": "source manifest src/fast_lcmm/_core.py",
+      "passed": true
+    },
+    {
+      "check": "source manifest src/fast_lcmm/_data.py",
+      "passed": true
+    },
+    {
+      "check": "source manifest src/fast_lcmm/_fit.py",
+      "passed": true
+    },
+    {
+      "check": "source manifest src/fast_lcmm/_inference.py",
+      "passed": true
+    },
+    {
+      "check": "source manifest src/fast_lcmm/_lcmm.py",
+      "passed": true
+    },
+    {
+      "check": "source manifest src/fast_lcmm/_link.py",
+      "passed": true
+    },
+    {
+      "check": "source manifest src/fast_lcmm/_modes.py",
+      "passed": true
+    },
+    {
+      "check": "source manifest src/fast_lcmm/_multlcmm.py",
+      "passed": true
+    },
+    {
+      "check": "source manifest src/fast_lcmm/_postfit.py",
+      "passed": true
+    },
+    {
+      "check": "source manifest src/fast_lcmm/_result.py",
+      "passed": true
+    },
+    {
+      "check": "source manifest src/fast_lcmm/_selection.py",
+      "passed": true
+    },
+    {
+      "check": "source manifest src/fast_lcmm/_spec.py",
+      "passed": true
+    },
+    {
+      "check": "source manifest src/fast_lcmm/_spline.py",
+      "passed": true
+    },
+    {
+      "check": "source manifest src/fast_lcmm/_starts.py",
+      "passed": true
+    },
+    {
+      "check": "source manifest src/fast_lcmm/_state.py",
+      "passed": true
+    },
+    {
+      "check": "source manifest src/fast_lcmm/_stationarity.py",
+      "passed": true
+    },
+    {
+      "check": "source manifest src/fast_lcmm/api.py",
+      "passed": true
+    },
+    {
+      "check": "source manifest src/fast_lcmm/inference_mult.py",
+      "passed": true
+    },
+    {
+      "check": "source manifest src/fast_lcmm/links/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "source manifest src/fast_lcmm/models/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "source manifest src/fast_lcmm/postfit/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "all pages rendered and footers correct",
+      "passed": true
+    },
+    {
+      "check": "reviewed changed pages",
+      "passed": true
+    }
+  ],
+  "model_runs": 0,
+  "R_runs": 0,
+  "numerical_tables_unchanged": 29,
+  "figures_unchanged": 7,
+  "native_equations_unchanged": 50,
+  "release_version": "1.2.0"
+}

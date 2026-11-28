@@ -100,6 +100,6 @@ Layered conclusion: `model_parity=same_model_family`, `classification_parity=cla
 
 `mult_linear_thresholds` is a multivariate common latent process model with a thresholds link. Because R `multlcmm` thresholds reference runs are integration-heavy, this case is reported as bounded/supplementary validation. Additional evidence should start from bounded configurations such as `n=20, rep=5, maxiter=50, r_thresholds_nmc=100` before scaling up.
 
-## Multivariate uncertainty in the development checkout
+## Multivariate parameter uncertainty
 
 `fast_lcmm.inference_mult.infer` provides full observed-information covariance and model-based SE for shared random intercepts, K >= 1, M >= 2, with linear, beta and I-spline links. Ordinal and random-slope SE are unsupported. The implementation matrix above is not a claim that every option has independent cross-software validation. See [validation and numerical status](../multivariate_inference.md).

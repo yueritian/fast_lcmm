@@ -1,0 +1,33 @@
+{
+  "job": "thread_prepare",
+  "command": [
+    "C:\\Users\\32541\\.conda\\envs\\bio_kiss\\python.exe",
+    "-X",
+    "utf8",
+    "C:\\chenph\\python\\fast_lcmm\\replication\\run_thread_baseline.py",
+    "--prepare",
+    "--baseline",
+    "C:\\chenph\\python\\fast_lcmm\\replication_results\\current_release_device_paired_20261122",
+    "--out",
+    "C:\\chenph\\python\\fast_lcmm\\replication_results\\release_1_2_0_20261128\\thread_prepare"
+  ],
+  "cwd": "C:\\chenph\\python\\fast_lcmm\\paper\\replication\\fastlcmm_current_20261013_233732",
+  "started": "2026-11-28T15:07:57+08:00",
+  "state": "completed",
+  "r_enabled": false,
+  "timeout_sec": 120.0,
+  "max_rss_gib": 1.4,
+  "resource_sample_seconds": 2,
+  "supervisor_sha256": "60696e8525cecad8bd761ce0af00a4dc97202638bae198198cf923fe39bad3fa",
+  "atomic_io_sha256": "8cc427bf6855b85db021e68421b0e2ebdfd29c106c01761dcc0e9fcd45734fbd",
+  "stdout": "C:\\chenph\\python\\fast_lcmm\\replication_results\\release_1_2_0_20261128\\jobs\\thread_prepare\\stdout.log",
+  "stderr": "C:\\chenph\\python\\fast_lcmm\\replication_results\\release_1_2_0_20261128\\jobs\\thread_prepare\\stderr.log",
+  "pid": 38900,
+  "monitoring": true,
+  "elapsed_sec": 2.019,
+  "peak_rss_bytes": 6914048,
+  "exit_code": 0,
+  "stop_reason": null,
+  "finished": "2026-11-28T15:07:59+08:00",
+  "resource_samples": 1
+}

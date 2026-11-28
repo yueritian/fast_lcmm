@@ -5,6 +5,7 @@ from common import ARCHIVE, HIST
 ROOT=Path(__file__).resolve().parents[1]
 from atomic_io import atomic_json
 from common import sha,job,load
+from release_source import verify_source
 
 CONFIGS={
  "fast_cpu1":dict(software="FastLCMM",device="cpu",threads=1,min_available_GiB=2.75),
@@ -74,13 +75,14 @@ def prepare(out,rscript,public_root=None,sicdb_input=None,sicdb_reference=None):
                 HIST/f"public_synthetic/n500_{name}/{name}_r_postprob.csv"),
             restricted=name=="sicdb_core2")
         if not Path(cases[name]["reference_postprob"]).is_file():raise FileNotFoundError(cases[name]["reference_postprob"])
-    engine=load(ROOT/"replication/CURRENT_RELEASE_SOURCE.json")["engine_sha256"]
-    for p,h in engine.items():
-        if sha(ROOT/p)!=h:raise RuntimeError("Current engine hash mismatch")
+    release=verify_source(ROOT)
+    engine=release['engine_sha256']
     helpers=[Path(__file__),ROOT/"replication/current_timing_worker.py",ROOT/"replication/current_timing_reference.R",
-             ROOT/"replication/logged_job.py",ROOT/"replication/atomic_io.py"]
+             ROOT/"replication/logged_job.py",ROOT/"replication/atomic_io.py",
+             ROOT/"replication/common.py",ROOT/"replication/release_source.py"]
     tasks=matrix(cases)
-    protocol=dict(date="2026-11-25",version="1.1.1.dev1",cases=cases,configs=CONFIGS,tasks=tasks,
+    from datetime import date
+    protocol=dict(date=date.today().isoformat(),version=release['version'],cases=cases,configs=CONFIGS,tasks=tasks,
         engine_sha256=engine,helper_sha256={str(x):sha(x) for x in helpers},rscript=str(rscript),
         seeds="Same declared case-specific seed repeated to measure timing variation; R and Fast RNGs are not asserted identical.",
         budgets=dict(Fast_K1=dict(rep=1,maxiter=100),Fast_K2=dict(maxiter=10),

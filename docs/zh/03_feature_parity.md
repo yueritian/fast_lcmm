@@ -102,6 +102,6 @@
 
 
 
-## 开发快照的多指标参数不确定性
+## 多指标参数不确定性
 
 `fast_lcmm.inference_mult.infer` 对共同随机截距、K≥1、M≥2、linear/beta/I-spline连续链接提供完整观测信息协方差及模型型SE。有序及随机斜率SE尚未支持。上表描述实现能力，不表示全部选项均已完成独立跨软件验证。见[验证范围与数值状态](09_multivariate_inference.md)。

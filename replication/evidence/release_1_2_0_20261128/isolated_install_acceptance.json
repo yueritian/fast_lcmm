@@ -1,0 +1,12 @@
+{
+  "version": "1.2.0",
+  "tag": "v1.2.0",
+  "release_manifest_sha256": "0dcd68ea820c098b7ef653d013c745ffeac6ba20c519d1e38c45360e66980887",
+  "wheel_sha256": "dae5fe33dc69ba2fad78498702ec923b3bb70f4d189c4076c8a37efab77c5f83",
+  "exit_code": 0,
+  "model_fits": 0,
+  "R_runs": 0,
+  "random_seed": "No sampling or optimizer calls",
+  "elapsed_sec": 8.223952899919823,
+  "python": "3.11.14 | packaged by conda-forge | (main, Jan 26 2026, 23:39:55) [MSC v.1944 64 bit (AMD64)]"
+}

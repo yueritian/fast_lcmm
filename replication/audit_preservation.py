@@ -2,6 +2,7 @@
 from pathlib import Path
 import argparse,time
 from common import ROOT,ARCHIVE,load,sha,write,finish,fresh_out
+from release_source import manifest_path,verify_source,verify_fitting_reference
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -10,9 +11,11 @@ def main():
     started=time.perf_counter()
     out=fresh_out(a.out,'preservation_audit')
     historical_manifest=ARCHIVE/'CURRENT_SOURCE_MANIFEST.json'
-    release_manifest=ROOT/'replication/CURRENT_RELEASE_SOURCE.json'
+    release_manifest=manifest_path(ROOT)
     selected_manifest=release_manifest if release_manifest.exists() else historical_manifest
-    expected=load(selected_manifest)['engine_sha256']
+    release=verify_source(ROOT)
+    expected=release['engine_sha256']
+    fitting_compatibility=verify_fitting_reference(load(ROOT/'replication/CURRENT_RELEASE_SOURCE.json')['engine_sha256'],ROOT)
     model={name:dict(expected=h,actual=sha(ROOT/name),pass_=sha(ROOT/name)==h)
            for name,h in expected.items()}
     csv=[]
@@ -23,9 +26,10 @@ def main():
             csv.append(dict(path=name,expected=record['sha256'],actual=sha(path),pass_=sha(path)==record['sha256']))
     historical={name:dict(expected=h,actual=sha(ARCHIVE/name),pass_=sha(ARCHIVE/name)==h)
         for name,h in load(historical_manifest)['engine_sha256'].items()}
-    passed=(len(model)==20 and all(r['pass_'] for r in model.values()) and
+    passed=(len(model)==len(expected) and all(r['pass_'] for r in model.values()) and
         all(r['pass_'] for r in historical.values()) and len(csv)==13 and all(r['pass_'] for r in csv))
     write(out/'PRESERVATION.json',dict(pass_=passed,model_modules=model,
+        fitting_reference_compatibility=fitting_compatibility,
         current_release_manifest=str(selected_manifest),historical_model_modules=historical,
         original_numeric_csv=csv))
     finish(out,started,all_pass=passed,model_modules=len(model),original_numeric_csv=len(csv),

@@ -7,7 +7,7 @@ This page explains how to install, check, and run `fast_lcmm` from a fresh check
 ```powershell
 git clone https://github.com/yueritian/fast_lcmm.git
 cd fast_lcmm
-git checkout main
+git checkout v1.2.0
 ```
 
 ## 2. Install the Python Environment

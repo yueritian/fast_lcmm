@@ -2,19 +2,17 @@
 
 # FastLCMM
 
-**Development checkout with multivariate standard errors.**
-The fitted-model paper baseline remains
-[v1.1.1.dev1](https://github.com/yueritian/fast_lcmm/tree/v1.1.1.dev1).
-FastLCMM implements latent class mixed models and latent process mixed models in
-Python/PyTorch. It combines analytic Gaussian random-effect marginalization,
-exact aggregation for common-random-intercept models, automatic differentiation
-and multi-start search on CPU or a compatible CUDA device.
+**FastLCMM 1.2.0** provides latent class mixed models and latent process mixed
+models in Python/PyTorch. It combines analytic Gaussian random-effect
+marginalization, exact aggregation for shared random intercepts, automatic
+differentiation and multi-start search on CPU or CUDA. The same distribution
+includes posterior classification, model comparison, observed-information
+standard errors, covariance matrices and intervals.
 
-The fitting modules retain that baseline; the development checkout adds
-post-fit inference without changing likelihoods or search. The package version
-remains `1.1.1.dev1` pending a separate release: record the Git commit when using
-the new module. See [release notes](RELEASE.md), [citation](CITATION.cff) and the
-[replication guide](replication/README.md).
+Use the fixed [v1.2.0 tag](https://github.com/yueritian/fast_lcmm/tree/v1.2.0).
+[Release notes](RELEASE.md), [source checksums](replication/RELEASE_SOURCE.json),
+[citation](CITATION.cff) and [replication instructions](replication/README.md)
+refer to this version.
 
 ## Installation
 
@@ -24,7 +22,7 @@ does not require R or CUDA. Install a suitable PyTorch build first, then:
 ```text
 git clone https://github.com/yueritian/fast_lcmm.git
 cd fast_lcmm
-git checkout main
+git checkout v1.2.0
 python -m pip install -e ".[dev,validation]"
 python -m pip install -r replication/requirements-replication.txt
 ```
@@ -62,7 +60,7 @@ log-likelihood, BIC, posterior classification and per-start diagnostics. The
 
 ## Multivariate parameter uncertainty
 
-The development module supports observed-information standard errors for
+FastLCMM supports observed-information standard errors for
 continuous multivariate models with a shared random intercept and linear,
 beta or I-spline links. Use the fitted object and its original input:
 
@@ -169,11 +167,14 @@ Archived engines are selected explicitly.
 
 ## Citation and license
 
-[CITATION.cff](CITATION.cff) identifies the tagged fitting baseline
-[v1.1.1.dev1](https://github.com/yueritian/fast_lcmm/tree/v1.1.1.dev1).
-For this subsequent development checkout, additionally record the Git commit
-and [source manifest](replication/DEVELOPMENT_SOURCE.json). Add the manuscript
-citation when published. The baseline tag is retained unchanged.
+Check the installed version, source and SE/API contracts with
+`python replication/validate_release.py --out replication_results/release_checks`.
+
+[CITATION.cff](CITATION.cff) identifies
+[FastLCMM 1.2.0](https://github.com/yueritian/fast_lcmm/tree/v1.2.0), including
+fitting and multivariate inference. The tag and
+[source manifest](replication/RELEASE_SOURCE.json) identify the complete source.
+Add the manuscript citation when published.
 
 FastLCMM uses [Apache License 2.0](LICENSE), compatible with GPLv3. R `lcmm` is a
 separately installed reference implementation, not a Python runtime requirement.

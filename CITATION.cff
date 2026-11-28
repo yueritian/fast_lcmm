@@ -1,14 +1,14 @@
 cff-version: 1.2.0
 message: "If you use fast_lcmm, please cite the software repository and the accompanying manuscript when available."
 title: "FastLCMM: GPU-Accelerated Latent Class Mixed Models in Python"
-version: "1.1.1.dev1"
-url: "https://github.com/yueritian/fast_lcmm/tree/v1.1.1.dev1"
+version: "1.2.0"
+url: "https://github.com/yueritian/fast_lcmm/tree/v1.2.0"
 repository-code: "https://github.com/yueritian/fast_lcmm"
 license: "Apache-2.0"
 authors:
   - family-names: "chen"
     given-names: "ph"
-date-released: 2026-11-23
+date-released: 2026-11-28
 keywords:
   - latent class mixed models
   - longitudinal data

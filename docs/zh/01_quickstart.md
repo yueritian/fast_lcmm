@@ -7,7 +7,7 @@
 ```powershell
 git clone https://github.com/yueritian/fast_lcmm.git
 cd fast_lcmm
-git checkout main
+git checkout v1.2.0
 ```
 
 ## 2. 安装 Python 环境

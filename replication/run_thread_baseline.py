@@ -3,6 +3,7 @@ from pathlib import Path
 import argparse,csv,json,os,shutil,sys
 from common import ROOT,HERE,ARCHIVE,load,sha,write,job
 from run_current_timing import ari,labels
+from release_source import verify_source,verify_fitting_reference
 
 def prepare(out,baseline,input_path=None):
     original=load(baseline/'MANIFEST.json');context=load(baseline/'cpu/CONTEXT.json')
@@ -10,8 +11,8 @@ def prepare(out,baseline,input_path=None):
     engine={p.relative_to(ROOT).as_posix():sha(p) for p in (ROOT/'src/fast_lcmm').glob('*.py')}
     # Verify every declared baseline module. Additive post-fit modules do not
     # alter the saved starts or the original fitting implementation.
-    if any(engine.get(name)!=digest for name,digest in context['engine_sha256'].items()):
-        raise RuntimeError('Original fitting engine differs')
+    release=verify_source(ROOT)
+    compatibility=verify_fitting_reference(context['engine_sha256'],ROOT)
     selected=Path(input_path) if input_path is not None else Path(original['input'])
     if not selected.is_file():
         selected=baseline/'input.csv'
@@ -33,8 +34,10 @@ def prepare(out,baseline,input_path=None):
         for config in order[offset:]+order[:offset]:tasks.append(dict(id=f'r{rep}_{config}',repeat=rep,config=config))
     verifier=ARCHIVE/'validation/paper1/verify_search_portfolio_case.py'
     helpers=[Path(__file__),HERE/'thread_baseline_worker.py',HERE/'common.py',HERE/'logged_job.py',HERE/'atomic_io.py',
-             HERE/'run_current_timing.py',verifier,verifier.with_name('independent_information.py'),verifier.with_name('run_logged_job.py')]
-    protocol=dict(date='2026-11-24',engine_version='1.1.1.dev1',baseline=str(baseline),
+             HERE/'run_current_timing.py',HERE/'release_source.py',verifier,verifier.with_name('independent_information.py'),verifier.with_name('run_logged_job.py')]
+    from datetime import date
+    protocol=dict(date=date.today().isoformat(),engine_version=release['version'],baseline=str(baseline),
+        fitting_reference_compatibility=compatibility,
         manifest=str(out/'MANIFEST.json'),input_sha256=manifest['input_sha256'],
         K1=str(shared/'K1.pt'),K1_sha256=sha(shared/'K1.pt'),starts=str(shared/'starts'),
         start_sha256={str(i):sha(shared/'starts'/f'initial_{i}.pt') for i in range(1,6)},

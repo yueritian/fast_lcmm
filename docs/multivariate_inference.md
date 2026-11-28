@@ -1,6 +1,6 @@
 # Multivariate model-based standard errors
 
-The development module `fast_lcmm.inference_mult` computes observed-information
+FastLCMM 1.2.0 includes `fast_lcmm.inference_mult`, which computes observed-information
 standard errors after fitting. It uses the saved model parameters and the same
 input data, without rerunning the optimizer. The existing fitting entry points
 and their default runtime are unchanged.
@@ -117,14 +117,12 @@ not the fitted model or the inference likelihood.
 a fixed exported endpoint. It intercepts the local optimization callback before
 optimization, without changing the installed R namespace. This is distinct from
 comparing the covariance returned in an older fitted R object. Both forms of
-comparison are retained in the development evidence.
+comparison are retained in the validation evidence.
 
 The beta link differentiates a numerically truncated continued fraction. The
 finite-difference and lcmm-kernel checks validate the recorded representative
 endpoints, not every possible extreme shape parameter configuration.
 
-This addition has not been released as a new package version. The original
-1.1.1.dev1 fitting modules remain unchanged. The Chinese manuscript snapshot of
-2026-11-25 includes the inference methods, worked-example SE and validation
-results. Final distribution/version integration and the complete submission
-replication package still require a separate release check.
+Install the `v1.2.0` source or wheel for fitting and inference together.
+The complete source is identified by
+[RELEASE_SOURCE.json](../replication/RELEASE_SOURCE.json).

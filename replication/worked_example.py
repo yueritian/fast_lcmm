@@ -63,19 +63,14 @@ def write(path, value):
 
 def load_checked_states(folder, data):
     import torch
-    release = json.loads((ROOT / "replication/CURRENT_RELEASE_SOURCE.json").read_text())
-    expected = {Path(name).name: digest for name, digest in release["engine_sha256"].items()}
-    for relative, digest in release["engine_sha256"].items():
-        if sha(ROOT / relative) != digest:
-            raise ValueError("Current source differs from the declared release: " + relative)
+    from release_source import verify_fitting_reference
     models, provenance = [], []
     for name in ("beta_control_K1", "beta_control_mode_K2", "beta_control_mode_K3"):
         case = folder / name
         context = json.loads((case / "CONTEXT.json").read_text())
         record = json.loads((case / "RESULT.json").read_text())
         got = {Path(p).name: h for p, h in context["engine_sha256"].items()}
-        if got != expected:
-            raise ValueError("Saved fit source differs: " + name)
+        verify_fitting_reference(got,ROOT)
         state = case / "fitted_result.pt"
         if sha(state) != record["result_sha256"]:
             raise ValueError("Saved fit checksum differs: " + name)

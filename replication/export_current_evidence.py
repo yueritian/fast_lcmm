@@ -8,6 +8,7 @@ import csv
 import time
 from pathlib import Path
 from common import ROOT, HERE, load, sha, write, finish
+from release_source import verify_source
 
 
 def export_grid(run, progress_name, output, label, expected_count):
@@ -17,7 +18,7 @@ def export_grid(run, progress_name, output, label, expected_count):
     entries = load(run / progress_name)
     if len(entries) != expected_count:
         raise ValueError(f'Unexpected case count in {run}')
-    engine = load(HERE / 'CURRENT_RELEASE_SOURCE.json')['engine_sha256']
+    engine = verify_source(ROOT)['engine_sha256']
     historical = None
     if progress_name == 'PROGRESS.json':
         with (HERE/'evidence/PUBLIC_SCALE_INDEPENDENT_20261023.csv').open(encoding='utf-8') as stream:

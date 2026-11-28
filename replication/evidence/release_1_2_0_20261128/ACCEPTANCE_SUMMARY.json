@@ -1,0 +1,38 @@
+{
+  "version": "1.2.0",
+  "tag": "v1.2.0",
+  "date": "2026-11-28",
+  "model_fits": 0,
+  "R_runs": 0,
+  "independent_device_SE_acceptance": false,
+  "source": {
+    "tests": 77,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "isolated_install": {
+    "tests": 77,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "preservation": {
+    "elapsed_sec": 2.017,
+    "peak_rss_bytes": 8044544,
+    "exit_code": 0
+  },
+  "public_prepare": {
+    "elapsed_sec": 4.03,
+    "peak_rss_bytes": 104177664,
+    "exit_code": 0
+  },
+  "thread_prepare": {
+    "elapsed_sec": 2.019,
+    "peak_rss_bytes": 6914048,
+    "exit_code": 0
+  },
+  "source_identity": "19 original top-level modules unchanged; __init__.py differs only in version assignment; inference_mult.py unchanged.",
+  "wheel_sha256": "dae5fe33dc69ba2fad78498702ec923b3bb70f4d189c4076c8a37efab77c5f83",
+  "initial_preflight_correction": "Wheel metadata uses platform line endings; the preflight now parses the standard metadata header instead of matching a newline literal. No numerical code change."
+}

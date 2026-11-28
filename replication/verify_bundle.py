@@ -11,6 +11,7 @@ from pathlib import Path, PurePosixPath
 import sys
 import time
 import zipfile
+from email.parser import BytesParser
 
 
 def digest(data):
@@ -48,11 +49,21 @@ def verify(bundle, extract_to=None):
                 with zipfile.ZipFile(io.BytesIO(data)) as docx:
                     if docx.testzip() is not None:
                         raise ValueError('DOCX CRC failure: '+row['path'])
-        release=json.loads(archive.read('replication/CURRENT_RELEASE_SOURCE.json'))
+        source_manifest=('replication/RELEASE_SOURCE.json' if 'replication/RELEASE_SOURCE.json' in names
+                         else 'replication/CURRENT_RELEASE_SOURCE.json')
+        release=json.loads(archive.read(source_manifest))
+        if 'wheel_sha256' in release and digest(archive.read(release['wheel']))!=release['wheel_sha256']:
+            raise ValueError('Wheel checksum differs from the release manifest')
         with zipfile.ZipFile(io.BytesIO(archive.read(release['wheel']))) as wheel:
+            metadata=next(n for n in wheel.namelist() if n.endswith('.dist-info/METADATA'))
+            if BytesParser().parsebytes(wheel.read(metadata))['Version']!=release['version']:
+                raise ValueError('Wheel metadata version differs from the release')
             for name,expected in release['engine_sha256'].items():
                 if digest(archive.read(name))!=expected or digest(wheel.read(name.removeprefix('src/')))!=expected:
                     raise ValueError('Model source/wheel mismatch: '+name)
+            for name,expected in release.get('source_sha256',{}).items():
+                if digest(archive.read(name))!=expected or digest(wheel.read(name.removeprefix('src/')))!=expected:
+                    raise ValueError('Release source checksum mismatch: '+name)
         if extract_to is not None:
             extract_to=Path(extract_to).resolve()
             if extract_to.exists():

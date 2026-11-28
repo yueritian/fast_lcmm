@@ -1,6 +1,6 @@
 # FastLCMM Documentation
 
-This documentation describes the development checkout after `v1.1.1.dev1`. Fitting retains the validated baseline; multivariate observed-information inference is an additive module. Record the Git commit for this checkout; the baseline tag is unchanged.
+This documentation describes FastLCMM 1.2.0, including model fitting, classification and multivariate observed-information inference. Install the fixed `v1.2.0` tag; source checksums are in `replication/RELEASE_SOURCE.json`.
 
 Suggested reading order:
 

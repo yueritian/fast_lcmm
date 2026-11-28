@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0 — 2026-11-28
+
+- Publish one version for LCMM fitting, classification, model comparison and multivariate observed-information inference.
+- Include weak-information access protection, spline row qualifications, examples, documentation and replication tools.
+- Pin installation and citation to v1.2.0; verify the complete source and wheel with RELEASE_SOURCE.json.
+- Keep recorded experiments and historical source manifests intact. The version assignment changes; numerical fitting and SE calculations do not.
+
+
 ## Development inference semantics — 2026-11-28
 
 - Distinguish numerically computed weak information with `ok_weak_information`;

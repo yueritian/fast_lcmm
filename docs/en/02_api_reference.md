@@ -1,8 +1,8 @@
 # 02 API Reference
 
-The current development checkout adds `fast_lcmm.inference_mult.infer` for continuous multivariate shared-random-intercept models. It returns full covariance, SE, transformed intervals and warnings without refitting. See the [inference API and scope](../multivariate_inference.md). The dated baseline notes below describe the unchanged fitting APIs.
+FastLCMM 1.2.0 provides `fast_lcmm.inference_mult.infer` for continuous multivariate shared-random-intercept models. It returns full covariance, SE, transformed intervals and numerical qualifications. See the [inference API and scope](../multivariate_inference.md).
 
-> **1.1.1.dev1 paper baseline (2026-11-23).** See the [release record](../../RELEASE.md) for validated profiles. Single-outcome
+> **FastLCMM 1.2.0.** See the [release record](../../RELEASE.md) for validated profiles. Single-outcome
 > `hlme` and `lcmm` accept `dtype="auto"` (float64), `"float64"` or `"float32"`.
 > Bootstrap preserves the fitted precision. Fixed formulas
 > support an intercept and contiguous raw powers of one time variable, up to
@@ -175,7 +175,7 @@ Notes:
 - `multlcmm_likelihood_diagnostic()` evaluates fixed parameters without optimization. It defaults to `float64`, accepts an explicit `dtype`, and reports its actual precision so single-precision rounding is not mistaken for likelihood disagreement.
 - The retained N=50 `linear+beta` R reference has `conv=2` and is not counted as a converged endpoint comparison. The current FastLCMM nonlinear profile completes its 12 declared protocols; post-fit inference additionally agrees with independent differentiation of the actual lcmm likelihood at fixed parameter points. Saved-R covariance and same-point curvature comparisons are reported separately in the inference evidence.
 
-## Result selection and failure diagnostics (development change, 2026-10-08)
+## Result selection and failure diagnostics
 
 All four fitting entry points expose `selection_policy="converged"`, `class_support_policy="warn"`, and `min_class_prop=0.01`. The default prefers the highest-likelihood verified converged candidate. If none converges, a numerically valid fallback is returned with `conv=2` and a warning. Explicit `selection_policy="highest_loglik"` permits a higher-likelihood unfinished candidate without hiding its convergence status.
 
