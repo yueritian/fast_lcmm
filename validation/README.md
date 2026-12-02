@@ -1,6 +1,6 @@
 # Validation
 
-For the FastLCMM 1.2.0 paper protocols and tested environment, start with the [replication guide](../replication/README.md). The additional suites below retain their own inputs and settings.
+For the FastLCMM 1.2.1 paper protocols and tested environment, start with the [replication guide](../replication/README.md). The additional suites below retain their own inputs and settings.
 
 
 This directory contains reproducible R-vs-FastLCMM validation programs. R

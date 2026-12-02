@@ -30,7 +30,7 @@ from ._postfit import (
 from ._data import load_data_hlme, load_paquid, simulate_lcmm
 from ._check import are_you_ok
 
-__version__ = "1.2.0"
+__version__ = "1.2.1"
 
 __all__ = [
     "FitWarning",

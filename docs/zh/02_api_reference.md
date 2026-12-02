@@ -1,8 +1,8 @@
 # 02 API 说明
 
-FastLCMM 1.2.0通过`fast_lcmm.inference_mult.infer`计算连续多指标共同随机截距模型的完整协方差、SE、变换区间及数值状态。见[接口与适用范围](09_multivariate_inference.md)。
+FastLCMM 1.2.1通过`fast_lcmm.inference_mult.infer`计算连续多指标共同随机截距模型的完整协方差、SE、变换区间及数值状态。见[接口与适用范围](09_multivariate_inference.md)。
 
-> **FastLCMM 1.2.0。** 已完成的验证范围见[发布记录](../../RELEASE.md)。单指标 hlme/lcmm 支持
+> **FastLCMM 1.2.1。** 已完成的验证范围见[发布记录](../../RELEASE.md)。单指标 hlme/lcmm 支持
 > `dtype="auto"`（float64）、`"float64"` 或 `"float32"`，bootstrap 保持
 > 拟合精度。fixed 支持截距与一个时间
 > 变量的连续原始幂，最高五次，如 `Time + I(Time^2)` 或

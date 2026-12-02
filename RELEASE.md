@@ -1,7 +1,7 @@
-# FastLCMM 1.2.0
+# FastLCMM 1.2.1
 
-Released 2026-11-28. Fixed source:
-[v1.2.0](https://github.com/yueritian/fast_lcmm/tree/v1.2.0).
+Released 2026-12-02. Fixed source:
+[v1.2.1](https://github.com/yueritian/fast_lcmm/tree/v1.2.1).
 
 ## Included
 
@@ -16,8 +16,8 @@ Released 2026-11-28. Fixed source:
 
 ## Install and verify
 
-Check out `v1.2.0`, or install
-`replication/wheels/fast_lcmm-1.2.0-py3-none-any.whl`.
+Check out `v1.2.1`, or install
+`replication/wheels/fast_lcmm-1.2.1-py3-none-any.whl`.
 Fitting and inference are included in the same package. Python 3.11 is the
 tested replication interpreter; CPU execution needs no R or CUDA.
 

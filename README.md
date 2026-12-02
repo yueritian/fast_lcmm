@@ -8,18 +8,18 @@ classification, model comparison, and observed-information standard errors
 for continuous multivariate models.
 
 [English documentation](docs/en/README.md) · [中文文档](docs/zh/README.md) ·
-[Replication](replication/README.md) · [Release 1.2.0](RELEASE.md)
+[Replication](replication/README.md) · [Release 1.2.1](RELEASE.md)
 
 ## Installation
 
-The paper uses the fixed [v1.2.0 source](https://github.com/yueritian/fast_lcmm/tree/v1.2.0).
+The paper uses the fixed [v1.2.1 source](https://github.com/yueritian/fast_lcmm/tree/v1.2.1).
 Use Python 3.11 for the tested replication environment. Install a suitable
 CPU or CUDA PyTorch build, then:
 
 ```text
 git clone https://github.com/yueritian/fast_lcmm.git
 cd fast_lcmm
-git checkout v1.2.0
+git checkout v1.2.1
 python -m pip install ".[dev,validation]"
 ```
 
@@ -117,7 +117,7 @@ Clinical records and clinical fitted objects are not distributed.
 
 ## Citation and license
 
-[CITATION.cff](CITATION.cff) identifies FastLCMM 1.2.0, including fitting and
+[CITATION.cff](CITATION.cff) identifies FastLCMM 1.2.1, including fitting and
 multivariate inference. Use the fixed tag and source manifest when citing
 the software.
 

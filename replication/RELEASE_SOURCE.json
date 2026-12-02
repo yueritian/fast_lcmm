@@ -1,11 +1,11 @@
 {
   "schema": 2,
-  "version": "1.2.0",
-  "tag": "v1.2.0",
-  "date": "2026-11-28",
+  "version": "1.2.1",
+  "tag": "v1.2.1",
+  "date": "2026-12-02",
   "scope": "Fitting, classification, model comparison and multivariate observed-information inference in one distribution.",
   "engine_sha256": {
-    "src/fast_lcmm/__init__.py": "7b5b8eb111520a6e43377cab70110dcff2cbdf04037a809a73f3edd8b2cec339",
+    "src/fast_lcmm/__init__.py": "0a88d4171c8739371b3ffb6c19698b55ce189b880f655790abe0dec52254251a",
     "src/fast_lcmm/_beta_optimizer.py": "1e7814391f57ed9763f0dd876d9a4d0da620b61e97d9a2a0e6c9a84dc6fc61bb",
     "src/fast_lcmm/_check.py": "920215ac8e8e61cbb146b12ef61d37bd340e3281f329c1fd53c61bfe0c1a1af8",
     "src/fast_lcmm/_core.py": "e15120ea2d86e1d35c677d56d70a3b0647ec3fa7e8d4969116e101fbe99e5837",
@@ -25,10 +25,10 @@
     "src/fast_lcmm/_state.py": "5d89978a12a95a09839eaa3492201de4510bb6ddb2791a306f299325bec53d82",
     "src/fast_lcmm/_stationarity.py": "5463d6ce4043e151e827235abafe086f67ed11c53e3e8bfd7ea9bbedd2f951a2",
     "src/fast_lcmm/api.py": "3af21511d8f7cbfa6e6abbec8c6fc7c1b2153109c0e66e4bd59b3095e2e9b82e",
-    "src/fast_lcmm/inference_mult.py": "7b9a5cc4349b0c024a155b84fad23dc133a8a857f78359fc13c46eef73d58735"
+    "src/fast_lcmm/inference_mult.py": "250798773913d6a7340a313177030d64b9f0fbef54765d4cdc12c6b2f1cee0cf"
   },
   "source_sha256": {
-    "src/fast_lcmm/__init__.py": "7b5b8eb111520a6e43377cab70110dcff2cbdf04037a809a73f3edd8b2cec339",
+    "src/fast_lcmm/__init__.py": "0a88d4171c8739371b3ffb6c19698b55ce189b880f655790abe0dec52254251a",
     "src/fast_lcmm/_beta_optimizer.py": "1e7814391f57ed9763f0dd876d9a4d0da620b61e97d9a2a0e6c9a84dc6fc61bb",
     "src/fast_lcmm/_check.py": "920215ac8e8e61cbb146b12ef61d37bd340e3281f329c1fd53c61bfe0c1a1af8",
     "src/fast_lcmm/_core.py": "e15120ea2d86e1d35c677d56d70a3b0647ec3fa7e8d4969116e101fbe99e5837",
@@ -48,12 +48,12 @@
     "src/fast_lcmm/_state.py": "5d89978a12a95a09839eaa3492201de4510bb6ddb2791a306f299325bec53d82",
     "src/fast_lcmm/_stationarity.py": "5463d6ce4043e151e827235abafe086f67ed11c53e3e8bfd7ea9bbedd2f951a2",
     "src/fast_lcmm/api.py": "3af21511d8f7cbfa6e6abbec8c6fc7c1b2153109c0e66e4bd59b3095e2e9b82e",
-    "src/fast_lcmm/inference_mult.py": "7b9a5cc4349b0c024a155b84fad23dc133a8a857f78359fc13c46eef73d58735",
+    "src/fast_lcmm/inference_mult.py": "250798773913d6a7340a313177030d64b9f0fbef54765d4cdc12c6b2f1cee0cf",
     "src/fast_lcmm/links/__init__.py": "3bf956b6664c0d4833ae016c41acbfebf54529bb6078fdca4a8cd798761e7c7e",
     "src/fast_lcmm/models/__init__.py": "052b8866cc1b15cf6dc2715121c0c574d9aeb61ac9a7bc39e8a573eac384e775",
     "src/fast_lcmm/postfit/__init__.py": "5126859177fe9fff91e7b0934287a5c703c6d26b1af5f0c13e484d1383f3251b"
   },
-  "wheel": "replication/wheels/fast_lcmm-1.2.0-py3-none-any.whl",
+  "wheel": "replication/wheels/fast_lcmm-1.2.1-py3-none-any.whl",
   "version_metadata_compatibility": {
     "path": "src/fast_lcmm/__init__.py",
     "reference_version": "1.1.1.dev1",
@@ -61,5 +61,5 @@
     "change": "Only the __version__ assignment differs; all numerical fitting modules retain their recorded hashes."
   },
   "restricted_records_included": false,
-  "wheel_sha256": "dae5fe33dc69ba2fad78498702ec923b3bb70f4d189c4076c8a37efab77c5f83"
+  "wheel_sha256": "719884d7dcbc06c7de2e748be627eaf16520c9f2d2d6e0a159164ac8b969847d"
 }

@@ -71,7 +71,8 @@ def main():
     fitting._fit_one=forbidden;torch.optim.LBFGS.step=forbidden;torch.optim.Adam.step=forbidden
     write(out/'IMPORTED_SOURCE.json',dict(version=fast_lcmm.__version__,package=str(fast_lcmm.__file__),
          inference=str(inference_mult.__file__),torch=torch.__version__,python=sys.version))
-    tests=['tests/test_inference_mult.py','tests/test_public_api.py','tests/test_release_source.py',
+    tests=['tests/test_acceptance_intervals.py','tests/test_information_solver_regression.py',
+           'tests/test_inference_mult.py','tests/test_public_api.py','tests/test_release_source.py',
            'tests/test_job_logger.py','tests/test_replication_atomic_io.py','tests/test_replication_resource_resume.py']
     raise SystemExit(pytest.main([*tests,'-q','--junitxml='+str(out/'tests.xml')]))
 

@@ -16,6 +16,7 @@ from typing import Callable
 import numpy as np
 import pandas as pd
 from scipy.stats import norm
+from scipy.linalg import solve as _symmetric_solve
 import torch
 
 from ._state import restore_model
@@ -201,6 +202,7 @@ def _covariance(information):
     scale = np.ones_like(diagonal)
     np.divide(1., np.sqrt(diagonal), out=scale, where=diagonal > 0)
     normalized = scale[:, None]*h*scale[None, :]
+    normalized = (normalized+normalized.T)/2
     eigen = np.linalg.eigvalsh(normalized)
     threshold = max(1e-10, float(eigen[-1])*1e-12)
     diagnostic = dict(normalized_min_eigenvalue=float(eigen[0]),
@@ -209,15 +211,21 @@ def _covariance(information):
     if eigen[0] <= 0: return "not_positive_definite", None, diagnostic
     diagnostic['normalized_condition_number'] = float(eigen[-1]/eigen[0])
     if eigen[0] <= threshold: return "ill_conditioned", None, diagnostic
-    inverse = np.linalg.solve(normalized, np.eye(len(h)))
-    residual = np.linalg.norm(normalized@inverse-np.eye(len(h)), ord=np.inf)
-    diagnostic['normalized_solve_residual'] = float(residual)
-    if not np.isfinite(residual) or residual > 1e-6:
-        return "ill_conditioned", None, diagnostic
+    inverse = _symmetric_solve(normalized, np.eye(len(h)), assume_a='sym',
+                               check_finite=False)
+    inverse = (inverse+inverse.T)/2
     covariance = scale[:, None]*inverse*scale[None, :]
     covariance = (covariance+covariance.T)/2
     if not np.isfinite(covariance).all() or np.any(np.diag(covariance) <= 0):
         return "nonfinite_information", None, diagnostic
+    # Certify the covariance actually returned, including rounding during
+    # symmetrization and the transformation back to the fitting coordinates.
+    returned_inverse = covariance/scale[:, None]/scale[None, :]
+    residual = np.linalg.norm(normalized@returned_inverse-np.eye(len(h)), ord=np.inf)
+    diagnostic.update(normalized_solve_residual=float(residual),
+                      information_solver='symmetric_pivoted')
+    if not np.isfinite(residual) or residual > 1e-6:
+        return "ill_conditioned", None, diagnostic
     return "ok", covariance, diagnostic
 
 

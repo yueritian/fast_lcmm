@@ -1,8 +1,8 @@
 # FastLCMM documentation
 
-FastLCMM 1.2.0 provides model fitting, classification and multivariate
+FastLCMM 1.2.1 provides model fitting, classification and multivariate
 observed-information inference. The paper source is fixed at
-[v1.2.0](https://github.com/yueritian/fast_lcmm/tree/v1.2.0).
+[v1.2.1](https://github.com/yueritian/fast_lcmm/tree/v1.2.1).
 
 1. [Quick start](01_quickstart.md): installation, a CPU example and checks.
 2. [API reference](02_api_reference.md): models, arguments and post-fit tools.

@@ -1,6 +1,6 @@
 # Paper replication assets
 
-The paper uses FastLCMM [v1.2.0](https://github.com/yueritian/fast_lcmm/tree/v1.2.0),
+The paper uses FastLCMM [v1.2.1](https://github.com/yueritian/fast_lcmm/tree/v1.2.1),
 including model fitting and multivariate inference. Start with the
 [replication guide](../replication/README.md).
 

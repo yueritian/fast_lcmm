@@ -8,7 +8,7 @@ environment for the fixed source:
 ```text
 git clone https://github.com/yueritian/fast_lcmm.git
 cd fast_lcmm
-git checkout v1.2.0
+git checkout v1.2.1
 python -m venv .venv
 ```
 
