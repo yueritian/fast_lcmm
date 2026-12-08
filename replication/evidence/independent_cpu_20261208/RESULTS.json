@@ -1,0 +1,100 @@
+{
+  "version": "1.2.1",
+  "source_commit": "01f58dee2577469bc73ec7cbc830f93f602ca281",
+  "date": "2026-12-08",
+  "environment": {
+    "os": "Windows 10",
+    "cpu": "Intel Core i7-7700",
+    "cores": 4,
+    "logical_threads": 8,
+    "ram_gib": 31.94,
+    "python": "3.11.14",
+    "torch": "2.11.0+cpu",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "device": "cpu",
+    "threads": 1,
+    "dtype": "float64"
+  },
+  "contracts": {
+    "tests": 102,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "installed_module_checks": 24,
+  "saved_models": 10,
+  "saved_statuses": {
+    "ok": 9,
+    "ok_weak_information": 1
+  },
+  "saved_max_covariance_relative_inf_difference": 2.3975921713906967e-07,
+  "interval_policy": "weak_uninformative_exp_log_v1",
+  "weak_interval_original_scale_upper_passed": false,
+  "public_example": {
+    "N": 60,
+    "L": 300,
+    "M": 2,
+    "K": [
+      1,
+      2,
+      3
+    ],
+    "generation_seed": 88403,
+    "fitting_seed": 88691,
+    "maxiter": 80,
+    "mixture_starts": 5,
+    "search_branches": 2,
+    "all_conv_1": true,
+    "BIC": [
+      2505.0484110644966,
+      2518.1409451882,
+      2530.542086704517
+    ],
+    "max_BIC_absolute_difference": 1.687112671788782e-10,
+    "estimate_max_absolute_difference": 1.3423784145594198e-05,
+    "SE_max_relative_difference": 4.112705366521988e-06,
+    "SE_median_relative_difference": 1.2765836994105984e-06,
+    "ARI": 1.0,
+    "input_max_absolute_difference": 1.4210854715202004e-14
+  },
+  "completion": "Numerical reproduction completed across retained stages and a checkpoint continuation.",
+  "original_shared_1800_sec_invocation": "incomplete_timeout",
+  "original_single_1800_second_passed": false,
+  "staged_operations": [
+    {
+      "stage": "benchmark",
+      "passed": true,
+      "elapsed_sec": 28.897,
+      "peak_rss_bytes": 298958848
+    },
+    {
+      "stage": "K3",
+      "passed": true,
+      "elapsed_sec": 1547.23,
+      "peak_rss_bytes": 390082560
+    },
+    {
+      "stage": "postfit",
+      "passed": true,
+      "elapsed_sec": 24.504,
+      "peak_rss_bytes": 331067392
+    }
+  ],
+  "K3_fitting_and_save_sec": 1525.635119399998,
+  "supplement_run_sec": 1609.057579799999,
+  "result_archives": [
+    {
+      "name": "FastLCMM_v1.2.1_独立设备验证结果_20261208.zip",
+      "sha256": "d5f3c4d3816511ce71ccde80204c0ab2123f2fe8926fa0bec77de96585c8816f",
+      "files": 218
+    },
+    {
+      "name": "FastLCMM_v1.2.1_公开示例补验结果_20261208.zip",
+      "sha256": "574d578cf6b863d12564f85611c5a6eeaed6b8eefaff5ff5233b682ed25d6045",
+      "files": 57
+    }
+  ],
+  "scope_note": "Public synthetic inputs and model states; no SICdb records. Timings are recorded operation times, not a single complete workflow measurement."
+}

@@ -113,3 +113,8 @@ recomputes ten saved-model inference results and executes the public example.
 It records all commands, attempts, numerical comparisons and resource logs.
 The [comparison policy](ACCEPTANCE_POLICY.md) specifies interval coordinates.
 R, SICdb access and CUDA are not required for this CPU workflow.
+
+The [CPU device reproduction record](DEVICE_REPRODUCTION.md) gives the
+verified 1.2.1 results, measured operation times and checkpoint workflow.
+It distinguishes numerical reproduction completed across saved stages from
+the original shared 1800-second example invocation.
