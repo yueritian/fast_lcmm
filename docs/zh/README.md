@@ -1,7 +1,7 @@
 # FastLCMM 中文文档
 
-FastLCMM 1.2.1 提供模型拟合、分类和多指标观测信息推断。论文源码固定为
-[v1.2.1](https://github.com/yueritian/fast_lcmm/tree/v1.2.1)。
+FastLCMM 1.2.2 提供模型拟合、分类和多指标观测信息推断。论文源码固定为
+[v1.2.2](https://github.com/yueritian/fast_lcmm/tree/v1.2.2)。
 
 1. [快速开始](01_quickstart.md)：安装、CPU 示例与检查。
 2. [API 参考](02_api_reference.md)：模型、参数和拟合后分析。

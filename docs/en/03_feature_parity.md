@@ -7,6 +7,8 @@
 | Gaussian single-outcome models | `hlme()`; random intercept/slope, class-membership covariates, BM/AR residual correlation |
 | Single-outcome latent process | `lcmm()`; linear, beta, I-spline and threshold links |
 | Multiple markers sharing a latent process | `multlcmm()`; marker-specific links |
+| Trajectory fixed effects | Intercept and contiguous raw powers of one time variable, degree 1–5; no additional fixed covariates |
+| Class-specific effects | All fixed time terms; partial mixtures are unsupported |
 | Multi-start search | `rep`, reproducible seeds, start strategies and per-start diagnostics |
 | Alternative local solutions | Retention and inspection through the model-search interfaces |
 | Execution | CPU or a single CUDA device |

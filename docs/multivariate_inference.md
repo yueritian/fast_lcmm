@@ -1,6 +1,6 @@
 # Multivariate model-based standard errors
 
-FastLCMM 1.2.1 includes `fast_lcmm.inference_mult`, which computes observed-information
+FastLCMM 1.2.2 includes `fast_lcmm.inference_mult`, which computes observed-information
 standard errors after fitting. It uses the saved model parameters and the same
 input data, without rerunning the optimizer.
 
@@ -126,6 +126,6 @@ The beta link differentiates a numerically truncated continued fraction. The
 finite-difference and lcmm-kernel checks validate the recorded representative
 endpoints, not every possible extreme shape parameter configuration.
 
-Install the `v1.2.1` source or wheel for fitting and inference together.
+Install the `v1.2.2` source or wheel for fitting and inference together.
 The complete source is identified by
 [RELEASE_SOURCE.json](../replication/RELEASE_SOURCE.json).

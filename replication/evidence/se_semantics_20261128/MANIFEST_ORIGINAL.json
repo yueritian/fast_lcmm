@@ -1,0 +1,73 @@
+{
+  "files": [
+    {
+      "path": "replication/evidence/se_semantics_20261128/check_interfaces_source.py",
+      "sha256": "2ba8eb506792725050ce90bff7b0b27daa93a155c4ae4a54b5876f827c764cba"
+    },
+    {
+      "path": "replication/evidence/se_semantics_20261128/FINAL_AUDIT.json",
+      "sha256": "c020da8ff92464d4eacb7e5fca1379824b0fad203c352833a5e9911b279e356c"
+    },
+    {
+      "path": "replication/evidence/se_semantics_20261128/final_beta50_difficult.json",
+      "sha256": "c4aef1e37e2f5e14d575c677634cf4e89225a2043c8cf2186027fc8204c9807c"
+    },
+    {
+      "path": "replication/evidence/se_semantics_20261128/final_beta60.json",
+      "sha256": "5a3691d3edcc7654d3f41ccd2e565eb86357ca85993b7ef270c12cdcc87259c4"
+    },
+    {
+      "path": "replication/evidence/se_semantics_20261128/final_beta_K1.json",
+      "sha256": "84dc9fe56d16fe570a3226a861bac43db0d020b8485a5d98ff97b6475841cdd3"
+    },
+    {
+      "path": "replication/evidence/se_semantics_20261128/final_four_marker_K3.json",
+      "sha256": "f9ebf413bf9c45f7b7a9245d236b3c01839dce3ae0455a3205933377d5c8b3c5"
+    },
+    {
+      "path": "replication/evidence/se_semantics_20261128/final_GPU_fit_to_CPU.json",
+      "sha256": "0248d85755b309138dc59e3e1c267e807872c68e241b89fc293a8911215a9594"
+    },
+    {
+      "path": "replication/evidence/se_semantics_20261128/final_linear50.json",
+      "sha256": "fb80f2fbebcf356acc7f46cfa19a2e746cf4897924e9e6bccecfbeb2e9cd0b14"
+    },
+    {
+      "path": "replication/evidence/se_semantics_20261128/final_linear500.json",
+      "sha256": "79bf85167952ef3a8d3f2057ee51ea99dd2b8d42a67291189264739a5fd6d354"
+    },
+    {
+      "path": "replication/evidence/se_semantics_20261128/final_linear_K1.json",
+      "sha256": "2cc31d211cb1a6420165a4705cde0549a2e8de3da2275fef21ad667a95749041"
+    },
+    {
+      "path": "replication/evidence/se_semantics_20261128/final_spline50.json",
+      "sha256": "1d9157765be4ee5f83e9e8097ee20a23a90effc14ad6a3d483d564917cb333a6"
+    },
+    {
+      "path": "replication/evidence/se_semantics_20261128/final_spline500.json",
+      "sha256": "99702d00527148743007252a94e4656ec667a902e84e50f486dbc07610d96a2a"
+    },
+    {
+      "path": "replication/evidence/se_semantics_20261128/installed_tests.xml",
+      "sha256": "e69e6bddd9c36f54fe47e35298850ec1695dddc8691dd7daac808c01ba5d6eb3"
+    },
+    {
+      "path": "replication/evidence/se_semantics_20261128/MANUSCRIPT_AUDIT.json",
+      "sha256": "7b53c6199ce9fd188d21100aa5eefa9defa24dc62b876a83afa2d610b561800f"
+    },
+    {
+      "path": "replication/evidence/se_semantics_20261128/README.md",
+      "sha256": "9e9a8ff1adf47564fc1e4e44ddac75fb15c80801d81e7f0a9a845b183b34024d"
+    },
+    {
+      "path": "replication/evidence/se_semantics_20261128/tests.xml",
+      "sha256": "4df405f4067af7415fb8982474a8d01f58b3b0a3c4a938e822cbcdc82eed4ef0"
+    },
+    {
+      "path": "replication/evidence/se_semantics_20261128/validate_se_semantics_source.py",
+      "sha256": "ad33f743352b8777e4b0e60db6a851814b82861bb77bc8a1eb25266c73eb2e9b"
+    }
+  ],
+  "restricted_records_included": false
+}

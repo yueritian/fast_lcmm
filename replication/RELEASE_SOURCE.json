@@ -1,11 +1,11 @@
 {
   "schema": 2,
-  "version": "1.2.1",
-  "tag": "v1.2.1",
-  "date": "2026-12-02",
+  "version": "1.2.2",
+  "tag": "v1.2.2",
+  "date": "2026-12-11",
   "scope": "Fitting, classification, model comparison and multivariate observed-information inference in one distribution.",
   "engine_sha256": {
-    "src/fast_lcmm/__init__.py": "0a88d4171c8739371b3ffb6c19698b55ce189b880f655790abe0dec52254251a",
+    "src/fast_lcmm/__init__.py": "7cd987841365ad8d8bc53a3f44895ff852eda7092b4bae2dd26b16627d283706",
     "src/fast_lcmm/_beta_optimizer.py": "1e7814391f57ed9763f0dd876d9a4d0da620b61e97d9a2a0e6c9a84dc6fc61bb",
     "src/fast_lcmm/_check.py": "920215ac8e8e61cbb146b12ef61d37bd340e3281f329c1fd53c61bfe0c1a1af8",
     "src/fast_lcmm/_core.py": "e15120ea2d86e1d35c677d56d70a3b0647ec3fa7e8d4969116e101fbe99e5837",
@@ -28,7 +28,7 @@
     "src/fast_lcmm/inference_mult.py": "250798773913d6a7340a313177030d64b9f0fbef54765d4cdc12c6b2f1cee0cf"
   },
   "source_sha256": {
-    "src/fast_lcmm/__init__.py": "0a88d4171c8739371b3ffb6c19698b55ce189b880f655790abe0dec52254251a",
+    "src/fast_lcmm/__init__.py": "7cd987841365ad8d8bc53a3f44895ff852eda7092b4bae2dd26b16627d283706",
     "src/fast_lcmm/_beta_optimizer.py": "1e7814391f57ed9763f0dd876d9a4d0da620b61e97d9a2a0e6c9a84dc6fc61bb",
     "src/fast_lcmm/_check.py": "920215ac8e8e61cbb146b12ef61d37bd340e3281f329c1fd53c61bfe0c1a1af8",
     "src/fast_lcmm/_core.py": "e15120ea2d86e1d35c677d56d70a3b0647ec3fa7e8d4969116e101fbe99e5837",
@@ -53,7 +53,7 @@
     "src/fast_lcmm/models/__init__.py": "052b8866cc1b15cf6dc2715121c0c574d9aeb61ac9a7bc39e8a573eac384e775",
     "src/fast_lcmm/postfit/__init__.py": "5126859177fe9fff91e7b0934287a5c703c6d26b1af5f0c13e484d1383f3251b"
   },
-  "wheel": "replication/wheels/fast_lcmm-1.2.1-py3-none-any.whl",
+  "wheel": "replication/wheels/fast_lcmm-1.2.2-py3-none-any.whl",
   "version_metadata_compatibility": {
     "path": "src/fast_lcmm/__init__.py",
     "reference_version": "1.1.1.dev1",
@@ -61,5 +61,13 @@
     "change": "Only the __version__ assignment differs; all numerical fitting modules retain their recorded hashes."
   },
   "restricted_records_included": false,
-  "wheel_sha256": "719884d7dcbc06c7de2e748be627eaf16520c9f2d2d6e0a159164ac8b969847d"
+  "wheel_sha256": "4f232d3dedfb71582743317dcdfc33039827405d1b915c80fcb5aaf4cd9ed6e2",
+  "numerical_reference_release": {
+    "tag": "v1.2.1",
+    "commit": "01f58dee2577469bc73ec7cbc830f93f602ca281",
+    "manifest": "replication/evidence/release_1_2_1_20261202/RELEASE_SOURCE.json",
+    "manifest_sha256": "b9d5e630b236ecbdc0c592870932564cb39d7020204aa313d124a7bbaae94bde",
+    "unchanged_python_modules": 23,
+    "entry_point_difference": "__version__ assignment only"
+  }
 }

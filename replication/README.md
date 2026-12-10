@@ -1,6 +1,6 @@
-# FastLCMM 1.2.1 replication
+# FastLCMM 1.2.2 replication
 
-Install the fixed `v1.2.1` source or its wheel. This package contains fitting,
+Install the fixed `v1.2.2` source or its wheel. This package contains fitting,
 classification, model comparison and observed-information inference together.
 `RELEASE_SOURCE.json` lists the current source and wheel checksums.
 
@@ -102,7 +102,7 @@ Aggregate evidence is under `replication/evidence/`, including repeated timing
 (`se_semantics_20261128`). Those dated records retain their original source and
 version fields. `CURRENT_RELEASE_SOURCE.json`, `DEVELOPMENT_SOURCE.json` and
 the older wheel document historical snapshots; `RELEASE_SOURCE.json` identifies
-1.2.1. Create a source archive with `build_release_bundle.py`; it packages
+1.2.2. Create a source archive with `build_release_bundle.py`; it packages
 exact committed files and writes a checksum manifest.
 
 ## Portable device acceptance

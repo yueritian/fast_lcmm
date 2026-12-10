@@ -58,7 +58,7 @@
     },
     {
       "path": "replication/evidence/se_semantics_20261128/README.md",
-      "sha256": "9e9a8ff1adf47564fc1e4e44ddac75fb15c80801d81e7f0a9a845b183b34024d"
+      "sha256": "480e5474e03ddedcf2cf1628091d1a7ff41bd49ee0a4eb8c1e2108c00e0ec3de"
     },
     {
       "path": "replication/evidence/se_semantics_20261128/tests.xml",
@@ -69,5 +69,11 @@
       "sha256": "ad33f743352b8777e4b0e60db6a851814b82861bb77bc8a1eb25266c73eb2e9b"
     }
   ],
-  "restricted_records_included": false
+  "restricted_records_included": false,
+  "packaging_documentation": {
+    "date": "2026-12-11",
+    "original_manifest": "MANIFEST_ORIGINAL.json",
+    "original_sha256": "0a5ec2bcc18c058ecd9d6af7c0b3a15b312e386f2c92b00e13e7d2e21ab0612d",
+    "numerical_source_and_results_unchanged": true
+  }
 }

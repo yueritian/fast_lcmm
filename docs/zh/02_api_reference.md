@@ -1,8 +1,8 @@
 # 02 API 说明
 
-FastLCMM 1.2.1通过`fast_lcmm.inference_mult.infer`计算连续多指标共同随机截距模型的完整协方差、SE、变换区间及数值状态。见[接口与适用范围](09_multivariate_inference.md)。
+FastLCMM 1.2.2通过`fast_lcmm.inference_mult.infer`计算连续多指标共同随机截距模型的完整协方差、SE、变换区间及数值状态。见[接口与适用范围](09_multivariate_inference.md)。
 
-> **FastLCMM 1.2.1。** 已完成的验证范围见[发布记录](../../RELEASE.md)。单指标 hlme/lcmm 支持
+> **FastLCMM 1.2.2。** 已完成的验证范围见[发布记录](../../RELEASE.md)。单指标 hlme/lcmm 支持
 > `dtype="auto"`（float64）、`"float64"` 或 `"float32"`，bootstrap 保持
 > 拟合精度。fixed 支持截距与一个时间
 > 变量的连续原始幂，最高五次，如 `Time + I(Time^2)` 或
@@ -20,7 +20,7 @@ FastLCMM 1.2.1通过`fast_lcmm.inference_mult.infer`计算连续多指标共同�
 > 协方差用于 Wald 对比。EPOCE 只支持完整 Gaussian 状态，是边际评分。
 > 缺少状态的旧产物不会被近似重建；时间样条 bootstrap/B 暂不支持。
 > Bootstrap 至少需 max(10, 请求数//5) 次收敛重复。
-> 详见[修复及发布记录](../../RELEASE.md)。
+> 详见[版本说明](../../RELEASE.md)。
 
 本文档说明当前公开 API 的用途、主要参数和适用场景。
 
@@ -246,7 +246,7 @@ beta精修在缩放后信息矩阵较弱或不定时，可用阻尼Newton方向�
 
 ## R 封装调用方式
 
-后续如果提供 R 包装层，建议 R 侧只负责：
+R 包装层通过 reticulate 调用 Python 接口，执行以下步骤：
 
 1. 接收 R data.frame 和公式；
 2. 转为 reticulate / Python pandas；

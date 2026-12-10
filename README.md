@@ -8,18 +8,19 @@ classification, model comparison, and observed-information standard errors
 for continuous multivariate models.
 
 [English documentation](docs/en/README.md) · [中文文档](docs/zh/README.md) ·
-[Replication](replication/README.md) · [Release 1.2.1](RELEASE.md)
+[Replication](replication/README.md) · [Download 1.2.2](https://github.com/yueritian/fast_lcmm/releases/tag/v1.2.2)
 
 ## Installation
 
-The paper uses the fixed [v1.2.1 source](https://github.com/yueritian/fast_lcmm/tree/v1.2.1).
+Use the fixed [v1.2.2 source](https://github.com/yueritian/fast_lcmm/tree/v1.2.2)
+or the wheel on the [release page](https://github.com/yueritian/fast_lcmm/releases/tag/v1.2.2).
 Use Python 3.11 for the tested replication environment. Install a suitable
 CPU or CUDA PyTorch build, then:
 
 ```text
 git clone https://github.com/yueritian/fast_lcmm.git
 cd fast_lcmm
-git checkout v1.2.1
+git checkout v1.2.2
 python -m pip install ".[dev,validation]"
 ```
 
@@ -60,6 +61,10 @@ Set `device="cuda"` to use a compatible GPU.
 | `lcmm()` | Single-outcome latent process models; linear, beta, I-spline and threshold links |
 | `multlcmm()` | Multiple markers sharing a latent process; marker-specific links |
 | `inference_mult.infer()` | Observed-information covariance, SE and intervals for continuous shared-random-intercept multivariate models |
+
+Fixed effects use an intercept and contiguous raw powers of one time variable,
+up to degree five. Additional trajectory covariates and partial mixtures are
+unsupported. Single-outcome class-membership covariates use `classmb`.
 
 The shared-random-intercept path uses exact aggregation. The
 [API reference](docs/en/02_api_reference.md) describes formulas, parameterization
@@ -102,7 +107,7 @@ cover public numerical agreement, known-class recovery, nonlinear models,
 scale and CPU/GPU comparisons. [Recorded evidence](replication/evidence/)
 includes input, source, seed, hardware and timing information.
 
-The hourly SICdb application uses 6,017 admissions, 237,249 rows and four markers.
+The hourly SICdb application uses 6,017 ICU stays, 237,249 rows and four markers.
 Authorized users can rebuild inputs with the [standalone preprocessing program](validation/benchmarks/sicdb_raw_pipeline/README.md)
 after obtaining their own [SICdb 1.0.8 access](https://physionet.org/content/sicdb/1.0.8/).
 Clinical records and clinical fitted objects are not distributed.
@@ -117,9 +122,8 @@ Clinical records and clinical fitted objects are not distributed.
 
 ## Citation and license
 
-[CITATION.cff](CITATION.cff) identifies FastLCMM 1.2.1, including fitting and
+[CITATION.cff](CITATION.cff) identifies FastLCMM 1.2.2, including fitting and
 multivariate inference. Use the fixed tag and source manifest when citing
 the software.
 
-FastLCMM is distributed under the [Apache License 2.0](LICENSE), compatible
-with GPLv3.
+FastLCMM is distributed under the [Apache License 2.0](LICENSE).

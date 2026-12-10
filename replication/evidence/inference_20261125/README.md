@@ -1,5 +1,9 @@
-# Inference evidence 2026-11-25
+# Observed-information checks — 2026-11-25
 
-These are dated aggregate validation receipts, not new runs. FINAL_AUDIT.json identifies the pre-interface-fix module; REVIEW_FINAL_AUDIT.json and AFTER_INTERFACE_FIX.json record the repaired module and unchanged numerical calculation. Historical paper_updated=false/new_version_released=false fields describe the time of those checks. They are intentionally not rewritten after manuscript integration or Git commits.
+The JSON and CSV receipts record saved-model information, covariance and
+standard-error comparisons, including fixed-parameter-point lcmm likelihood
+calculations. Each receipt lists its source hash and numerical conditions.
+`FINAL_SE_CASES.csv` lists the ten models and their computation times.
 
-No clinical fitted object, measurement or admission-level posterior is included.
+These results contain aggregate statistics. No clinical fitted objects,
+measurements or individual posteriors are distributed.

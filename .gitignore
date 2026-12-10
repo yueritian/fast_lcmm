@@ -1,4 +1,4 @@
-﻿# Python
+# Python
 __pycache__/
 *.py[cod]
 *.pyo
@@ -87,3 +87,6 @@ paper/tables/
 /validation/paper1/finalize_beta_optimizer_report.py
 /validation/paper1/finalize_contemporaneous_delivery.py
 /validation/paper1/write_final_handover.py
+
+/paper/replication/fastlcmm_current_20261013_233732/paper/manuscript/FastLCMM_中文论文_JSS_正式排版_20261013.docx
+/paper/replication/fastlcmm_current_20261013_233732/paper/manuscript/manuscript_zh_v3_updated_20261013.md

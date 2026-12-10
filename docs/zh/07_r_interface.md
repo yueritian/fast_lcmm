@@ -84,7 +84,7 @@ R `lcmm` 仍然是 validation 里的参考实现；这里的 R wrapper 是为了
 
 ## 测试状态
 
-当前 R wrapper 已通过 `r/smoke_test.R` 检查：在安装 `reticulate` 后，指定 Python 并通过 `PYTHONPATH` 指向本地 `src` 时，可完成小规模 `hlme()` 端到端拟合。正式发布前建议在安装后的 Python 环境中再跑一次同一 smoke。
+当前 R wrapper 已通过 `r/smoke_test.R` 检查：在安装 `reticulate` 后，指定 Python 并通过 `PYTHONPATH` 指向本地 `src` 时，可完成小规模 `hlme()` 端到端拟合。安装后的 Python 环境可使用同一入口检查。
 
 `fastlcmm_multlcmm()` 会显式透传 `B`、`start_strategies`、
 `optimizer_strategy`、`gh_nodes`、`device`、`dtype` 和 `seed`。不传 `B`

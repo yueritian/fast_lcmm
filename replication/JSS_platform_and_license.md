@@ -13,5 +13,4 @@ SICdb records require each operator's own access authorization. Public
 materials contain reconstruction programs, synthetic inputs and aggregate
 results; clinical records and fitted clinical objects stay local.
 
-FastLCMM is distributed under the [Apache License 2.0](../LICENSE), compatible
-with version 3 of the GNU General Public License.
+FastLCMM is distributed under the [Apache License 2.0](../LICENSE).

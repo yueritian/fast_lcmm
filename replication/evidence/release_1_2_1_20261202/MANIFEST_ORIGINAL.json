@@ -1,0 +1,17 @@
+{
+  "files": [
+    {
+      "path": "replication/evidence/release_1_2_1_20261202/ACCEPTANCE.json",
+      "sha256": "4c767e415c4c5b09d628635fabb861d20cf9d3b62c5e13f68b8721030505c90c"
+    },
+    {
+      "path": "replication/evidence/release_1_2_1_20261202/README.md",
+      "sha256": "19c5ad44d1c5793ca46b4d96f5ac52186f234dbf314ad2ca64d5ad0604c581a9"
+    },
+    {
+      "path": "replication/evidence/release_1_2_1_20261202/tests.xml",
+      "sha256": "ba852082fcb017d1e347248eec97b8d6e6c1912b42433088f015bba539ce35e9"
+    }
+  ],
+  "restricted_records_included": false
+}

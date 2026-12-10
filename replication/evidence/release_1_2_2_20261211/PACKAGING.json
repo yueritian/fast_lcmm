@@ -1,0 +1,39 @@
+{
+  "version": "1.2.2",
+  "date": "2026-12-11",
+  "checks": {
+    "all_23_modules_unchanged": true,
+    "entry_point_version_only": true,
+    "all_existing_python_and_numeric_files_unchanged": true,
+    "wheel_24_modules_match": true,
+    "wheel_license_complete": true,
+    "wheel_notice_present": true,
+    "sdist_license_complete": true,
+    "sdist_notice_present": true,
+    "wheel_version_122": true,
+    "wheel_hash_matches": true,
+    "archival_packaging_manifests_pass": true,
+    "no_internal_conversation_markers": true,
+    "no_broken_relative_markdown_links": true,
+    "omitted_manuscripts_preserved_locally": true
+  },
+  "unchanged_numerical_api_modules": 23,
+  "entry_point_change": "version assignment only",
+  "installation": {
+    "module_hashes_matched": 24,
+    "isolated_package_target": true,
+    "numerical_dependencies_shared": true,
+    "python": "3.11.14 | packaged by conda-forge | (main, Jan 26 2026, 23:39:55) [MSC v.1944 64 bit (AMD64)]"
+  },
+  "metadata_tests": {
+    "file": "tests/test_release_source.py",
+    "passed": 9,
+    "failed": 0
+  },
+  "wheel_sha256": "4f232d3dedfb71582743317dcdfc33039827405d1b915c80fcb5aaf4cd9ed6e2",
+  "sdist_sha256": "25f46765c23d9e9d18535d2ea28d8df0797c1b710a9a2d540f0b7c1c2245e913",
+  "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "model_fits": 0,
+  "inference_runs": 0,
+  "R_runs": 0
+}

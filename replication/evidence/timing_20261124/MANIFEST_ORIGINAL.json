@@ -1,0 +1,78 @@
+{
+  "scope": "Immutable original helper source and aggregate timings; no admission records, posteriors or fitted states",
+  "baseline_engine_tag": "v1.1.1.dev1",
+  "files": [
+    {
+      "path": "replication/evidence/timing_20261124/workflow_source/run_current_timing.py",
+      "sha256": "3eb2ddbdf497d5bf8729fa3ae5e9267f7664b6083539d9429aa5e2be204d98ae"
+    },
+    {
+      "path": "replication/evidence/timing_20261124/workflow_source/current_timing_worker.py",
+      "sha256": "9561929951bf86a7134d8f20c9115c3e27675fab0536e2f93d144c37ec43a3f2"
+    },
+    {
+      "path": "replication/evidence/timing_20261124/workflow_source/current_timing_reference.R",
+      "sha256": "ecad9b49a663538d7b9ddcac6adfb22c04ace0ad104d70d822eb86779d82344a"
+    },
+    {
+      "path": "replication/evidence/timing_20261124/workflow_source/logged_job.py",
+      "sha256": "60696e8525cecad8bd761ce0af00a4dc97202638bae198198cf923fe39bad3fa"
+    },
+    {
+      "path": "replication/evidence/timing_20261124/workflow_source/atomic_io.py",
+      "sha256": "8cc427bf6855b85db021e68421b0e2ebdfd29c106c01761dcc0e9fcd45734fbd"
+    },
+    {
+      "path": "replication/evidence/timing_20261124/workflow_FINAL_ALL_RUNS.csv",
+      "sha256": "729d1632e8c6b8279e3bc9cf933d3992036b7baae0478ca19e3eacde27f1b689"
+    },
+    {
+      "path": "replication/evidence/timing_20261124/workflow_FINAL_MEDIANS.csv",
+      "sha256": "d2be6a34854ff342733809bd965cc21777a12da02c70d6afcc70b77c14b3b599"
+    },
+    {
+      "path": "replication/evidence/timing_20261124/thread_ALL_RUNS.csv",
+      "sha256": "942422125534c87fdf0b7d935d1a9c57d695e4a5439dd822e2ccf193eea460e7"
+    },
+    {
+      "path": "replication/evidence/timing_20261124/thread_MEDIANS.csv",
+      "sha256": "b473626efa4f8afc05bcf82fea8d3c4efb78f90b713f555e12b11cd8acb36e7c"
+    },
+    {
+      "path": "replication/evidence/timing_20261124/thread_source/run_thread_baseline.py",
+      "sha256": "914bde98ee7520a0dfdcc8ab8d46544a5534d2796c4984b768657927f1e63ff2"
+    },
+    {
+      "path": "replication/evidence/timing_20261124/thread_source/thread_baseline_worker.py",
+      "sha256": "3ef1fb9b2f803811614d11128dc30d74c3e56e14e473e43d4eaeed3b7e8761eb"
+    },
+    {
+      "path": "replication/evidence/timing_20261124/thread_source/common.py",
+      "sha256": "d4697b692c1b4f94e387c2560404706573f6e4ae7d4c69fef2971b56afabc183"
+    },
+    {
+      "path": "replication/evidence/timing_20261124/thread_source/logged_job.py",
+      "sha256": "60696e8525cecad8bd761ce0af00a4dc97202638bae198198cf923fe39bad3fa"
+    },
+    {
+      "path": "replication/evidence/timing_20261124/thread_source/atomic_io.py",
+      "sha256": "8cc427bf6855b85db021e68421b0e2ebdfd29c106c01761dcc0e9fcd45734fbd"
+    },
+    {
+      "path": "replication/evidence/timing_20261124/thread_source/run_current_timing.py",
+      "sha256": "3eb2ddbdf497d5bf8729fa3ae5e9267f7664b6083539d9429aa5e2be204d98ae"
+    },
+    {
+      "path": "replication/evidence/timing_20261124/thread_source/verify_search_portfolio_case.py",
+      "sha256": "24804bceaa5c9cb60026289e606adf4529b2b07888b130ddf86a4c496f66873f"
+    },
+    {
+      "path": "replication/evidence/timing_20261124/thread_source/independent_information.py",
+      "sha256": "d65b1140357c84f69478b4a02ef752830fafa5ef07f98dd2d4fec424f7ee1ea5"
+    },
+    {
+      "path": "replication/evidence/timing_20261124/thread_source/run_logged_job.py",
+      "sha256": "49fc819e881bfa3ab19e62338e45dd00f3b473242e4a8395d60504cd60212fa2"
+    }
+  ]
+}

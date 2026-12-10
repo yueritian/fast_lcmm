@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fast-lcmm"
-version = "1.2.1"
-description = "GPU-accelerated latent class mixed models for longitudinal trajectory modeling"
+version = "1.2.2"
+description = "Latent class mixed models for dense longitudinal data in Python, with CPU and CUDA execution"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"
@@ -19,11 +19,9 @@ classifiers = [
   "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.11",
-  "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3 :: Only",
   "Topic :: Scientific/Engineering :: Medical Science Apps.",
   "Topic :: Scientific/Engineering :: Mathematics",
-  "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 dependencies = [
   "numpy>=1.24",
@@ -43,7 +41,7 @@ r = []
 
 [project.urls]
 Homepage = "https://github.com/yueritian/fast_lcmm"
-Documentation = "https://github.com/yueritian/fast_lcmm#documentation-and-checks"
+Documentation = "https://github.com/yueritian/fast_lcmm/blob/main/docs/en/README.md"
 Repository = "https://github.com/yueritian/fast_lcmm"
 Issues = "https://github.com/yueritian/fast_lcmm/issues"
 

@@ -1,8 +1,8 @@
 # 02 API Reference
 
-FastLCMM 1.2.1 provides `fast_lcmm.inference_mult.infer` for continuous multivariate shared-random-intercept models. It returns full covariance, SE, transformed intervals and numerical qualifications. See the [inference API and scope](../multivariate_inference.md).
+FastLCMM 1.2.2 provides `fast_lcmm.inference_mult.infer` for continuous multivariate shared-random-intercept models. It returns full covariance, SE, transformed intervals and numerical qualifications. See the [inference API and scope](../multivariate_inference.md).
 
-> **FastLCMM 1.2.1.** See the [release record](../../RELEASE.md) for validated profiles. Single-outcome
+> **FastLCMM 1.2.2.** See the [release record](../../RELEASE.md) for validated profiles. Single-outcome
 > `hlme` and `lcmm` accept `dtype="auto"` (float64), `"float64"` or `"float32"`.
 > Bootstrap preserves the fitted precision. Fixed formulas
 > support an intercept and contiguous raw powers of one time variable, up to
