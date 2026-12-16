@@ -2,6 +2,12 @@
 
 ## Install
 
+For the [PyPI release](https://pypi.org/project/fast-lcmm/1.2.3/), install a suitable PyTorch build and run the following command. The import name is `fast_lcmm`.
+
+```text
+python -m pip install fast-lcmm==1.2.3
+```
+
 Use Python 3.11 for the tested replication environment. Create an isolated
 environment for the fixed source:
 

@@ -12,10 +12,13 @@ for continuous multivariate models.
 
 ## Installation
 
-Use the fixed [v1.2.3 source](https://github.com/yueritian/fast_lcmm/tree/v1.2.3)
-or the wheel on the [release page](https://github.com/yueritian/fast_lcmm/releases/tag/v1.2.3).
-Use Python 3.11 for the tested replication environment. Install a suitable
-CPU or CUDA PyTorch build. In the download directory, install the wheel:
+Install [FastLCMM 1.2.3](https://pypi.org/project/fast-lcmm/1.2.3/) from PyPI with Python 3.11 or later. For GPU execution, select a compatible PyTorch build first.
+
+```text
+python -m pip install fast-lcmm==1.2.3
+```
+
+For a local installation, download the wheel from the [release page](https://github.com/yueritian/fast_lcmm/releases/tag/v1.2.3) and run this command in the download directory.
 
 ```text
 python -m pip install fast_lcmm-1.2.3-py3-none-any.whl

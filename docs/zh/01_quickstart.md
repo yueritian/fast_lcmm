@@ -2,6 +2,12 @@
 
 ## 安装
 
+使用 Python 3.11 或更高版本，先安装适用于本机的 PyTorch，再从 [PyPI](https://pypi.org/project/fast-lcmm/1.2.3/) 安装。导入名为 `fast_lcmm`。
+
+```text
+python -m pip install fast-lcmm==1.2.3
+```
+
 论文复现使用 Python 3.11。取得固定版本，并创建独立环境：
 
 ```text
