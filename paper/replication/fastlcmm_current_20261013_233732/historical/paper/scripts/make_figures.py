@@ -96,7 +96,7 @@ def figure1() -> None:
     ax.text(0.05, 0.83, "Implemented scope", weight="bold", fontsize=8, color=COLORS["fast"])
     items = ["Gaussian HLME", "single-marker LCMM links", "continuous multivariate LCMM", "CPU/CUDA + explicit dtype", "posterior probabilities"]
     for i, item in enumerate(items):
-        ax.text(0.08, 0.70 - i * 0.105, "• " + item, color=COLORS["ink"], fontsize=6.8)
+        ax.text(0.08, 0.70 - i * 0.105, "\u2022 " + item, color=COLORS["ink"], fontsize=6.8)
     ax.axhline(0.22, xmin=0.05, xmax=0.95, color=COLORS["pale"], lw=1.5)
     ax.text(0.05, 0.14, "Not the full R lcmm feature set", color=COLORS["accent"], fontsize=6.8, weight="bold")
     fig.subplots_adjust(left=0.04, right=0.99, top=0.92, bottom=0.08, wspace=0.24)
@@ -113,7 +113,7 @@ def figure2() -> None:
     colors = [COLORS["good"] if r["Validation status"] == "strict_pass" else COLORS["accent"] for r in rows]
     fig, axes = plt.subplots(1, 3, figsize=(7.20, 3.65), gridspec_kw={"width_ratios": [1.2, 1, 1]})
     ax = axes[0]; panel(ax, "a"); ax.barh(y, ari, color=colors, height=0.65); ax.set_yticks(y, labels); ax.invert_yaxis(); ax.set_xlim(0.95, 1.002); ax.set_xlabel("Aligned agreement vs R"); ax.axvline(1, color=COLORS["ink"], lw=0.7)
-    ax = axes[1]; panel(ax, "b"); ax.barh(y, dbic, color=colors, height=0.65); ax.invert_yaxis(); ax.set_yticks([]); ax.set_xscale("symlog", linthresh=0.02); ax.set_xlabel("|ΔBIC| (Fast − R)")
+    ax = axes[1]; panel(ax, "b"); ax.barh(y, dbic, color=colors, height=0.65); ax.invert_yaxis(); ax.set_yticks([]); ax.set_xscale("symlog", linthresh=0.02); ax.set_xlabel("|\u0394BIC| (Fast \u2212 R)")
     ax = axes[2]; panel(ax, "c"); ax.barh(y, ratio, color=colors, height=0.65); ax.invert_yaxis(); ax.set_yticks([]); ax.axvline(1, color=COLORS["ink"], lw=0.8, ls="--"); ax.set_xlabel("Runtime ratio (R / Fast)")
     handles = [mpl.patches.Patch(color=COLORS["good"], label="Strict numerical parity"), mpl.patches.Patch(color=COLORS["accent"], label="Qualified interpretation")]
     fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.58, 1.015), ncol=2, fontsize=6.5)
@@ -157,7 +157,7 @@ def figure4() -> None:
     rows=read_csv("table_icu_core4_scalability.csv"); ks=np.array([int(r["K"]) for r in rows]); elapsed=np.array([float(r["Elapsed (s)"]) for r in rows]); bic=np.array([float(r["BIC"]) for r in rows]); pp=np.array([float(r["Average posterior"]) for r in rows]); mins=np.array([min(map(int,r["Class counts"].split("/"))) for r in rows])
     fig, axes=plt.subplots(1,3,figsize=(7.20,2.65))
     ax=axes[0]; panel(ax,"a"); ax.plot(ks,elapsed,"o-",color=COLORS["fast"],lw=1.5); ax.set_ylabel("Elapsed time (s)"); ax.set_xlabel("Number of classes (K)"); ax.set_xticks(ks)
-    ax=axes[1]; panel(ax,"b"); ax.plot(ks,bic/1e6,"o-",color=COLORS["accent"],lw=1.5); ax.set_ylabel("BIC (×10⁶)"); ax.set_xlabel("Number of classes (K)"); ax.set_xticks(ks)
+    ax=axes[1]; panel(ax,"b"); ax.plot(ks,bic/1e6,"o-",color=COLORS["accent"],lw=1.5); ax.set_ylabel("BIC (\xd710\u2076)"); ax.set_xlabel("Number of classes (K)"); ax.set_xticks(ks)
     ax=axes[2]; panel(ax,"c"); ax.plot(ks,pp,"o-",color=COLORS["good"],lw=1.5,label="Average max posterior"); ax.set_ylabel("Average max posterior"); ax.set_ylim(.9,1.0); ax.set_xlabel("Number of classes (K)"); ax.set_xticks(ks); ax2=ax.twinx(); ax2.plot(ks,mins,"s--",color=COLORS["muted"],lw=1,label="Minimum class size"); ax2.set_ylabel("Minimum class size")
     lines=ax.get_lines()+ax2.get_lines(); ax.legend(lines,[l.get_label() for l in lines],loc="lower center",bbox_to_anchor=(0.5,1.02),fontsize=6.1)
     fig.suptitle("Four-marker ICU feasibility: 6,017 subjects and 237,249 rows", y=1.01, fontsize=8.5, weight="bold")

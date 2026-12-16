@@ -1,5 +1,11 @@
 # FastLCMM releases
 
+## 1.2.3 - 2026-12-16
+
+- ASCII source for Python and R, with Unicode output preserved.
+- Checksums and reversible source mappings for saved fitting references.
+- Installation from a wheel or source distribution and an English SICdb guide.
+
 ## 1.2.2 — 2026-12-11
 
 - Complete Apache License 2.0 text and project notice in source and wheel.

@@ -71,7 +71,7 @@ model optimization. To perform fitting and inference from generated input:
 python paper/examples/two_marker_example.py --fit --out replication_results/example
 ```
 
-That example saves K=1–3 fits and produces K=2 SE. Full numerical/scale protocols
+That example saves K=1\u20133 fits and produces K=2 SE. Full numerical/scale protocols
 and authorized SICdb entry points are described in replication/README.md.
 Clinical records and clinical fitted states are not included.
 

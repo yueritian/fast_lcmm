@@ -28,11 +28,11 @@ class SplineBasis:
 
         if self.method == "ns":
             # Spline basis handling
-            # → n_interior_knots = df - 1
+            # -> n_interior_knots = df - 1
             n_inner = max(self.df - 1, 0)
         else:
             # Internal implementation note
-            # → n_inner = df - degree - 1
+            # -> n_inner = df - degree - 1
             n_inner = max(self.df - self.degree - 1, 0)
 
         if n_inner > 0:
@@ -126,9 +126,9 @@ class SplineBasis:
         return np.column_stack(cols)   # [N, n_basis]
 
 
-# ══════════════════════════════════════════════════════════
+# ==========================================================
 # Internal implementation note
-# ══════════════════════════════════════════════════════════
+# ==========================================================
 
 def parse_spline_spec(rhs: str) -> Optional[dict]:
     """Parse ns(...) or bs(...) terms from the right-hand side formula."""

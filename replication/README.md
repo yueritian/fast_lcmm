@@ -1,8 +1,23 @@
-# FastLCMM 1.2.2 replication
+# FastLCMM 1.2.3 replication
 
-Install the fixed `v1.2.2` source or its wheel. This package contains fitting,
+Install the fixed `v1.2.3` source or its wheel. This package contains fitting,
 classification, model comparison and observed-information inference together.
 `RELEASE_SOURCE.json` lists the current source and wheel checksums.
+
+Download the [manuscript replication archive](https://github.com/yueritian/fast_lcmm/releases/tag/v1.2.3)
+for the exhibit index, synthetic saved models and figure inputs. The
+[access guide](../validation/benchmarks/sicdb_raw_pipeline/ACCESS.md) covers
+the additional steps for authorized SICdb analyses.
+
+## Verifying the source
+
+Run `python replication/encoding_provenance.py` to check the original and
+current hashes of converted files. ENCODING.json stores offsets in the ASCII
+text, replacement lengths and the original text. Restoration takes place in
+memory. The check also compares Python syntax trees, accounting for version
+metadata and three string defaults in two report generators. The previous
+release and archive manifests are in evidence/release_1_2_2_20261211.
+Use the original tag when reproducing a historical distribution byte for byte.
 
 ## Environment
 
@@ -65,9 +80,9 @@ Execution with `--run --max-round 1` includes both R and FastLCMM tasks; provide
 `--authorized-sicdb --sicdb-input LOCAL_SUBSET50.csv --sicdb-reference LOCAL_POSTERIOR.csv`.
 
 `run_thread_baseline.py --prepare --baseline PUBLIC_DEVICE_RUN --out NEW_DIR`
-checks the saved public input, K1 and five actual starts. Source checks allow
-only the declared package-version assignment when reading compatible older
-fits. All numerical fitting files must match. Helper checksums prevent edited
+checks the saved public input, K1 and five actual starts. For earlier fits, the checks reconstruct the
+recorded bytes for encoding changes, compare syntax trees and normalize the
+declared package-version assignment. All numerical fitting files must match. Helper checksums prevent edited
 controllers from silently resuming a different protocol.
 
 ## Authorized SICdb paths
@@ -102,12 +117,12 @@ Aggregate evidence is under `replication/evidence/`, including repeated timing
 (`se_semantics_20261128`). Those dated records retain their original source and
 version fields. `CURRENT_RELEASE_SOURCE.json`, `DEVELOPMENT_SOURCE.json` and
 the older wheel document historical snapshots; `RELEASE_SOURCE.json` identifies
-1.2.2. Create a source archive with `build_release_bundle.py`; it packages
+1.2.3. Create a source archive with `build_release_bundle.py`; it packages
 exact committed files and writes a checksum manifest.
 
 ## Portable device acceptance
 
-The separate acceptance bundle includes the source, wheel and public synthetic
+The historical 1.2.1 acceptance bundle includes the source, wheel and public synthetic
 saved states. Its `run_checks.py` verifies installation, runs 102 contracts,
 recomputes ten saved-model inference results and executes the public example.
 It records all commands, attempts, numerical comparisons and resource logs.

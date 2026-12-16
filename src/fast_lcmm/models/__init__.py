@@ -1,4 +1,4 @@
-﻿"""Model entry points for stable fast_lcmm models."""
+"""Model entry points for stable fast_lcmm models."""
 
 from .._fit import hlme, hlme_spline
 from .._lcmm import lcmm

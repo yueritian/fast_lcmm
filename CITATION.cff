@@ -1,14 +1,14 @@
 cff-version: 1.2.0
 message: "If you use fast_lcmm, please cite the software repository and the accompanying manuscript when available."
 title: "FastLCMM: Latent Class Mixed Models for Dense Longitudinal Data in Python"
-version: "1.2.2"
-url: "https://github.com/yueritian/fast_lcmm/tree/v1.2.2"
+version: "1.2.3"
+url: "https://github.com/yueritian/fast_lcmm/tree/v1.2.3"
 repository-code: "https://github.com/yueritian/fast_lcmm"
 license: "Apache-2.0"
 authors:
-  - family-names: "chen"
-    given-names: "ph"
-date-released: 2026-12-11
+  - family-names: "Chen"
+    given-names: "Penghao"
+date-released: 2026-12-16
 keywords:
   - latent class mixed models
   - longitudinal data

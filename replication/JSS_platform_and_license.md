@@ -13,4 +13,10 @@ SICdb records require each operator's own access authorization. Public
 materials contain reconstruction programs, synthetic inputs and aggregate
 results; clinical records and fitted clinical objects stay local.
 
-FastLCMM is distributed under the [Apache License 2.0](../LICENSE).
+FastLCMM is distributed under the [Apache License 2.0](../LICENSE). Apache-2.0 is
+[compatible with GPL version 3](https://www.apache.org/licenses/GPL-compatibility.html).
+
+For the recorded CPU paths use Python 3.11, 64-bit arithmetic and the versions
+in requirements-public-pinned.txt. Install DuckDB from the independent
+[preprocessing requirements](../validation/benchmarks/sicdb_raw_pipeline/requirements.txt)
+for authorized SICdb reconstruction. See the [access guide](../validation/benchmarks/sicdb_raw_pipeline/ACCESS.md).

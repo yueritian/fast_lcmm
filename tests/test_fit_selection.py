@@ -137,7 +137,7 @@ def test_summarytable_retains_failed_fits_without_recommending_their_bic():
     table = summarytable(model(2, 1), model(1, 100))
     assert len(table) == 2
     assert table.iloc[0].BIC_best == ''
-    assert table.iloc[1].BIC_best == '← best converged'
+    assert table.iloc[1].BIC_best == '\u2190 best converged'
     assert summarytable(model(2, 1)).BIC_best.iloc[0] == ''
     invalid = model(1, 1)
     invalid.fit_diagnostics = {'class_support_constraint_satisfied': False}

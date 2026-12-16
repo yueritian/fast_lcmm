@@ -34,7 +34,7 @@ def main():
         subprocess.run([sys.executable,ROOT/'paper/scripts/prepare_reviewed_figures_20261121.py',
             '--old-dir',base,'--example-dir',example,'--out',figures],check=True)
     finish(out,started,input_checksums=inputs,random_seed=None,
-        covered=['Figures 1–7 in v12/v11/v10' if a.layout=='reviewed' else 'Figures 1–6 in v6 order' if a.layout=='legacy' else 'Figures 1–7 in v9/v8/v7 order'],
+        covered=['Figures 1\u20137 in v12/v11/v10' if a.layout=='reviewed' else 'Figures 1\u20136 in v6 order' if a.layout=='legacy' else 'Figures 1\u20137 in v9/v8/v7 order'],
         layout=a.layout,figure_directory=str(figures),R_jobs=0,model_jobs=0,
         interpretation='Aggregate graph reconstruction only. Worked-example exports are supplied separately; use worked_example.py --fit to rerun those fits. Restricted fits are not rerun.')
 

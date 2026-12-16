@@ -15,7 +15,7 @@ def main():
     started = time.perf_counter()
     before = engine_hashes()
     protocol = dict(N=6000, L=240000, M=4, seed=20261023,
-        generated_K=4, follow_up='unequal, initially uniform integers 12–73; total fixed',
+        generated_K=4, follow_up='unequal, initially uniform integers 12\u201373; total fixed',
         clinical_records_used=False, match_SICdb_dimensions=False,
         sequential_K=[1, 2, 3, 4, 5], K1=dict(rep=1, maxiter=80),
         K2_to_K5=dict(rep=20, maxiter=50, search_branches=2),

@@ -8,7 +8,7 @@ from typing import Optional
 
 
 # Internal implementation note
-LOG2PI = math.log(2 * math.pi)   # log(2π) ≈ 1.8379
+LOG2PI = math.log(2 * math.pi)   # log(2pi) ~= 1.8379
 
 
 # Internal implementation note
@@ -34,9 +34,9 @@ def _inv2x2(A: torch.Tensor) -> torch.Tensor:
     return inv                            # [N, 2, 2]
 
 
-# ═══════════════════════════════════════════════════════════
+# ===========================================================
 # Internal implementation note
-# ═══════════════════════════════════════════════════════════
+# ===========================================================
 
 class FastLCMM(nn.Module):
     """PyTorch module for Gaussian latent class mixed models."""
@@ -127,7 +127,7 @@ class FastLCMM(nn.Module):
         l10 = self.chol_D[0, 1].clamp(-20, 20)
         l11 = torch.exp(self.chol_D[0, 2].clamp(-8, 8))
         # L = [[l00, 0], [l10, l11]]
-        # D = [[l00², l00*l10], [l00*l10, l10²+l11²]]
+        # D = [[l00^2, l00*l10], [l00*l10, l10^2+l11^2]]
         d00 = l00 ** 2
         d01 = l00 * l10
         d11 = l10 ** 2 + l11 ** 2
@@ -243,13 +243,13 @@ class FastLCMM(nn.Module):
         sum_t  = _scatter_sum(time_obs,                subject_idx, N)  # [N]
         sum_t2 = _scatter_sum(time_obs ** 2,           subject_idx, N)  # [N]
 
-        # ── ZᵀZ [N, 2, 2] ──────────────────────────────────
+        # -- Z^TZ [N, 2, 2] ----------------------------------
         ZtZ = torch.stack([
             torch.stack([n_i,   sum_t],  dim=1),
             torch.stack([sum_t, sum_t2], dim=1),
         ], dim=1)                                          # [N, 2, 2]
 
-        # ── Zᵀr [N, 2] ─────────────────────────────────────
+        # -- Z^Tr [N, 2] -------------------------------------
         Ztr = torch.stack([sum_r, sum_rt], dim=1)         # [N, 2]
 
         # Internal implementation note

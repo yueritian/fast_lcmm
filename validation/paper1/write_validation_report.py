@@ -5,6 +5,8 @@ from pathlib import Path
 import pandas as pd
 
 def main():
+    pending = '\u51c6\u5907\u4e2d'
+    missing = '\u2014'
     parser=argparse.ArgumentParser()
     parser.add_argument('--out',required=True)
     args=parser.parse_args()
@@ -13,27 +15,27 @@ def main():
         return json.loads(path.read_text(encoding='utf-8')) if path.exists() else default
     environment=read(root/'environment_bio_kiss.log',{})
     pipeline=read(root/'pipeline_status.json',{})
-    lines=['# 第一篇论文执行验证记录（2026-10-05）','',
-        '本地工作目录：`C:\\chenph\\python\\fast_lcmm`。所有结果均为本地验证，不上传患者记录。',
-        '本报告按已保存结果更新；退出码 0 与统计收敛分开判定。R 未在本次验证中启动。','',
-        f"当前流水线状态：`{pipeline.get('state','准备中')}`；阶段：`{pipeline.get('stage','—')}`。",'',
-        '## 执行与证据边界','',
-        '- 第一篇聚焦 LCMM 的计算加速和实际可计算规模。SICDB 是小时聚合的高密度示例，不是已经验证的原生分钟级拟合。',
-        '- 全量固定为 6,017 人、237,249 行的转交包；不混入后来更新的 5,939 人队列。',
-        '- 复用既有 R 参数、分类、输入与日志；历史 R 用时不能称为本机当前环境下重新测量的配对计时。',
-        '- 旧四指标 R 失败日志来自 50 人、1,872 行：K=1 在约 892 秒后仍 conv=2，随后 K=2 gridsearch 因 minit 未收敛中止；没有证据将其写成内存崩溃或 6,017 人 R 崩溃。',
-        '- 每项计算独立进程，保留 stdout/stderr、退出状态、约每 2 秒的 RAM 记录、每个已完成初值的参数检查点。',
-        '- 单任务限制 12 GiB RSS；剩余 RAM <1 GiB 或超时只终止该任务。记录的是采样 RSS；GPU 数字是 PyTorch 分配峰值，不含驱动和其他进程。',
-        '- 日志保留探针故意报错：stdout、stderr 和此前写入文件均保留，不属于模型验证失败。','',
-        '## 本机环境','', '```json',json.dumps(environment,ensure_ascii=False,indent=2),'```','',
-        '## 运行中发现与修复','',
-        '1. 六个单指标连续模型用 float32 时分类一致，但总似然 score 未达到 1e-4。现在 hlme/lcmm 默认 float64，bootstrap 保持同精度，内层 LBFGS 停止精度收紧。六项重新验证均 conv=1、ARI=1，|ΔBIC|<0.001。',
-        '2. 初次全量 K=2 用时 199.45 秒，LL=-1020843.180558，conv=2。检查发现一对残差/链接参数越过 ±8 的保护边界，曲率出现零方向；仅看似然稳定会误判。',
-        '3. 对 float64、多指标、全线性链接、随机截距、≤64 个可识别自由参数增加末端精修：重新进入保护区间内部；优化每患者平均负似然；检查总似然梯度；只在正定局部曲率下做有回溯的 Newton 步。统计目标、1e-4 score 阈值和 BIC 参数数目不变。',
-        '4. 曲率精修不提供标准误；不推广至非线性链接、随机斜率或超过参数上限的模型。失败或奇异情况保留诊断，不强行判定通过。',
-        '5. 原 31 项测试在精修集成后通过；新增两项边界恢复/参数规模限制测试通过。所有失败的先前测试日志均保留。','',
-        '## R 缓存连续模型对照','',
-        '| 场景 | Fast conv | R conv | ARI | ΔBIC（Fast−R） | Fast 秒 | R 历史秒 |',
+    lines=['# \u7b2c\u4e00\u7bc7\u8bba\u6587\u6267\u884c\u9a8c\u8bc1\u8bb0\u5f55\uff082026-10-05\uff09','',
+        '\u672c\u5730\u5de5\u4f5c\u76ee\u5f55\uff1a`C:\\chenph\\python\\fast_lcmm`\u3002\u6240\u6709\u7ed3\u679c\u5747\u4e3a\u672c\u5730\u9a8c\u8bc1\uff0c\u4e0d\u4e0a\u4f20\u60a3\u8005\u8bb0\u5f55\u3002',
+        '\u672c\u62a5\u544a\u6309\u5df2\u4fdd\u5b58\u7ed3\u679c\u66f4\u65b0\uff1b\u9000\u51fa\u7801 0 \u4e0e\u7edf\u8ba1\u6536\u655b\u5206\u5f00\u5224\u5b9a\u3002R \u672a\u5728\u672c\u6b21\u9a8c\u8bc1\u4e2d\u542f\u52a8\u3002','',
+        f"\u5f53\u524d\u6d41\u6c34\u7ebf\u72b6\u6001\uff1a`{pipeline.get('state',pending)}`\uff1b\u9636\u6bb5\uff1a`{pipeline.get('stage',missing)}`\u3002",'',
+        '## \u6267\u884c\u4e0e\u8bc1\u636e\u8fb9\u754c','',
+        '- \u7b2c\u4e00\u7bc7\u805a\u7126 LCMM \u7684\u8ba1\u7b97\u52a0\u901f\u548c\u5b9e\u9645\u53ef\u8ba1\u7b97\u89c4\u6a21\u3002SICDB \u662f\u5c0f\u65f6\u805a\u5408\u7684\u9ad8\u5bc6\u5ea6\u793a\u4f8b\uff0c\u4e0d\u662f\u5df2\u7ecf\u9a8c\u8bc1\u7684\u539f\u751f\u5206\u949f\u7ea7\u62df\u5408\u3002',
+        '- \u5168\u91cf\u56fa\u5b9a\u4e3a 6,017 \u4eba\u3001237,249 \u884c\u7684\u8f6c\u4ea4\u5305\uff1b\u4e0d\u6df7\u5165\u540e\u6765\u66f4\u65b0\u7684 5,939 \u4eba\u961f\u5217\u3002',
+        '- \u590d\u7528\u65e2\u6709 R \u53c2\u6570\u3001\u5206\u7c7b\u3001\u8f93\u5165\u4e0e\u65e5\u5fd7\uff1b\u5386\u53f2 R \u7528\u65f6\u4e0d\u80fd\u79f0\u4e3a\u672c\u673a\u5f53\u524d\u73af\u5883\u4e0b\u91cd\u65b0\u6d4b\u91cf\u7684\u914d\u5bf9\u8ba1\u65f6\u3002',
+        '- \u65e7\u56db\u6307\u6807 R \u5931\u8d25\u65e5\u5fd7\u6765\u81ea 50 \u4eba\u30011,872 \u884c\uff1aK=1 \u5728\u7ea6 892 \u79d2\u540e\u4ecd conv=2\uff0c\u968f\u540e K=2 gridsearch \u56e0 minit \u672a\u6536\u655b\u4e2d\u6b62\uff1b\u6ca1\u6709\u8bc1\u636e\u5c06\u5176\u5199\u6210\u5185\u5b58\u5d29\u6e83\u6216 6,017 \u4eba R \u5d29\u6e83\u3002',
+        '- \u6bcf\u9879\u8ba1\u7b97\u72ec\u7acb\u8fdb\u7a0b\uff0c\u4fdd\u7559 stdout/stderr\u3001\u9000\u51fa\u72b6\u6001\u3001\u7ea6\u6bcf 2 \u79d2\u7684 RAM \u8bb0\u5f55\u3001\u6bcf\u4e2a\u5df2\u5b8c\u6210\u521d\u503c\u7684\u53c2\u6570\u68c0\u67e5\u70b9\u3002',
+        '- \u5355\u4efb\u52a1\u9650\u5236 12 GiB RSS\uff1b\u5269\u4f59 RAM <1 GiB \u6216\u8d85\u65f6\u53ea\u7ec8\u6b62\u8be5\u4efb\u52a1\u3002\u8bb0\u5f55\u7684\u662f\u91c7\u6837 RSS\uff1bGPU \u6570\u5b57\u662f PyTorch \u5206\u914d\u5cf0\u503c\uff0c\u4e0d\u542b\u9a71\u52a8\u548c\u5176\u4ed6\u8fdb\u7a0b\u3002',
+        '- \u65e5\u5fd7\u4fdd\u7559\u63a2\u9488\u6545\u610f\u62a5\u9519\uff1astdout\u3001stderr \u548c\u6b64\u524d\u5199\u5165\u6587\u4ef6\u5747\u4fdd\u7559\uff0c\u4e0d\u5c5e\u4e8e\u6a21\u578b\u9a8c\u8bc1\u5931\u8d25\u3002','',
+        '## \u672c\u673a\u73af\u5883','', '```json',json.dumps(environment,ensure_ascii=False,indent=2),'```','',
+        '## \u8fd0\u884c\u4e2d\u53d1\u73b0\u4e0e\u4fee\u590d','',
+        '1. \u516d\u4e2a\u5355\u6307\u6807\u8fde\u7eed\u6a21\u578b\u7528 float32 \u65f6\u5206\u7c7b\u4e00\u81f4\uff0c\u4f46\u603b\u4f3c\u7136 score \u672a\u8fbe\u5230 1e-4\u3002\u73b0\u5728 hlme/lcmm \u9ed8\u8ba4 float64\uff0cbootstrap \u4fdd\u6301\u540c\u7cbe\u5ea6\uff0c\u5185\u5c42 LBFGS \u505c\u6b62\u7cbe\u5ea6\u6536\u7d27\u3002\u516d\u9879\u91cd\u65b0\u9a8c\u8bc1\u5747 conv=1\u3001ARI=1\uff0c|\u0394BIC|<0.001\u3002',
+        '2. \u521d\u6b21\u5168\u91cf K=2 \u7528\u65f6 199.45 \u79d2\uff0cLL=-1020843.180558\uff0cconv=2\u3002\u68c0\u67e5\u53d1\u73b0\u4e00\u5bf9\u6b8b\u5dee/\u94fe\u63a5\u53c2\u6570\u8d8a\u8fc7 \xb18 \u7684\u4fdd\u62a4\u8fb9\u754c\uff0c\u66f2\u7387\u51fa\u73b0\u96f6\u65b9\u5411\uff1b\u4ec5\u770b\u4f3c\u7136\u7a33\u5b9a\u4f1a\u8bef\u5224\u3002',
+        '3. \u5bf9 float64\u3001\u591a\u6307\u6807\u3001\u5168\u7ebf\u6027\u94fe\u63a5\u3001\u968f\u673a\u622a\u8ddd\u3001\u226464 \u4e2a\u53ef\u8bc6\u522b\u81ea\u7531\u53c2\u6570\u589e\u52a0\u672b\u7aef\u7cbe\u4fee\uff1a\u91cd\u65b0\u8fdb\u5165\u4fdd\u62a4\u533a\u95f4\u5185\u90e8\uff1b\u4f18\u5316\u6bcf\u60a3\u8005\u5e73\u5747\u8d1f\u4f3c\u7136\uff1b\u68c0\u67e5\u603b\u4f3c\u7136\u68af\u5ea6\uff1b\u53ea\u5728\u6b63\u5b9a\u5c40\u90e8\u66f2\u7387\u4e0b\u505a\u6709\u56de\u6eaf\u7684 Newton \u6b65\u3002\u7edf\u8ba1\u76ee\u6807\u30011e-4 score \u9608\u503c\u548c BIC \u53c2\u6570\u6570\u76ee\u4e0d\u53d8\u3002',
+        '4. \u66f2\u7387\u7cbe\u4fee\u4e0d\u63d0\u4f9b\u6807\u51c6\u8bef\uff1b\u4e0d\u63a8\u5e7f\u81f3\u975e\u7ebf\u6027\u94fe\u63a5\u3001\u968f\u673a\u659c\u7387\u6216\u8d85\u8fc7\u53c2\u6570\u4e0a\u9650\u7684\u6a21\u578b\u3002\u5931\u8d25\u6216\u5947\u5f02\u60c5\u51b5\u4fdd\u7559\u8bca\u65ad\uff0c\u4e0d\u5f3a\u884c\u5224\u5b9a\u901a\u8fc7\u3002',
+        '5. \u539f 31 \u9879\u6d4b\u8bd5\u5728\u7cbe\u4fee\u96c6\u6210\u540e\u901a\u8fc7\uff1b\u65b0\u589e\u4e24\u9879\u8fb9\u754c\u6062\u590d/\u53c2\u6570\u89c4\u6a21\u9650\u5236\u6d4b\u8bd5\u901a\u8fc7\u3002\u6240\u6709\u5931\u8d25\u7684\u5148\u524d\u6d4b\u8bd5\u65e5\u5fd7\u5747\u4fdd\u7559\u3002','',
+        '## R \u7f13\u5b58\u8fde\u7eed\u6a21\u578b\u5bf9\u7167','',
+        '| \u573a\u666f | Fast conv | R conv | ARI | \u0394BIC\uff08Fast\u2212R\uff09 | Fast \u79d2 | R \u5386\u53f2\u79d2 |',
         '|---|---:|---:|---:|---:|---:|---:|']
     parity={}
     for attempt in ['a','b','c']:
@@ -43,36 +45,36 @@ def main():
         m=row.get('metrics',{})
         # Schemas can differ between single and multi suites; retain raw JSON link.
         def first(*keys):
-            return next((m[key] for key in keys if key in m),'—')
+            return next((m[key] for key in keys if key in m),'\u2014')
         lines.append(f"| {name} | {first('fast_conv')} | {first('r_conv')} | {first('r_ari','ari','ARI')} | {first('BIC_diff_fast_minus_R','delta_bic','bic_diff')} | {first('fast_time_sec','fast_elapsed_sec')} | {first('r_time_sec','r_elapsed_sec')} |")
-    lines+=['','六项单指标及多指标 linear/linear、linear/splines 共八项已达到严格连续对照标准。',
-        'mult_linear_beta 的 R 缓存 conv=2，Fast 自身优化与 R 的似然差异尚未解决。相同 R 参数的似然诊断接近不等于优化已通过；该项不计入严格通过。',
-        '两个 ordinal 场景本次尚未重新做数值验证，不计入本次已验证范围。','',
-        '## SICDB 全量四指标复核','',
-        '| K | 人数/行数 | 总用时秒（含 K=1 与日志） | conv | BIC | 最大总 score | GPU 分配峰值 MiB |',
+    lines+=['','\u516d\u9879\u5355\u6307\u6807\u53ca\u591a\u6307\u6807 linear/linear\u3001linear/splines \u5171\u516b\u9879\u5df2\u8fbe\u5230\u4e25\u683c\u8fde\u7eed\u5bf9\u7167\u6807\u51c6\u3002',
+        'mult_linear_beta \u7684 R \u7f13\u5b58 conv=2\uff0cFast \u81ea\u8eab\u4f18\u5316\u4e0e R \u7684\u4f3c\u7136\u5dee\u5f02\u5c1a\u672a\u89e3\u51b3\u3002\u76f8\u540c R \u53c2\u6570\u7684\u4f3c\u7136\u8bca\u65ad\u63a5\u8fd1\u4e0d\u7b49\u4e8e\u4f18\u5316\u5df2\u901a\u8fc7\uff1b\u8be5\u9879\u4e0d\u8ba1\u5165\u4e25\u683c\u901a\u8fc7\u3002',
+        '\u4e24\u4e2a ordinal \u573a\u666f\u672c\u6b21\u5c1a\u672a\u91cd\u65b0\u505a\u6570\u503c\u9a8c\u8bc1\uff0c\u4e0d\u8ba1\u5165\u672c\u6b21\u5df2\u9a8c\u8bc1\u8303\u56f4\u3002','',
+        '## SICDB \u5168\u91cf\u56db\u6307\u6807\u590d\u6838','',
+        '| K | \u4eba\u6570/\u884c\u6570 | \u603b\u7528\u65f6\u79d2\uff08\u542b K=1 \u4e0e\u65e5\u5fd7\uff09 | conv | BIC | \u6700\u5927\u603b score | GPU \u5206\u914d\u5cf0\u503c MiB |',
         '|---:|---|---:|---:|---:|---:|---:|']
     completed=[]
     for row in read(root/'full_core4_precision_progress.json',[]):
         m=row.get('summary')
         if not m: continue
         diag=root/'sicdb'/row['job']/'rep_diagnostics.csv'
-        score=pd.read_csv(diag).iloc[-1]['max_abs_score'] if diag.exists() else '—'
+        score=pd.read_csv(diag).iloc[-1]['max_abs_score'] if diag.exists() else '\u2014'
         lines.append(f"| {m['K']} | {m['subjects']}/{m['rows']} | {m['elapsed_sec']:.2f} | {m['conv']} | {m['BIC']:.6f} | {score} | {m['gpu_peak_allocated_bytes']/1024**2:.2f} |")
         completed.append(m['K'])
-    lines+=['',f'已完成 K：{completed}。未出现在表中的任务仍未作为完成证据。',
-        '初次 K=2、检查点诊断、精修后整套搜索是不同记录，不能把检查点精修耗时当作完整搜索耗时。','',
-        '## 模拟复核','']
+    lines+=['',f'\u5df2\u5b8c\u6210 K\uff1a{completed}\u3002\u672a\u51fa\u73b0\u5728\u8868\u4e2d\u7684\u4efb\u52a1\u4ecd\u672a\u4f5c\u4e3a\u5b8c\u6210\u8bc1\u636e\u3002',
+        '\u521d\u6b21 K=2\u3001\u68c0\u67e5\u70b9\u8bca\u65ad\u3001\u7cbe\u4fee\u540e\u6574\u5957\u641c\u7d22\u662f\u4e0d\u540c\u8bb0\u5f55\uff0c\u4e0d\u80fd\u628a\u68c0\u67e5\u70b9\u7cbe\u4fee\u8017\u65f6\u5f53\u4f5c\u5b8c\u6574\u641c\u7d22\u8017\u65f6\u3002','',
+        '## \u6a21\u62df\u590d\u6838','']
     truth=read(root/'truth_progress.json',[]) or read(root/'truth_cpu_progress.json',[])
-    lines+=['| 数据集 | BIC 选 K | 真 K | 所选 conv | ARI |','|---|---:|---:|---:|---:|']
+    lines+=['| \u6570\u636e\u96c6 | BIC \u9009 K | \u771f K | \u6240\u9009 conv | ARI |','|---|---:|---:|---:|---:|']
     for row in truth:
-        lines.append(f"| {row['dataset']} | {row.get('selected_K','—')} | {row.get('true_K','—')} | {row.get('selected_conv','—')} | {row.get('selected_ARI','—')} |")
+        lines.append(f"| {row['dataset']} | {row.get('selected_K',missing)} | {row.get('true_K',missing)} | {row.get('selected_conv',missing)} | {row.get('selected_ARI',missing)} |")
     devices=sorted({row.get('device','unknown') for row in truth if row.get('candidate_count',0)>0})
     recovered=sum(row.get('exit_code')==0 and row.get('selected_conv')==1 and row.get('selected_K')==row.get('true_K') and row.get('selected_ARI')==1 for row in truth)
     candidates=sum(row.get('candidate_count',0) for row in truth)
-    lines+=['',f'本次已有 {candidates} 个候选模型、{len(truth)} 份数据集记录；生成 K、严格收敛及 ARI=1 同时满足 {recovered} 份。实际完成拟合设备：{devices}。',
-        '模拟使用原始生成文件、原始 seed、明确 random_minit、rep=10/maxiter=20/minit=30；拟合前删除真值标签，以 ID 对齐后计算指标。原 CPU 启动尝试触发资源保护，没有产生拟合结果。恢复后使用 GPU 按原协议重放，未按真值调整起点或预算。',
-        '历史 9/9 结果与本次复核分开；未完成的数据集不自动沿用旧结果作为新版通过。','',
-        '## CPU/GPU 计时与初值公平性','']
+    lines+=['',f'\u672c\u6b21\u5df2\u6709 {candidates} \u4e2a\u5019\u9009\u6a21\u578b\u3001{len(truth)} \u4efd\u6570\u636e\u96c6\u8bb0\u5f55\uff1b\u751f\u6210 K\u3001\u4e25\u683c\u6536\u655b\u53ca ARI=1 \u540c\u65f6\u6ee1\u8db3 {recovered} \u4efd\u3002\u5b9e\u9645\u5b8c\u6210\u62df\u5408\u8bbe\u5907\uff1a{devices}\u3002',
+        '\u6a21\u62df\u4f7f\u7528\u539f\u59cb\u751f\u6210\u6587\u4ef6\u3001\u539f\u59cb seed\u3001\u660e\u786e random_minit\u3001rep=10/maxiter=20/minit=30\uff1b\u62df\u5408\u524d\u5220\u9664\u771f\u503c\u6807\u7b7e\uff0c\u4ee5 ID \u5bf9\u9f50\u540e\u8ba1\u7b97\u6307\u6807\u3002\u539f CPU \u542f\u52a8\u5c1d\u8bd5\u89e6\u53d1\u8d44\u6e90\u4fdd\u62a4\uff0c\u6ca1\u6709\u4ea7\u751f\u62df\u5408\u7ed3\u679c\u3002\u6062\u590d\u540e\u4f7f\u7528 GPU \u6309\u539f\u534f\u8bae\u91cd\u653e\uff0c\u672a\u6309\u771f\u503c\u8c03\u6574\u8d77\u70b9\u6216\u9884\u7b97\u3002',
+        '\u5386\u53f2 9/9 \u7ed3\u679c\u4e0e\u672c\u6b21\u590d\u6838\u5206\u5f00\uff1b\u672a\u5b8c\u6210\u7684\u6570\u636e\u96c6\u4e0d\u81ea\u52a8\u6cbf\u7528\u65e7\u7ed3\u679c\u4f5c\u4e3a\u65b0\u7248\u901a\u8fc7\u3002','',
+        '## CPU/GPU \u8ba1\u65f6\u4e0e\u521d\u503c\u516c\u5e73\u6027','']
     candidate_frames=[]
     for row in truth:
         path=root/('truth' if row.get('device')=='cuda' else 'truth_cpu')/row['dataset']/'truth_recovery_summary.csv'
@@ -80,57 +82,57 @@ def main():
     if candidate_frames:
         all_candidates=pd.concat(candidate_frames,ignore_index=True)
         candidate_conv1=int((all_candidates['conv']==1).sum())
-        lines.insert(lines.index('## CPU/GPU 计时与初值公平性'),
-            f"严格收敛候选为 {candidate_conv1}/{len(all_candidates)}；其余 {len(all_candidates)-candidate_conv1} 个候选未严格收敛，均未被 BIC 选中。它们保留在 Table 4 与模拟图的橙色叉号中；不宣称 30 个模型全部收敛。\n")
+        lines.insert(lines.index('## CPU/GPU \u8ba1\u65f6\u4e0e\u521d\u503c\u516c\u5e73\u6027'),
+            f"\u4e25\u683c\u6536\u655b\u5019\u9009\u4e3a {candidate_conv1}/{len(all_candidates)}\uff1b\u5176\u4f59 {len(all_candidates)-candidate_conv1} \u4e2a\u5019\u9009\u672a\u4e25\u683c\u6536\u655b\uff0c\u5747\u672a\u88ab BIC \u9009\u4e2d\u3002\u5b83\u4eec\u4fdd\u7559\u5728 Table 4 \u4e0e\u6a21\u62df\u56fe\u7684\u6a59\u8272\u53c9\u53f7\u4e2d\uff1b\u4e0d\u5ba3\u79f0 30 \u4e2a\u6a21\u578b\u5168\u90e8\u6536\u655b\u3002\n")
     frozen=root/'device_n300_frozen_progress.json'
     pair_path=frozen if frozen.exists() else root/'device_n300_recovered_progress.json'
     pairs=read(pair_path,[])
-    lines+=['| 轮次 | 设备 | 混合搜索秒 | conv | BIC |','|---:|---|---:|---:|---:|']
+    lines+=['| \u8f6e\u6b21 | \u8bbe\u5907 | \u6df7\u5408\u641c\u7d22\u79d2 | conv | BIC |','|---:|---|---:|---:|---:|']
     for row in pairs:
         m=row.get('summary')
         if m: lines.append(f"| {row['repeat']} | {row['device']} | {m['mixture_elapsed_sec']:.3f} | {m['conv']} | {m['BIC']:.8f} |")
-    lines+=['',f'当前计时来源：`{pair_path.name}`。',
-        '恢复后第一套三轮试验的最终分区/似然一致，但初值参数核对发现同 seed 并未产生跨设备完全一致的向量。引擎仍存在部分设备相关 RNG 消耗；不能将该试验称为相同初值配对。后续 controlled/frozen 对照明确重放保留的 CPU 初值至两种设备，逐张量校验初值并另存整套结果。公共 seed 在同设备可复现，与跨设备相同起点是不同要求。',
-        'n=300 为 300 人、11,433 行，K=2、float64、5 初值、maxiter=50，共用收敛 K=1；交替执行设备顺序。计时排除 K=1 拟合及输入准备，包括多起点、末端精修和日志。GPU 不保证在此小规模完整搜索更快。','']
+    lines+=['',f'\u5f53\u524d\u8ba1\u65f6\u6765\u6e90\uff1a`{pair_path.name}`\u3002',
+        '\u6062\u590d\u540e\u7b2c\u4e00\u5957\u4e09\u8f6e\u8bd5\u9a8c\u7684\u6700\u7ec8\u5206\u533a/\u4f3c\u7136\u4e00\u81f4\uff0c\u4f46\u521d\u503c\u53c2\u6570\u6838\u5bf9\u53d1\u73b0\u540c seed \u5e76\u672a\u4ea7\u751f\u8de8\u8bbe\u5907\u5b8c\u5168\u4e00\u81f4\u7684\u5411\u91cf\u3002\u5f15\u64ce\u4ecd\u5b58\u5728\u90e8\u5206\u8bbe\u5907\u76f8\u5173 RNG \u6d88\u8017\uff1b\u4e0d\u80fd\u5c06\u8be5\u8bd5\u9a8c\u79f0\u4e3a\u76f8\u540c\u521d\u503c\u914d\u5bf9\u3002\u540e\u7eed controlled/frozen \u5bf9\u7167\u660e\u786e\u91cd\u653e\u4fdd\u7559\u7684 CPU \u521d\u503c\u81f3\u4e24\u79cd\u8bbe\u5907\uff0c\u9010\u5f20\u91cf\u6821\u9a8c\u521d\u503c\u5e76\u53e6\u5b58\u6574\u5957\u7ed3\u679c\u3002\u516c\u5171 seed \u5728\u540c\u8bbe\u5907\u53ef\u590d\u73b0\uff0c\u4e0e\u8de8\u8bbe\u5907\u76f8\u540c\u8d77\u70b9\u662f\u4e0d\u540c\u8981\u6c42\u3002',
+        'n=300 \u4e3a 300 \u4eba\u300111,433 \u884c\uff0cK=2\u3001float64\u30015 \u521d\u503c\u3001maxiter=50\uff0c\u5171\u7528\u6536\u655b K=1\uff1b\u4ea4\u66ff\u6267\u884c\u8bbe\u5907\u987a\u5e8f\u3002\u8ba1\u65f6\u6392\u9664 K=1 \u62df\u5408\u53ca\u8f93\u5165\u51c6\u5907\uff0c\u5305\u62ec\u591a\u8d77\u70b9\u3001\u672b\u7aef\u7cbe\u4fee\u548c\u65e5\u5fd7\u3002GPU \u4e0d\u4fdd\u8bc1\u5728\u6b64\u5c0f\u89c4\u6a21\u5b8c\u6574\u641c\u7d22\u66f4\u5feb\u3002','']
     kernel=read(root/'kernel/full_k2/summary.json',{})
     if kernel:
-        lines+=['固定全量 K=2 参数的似然+梯度基准：',
-            f"- CPU 中位 {kernel['devices']['cpu']['median_sec']*1000:.3f} ms；GPU 中位 {kernel['devices']['cuda']['median_sec']*1000:.3f} ms；比例 {kernel['cpu_over_cuda_median']:.3f}。各预热 3 次、测量 20 次，CPU 16 个线程。",
-            f"- 似然绝对差 {kernel['absolute_negative_loglik_difference']:.3e}，梯度最大绝对差 {kernel['max_absolute_gradient_difference']:.3e}。",
-            '- 该比例只支持固定参数计算核心，不是全量模型搜索加速比。','']
+        lines+=['\u56fa\u5b9a\u5168\u91cf K=2 \u53c2\u6570\u7684\u4f3c\u7136+\u68af\u5ea6\u57fa\u51c6\uff1a',
+            f"- CPU \u4e2d\u4f4d {kernel['devices']['cpu']['median_sec']*1000:.3f} ms\uff1bGPU \u4e2d\u4f4d {kernel['devices']['cuda']['median_sec']*1000:.3f} ms\uff1b\u6bd4\u4f8b {kernel['cpu_over_cuda_median']:.3f}\u3002\u5404\u9884\u70ed 3 \u6b21\u3001\u6d4b\u91cf 20 \u6b21\uff0cCPU 16 \u4e2a\u7ebf\u7a0b\u3002",
+            f"- \u4f3c\u7136\u7edd\u5bf9\u5dee {kernel['absolute_negative_loglik_difference']:.3e}\uff0c\u68af\u5ea6\u6700\u5927\u7edd\u5bf9\u5dee {kernel['max_absolute_gradient_difference']:.3e}\u3002",
+            '- \u8be5\u6bd4\u4f8b\u53ea\u652f\u6301\u56fa\u5b9a\u53c2\u6570\u8ba1\u7b97\u6838\u5fc3\uff0c\u4e0d\u662f\u5168\u91cf\u6a21\u578b\u641c\u7d22\u52a0\u901f\u6bd4\u3002','']
     full_pairs=read(root/'device_full_controlled_progress.json',[])
     full_by_device={row['device']:row['summary'] for row in full_pairs if row.get('summary') is not None}
     if set(full_by_device)=={'cpu','cuda'}:
         cpu,gpu=full_by_device['cpu'],full_by_device['cuda']
-        lines+=['全量相同初值搜索对照（K=2、5 起点、maxiter=50）：',
-            f"- CPU {cpu['mixture_elapsed_sec']:.3f} 秒；GPU {gpu['mixture_elapsed_sec']:.3f} 秒；比例 {cpu['mixture_elapsed_sec']/gpu['mixture_elapsed_sec']:.3f}；收敛码 {cpu['conv']}/{gpu['conv']}。",
-            '- 共用此前已收敛 K=1，GPU 重放本组 CPU 起点；逐张量初值差及分类/似然差由聚合 Table 7 核对。',
-            '- 只有一组 CPU 后 GPU 计时；包括完整混合搜索、精修及检查点，排除共享 K=1 拟合和输入准备。不能替代 20 起点全量可行性用时，也不推断重复计时波动。','']
-    lines+=['## 聚合产物与本次实际用时','',
-        '- 论文聚合表：`paper/tables/validation_20261005`（7 张表，不含患者级 ID/后验）。',
-        '- 中英正文与摘要：`paper/manuscript/manuscript_en_v1.md`、`manuscript_zh_v1.md`、`abstract_verified_20261005.md`。',
-        '- 4 幅新版科学图：`paper/figures/validation_20261005`，SVG/PDF 可编辑文字，PNG 预览及 600 dpi TIFF；QA 已核对嵌入字体、PDF 文字提取和实际 TIFF 分辨率，PNG 已目视检查。',
-        f"- 四个全量 20 起点模型用时之和：{sum(row['summary']['elapsed_sec'] for row in read(root/'full_core4_precision_progress.json',[]) if row.get('summary'))/60:.2f} 分钟（各含 K=1 与检查点）。",
-        f"- 九份模拟全部候选混合搜索用时之和：{sum(row.get('total_mixture_sec',0) for row in truth)/60:.2f} 分钟（排除外部 K=1 初始化、进程准备与导出）。",
-        '- 以上是本轮实测任务计时之和；不是历史推算、总会话时长，也不含诊断、重复修复或等待内存。所有监督任务的实际用时和资源另存 `final_resource_accounting.json`。',
-        '- 算法推导及投稿缺口：`paper/manuscript/computational_algorithm_20261005.md`、`submission_gaps_after_validation_20261005.md`；旧 DOCX/PDF 未同步。','']
+        lines+=['\u5168\u91cf\u76f8\u540c\u521d\u503c\u641c\u7d22\u5bf9\u7167\uff08K=2\u30015 \u8d77\u70b9\u3001maxiter=50\uff09\uff1a',
+            f"- CPU {cpu['mixture_elapsed_sec']:.3f} \u79d2\uff1bGPU {gpu['mixture_elapsed_sec']:.3f} \u79d2\uff1b\u6bd4\u4f8b {cpu['mixture_elapsed_sec']/gpu['mixture_elapsed_sec']:.3f}\uff1b\u6536\u655b\u7801 {cpu['conv']}/{gpu['conv']}\u3002",
+            '- \u5171\u7528\u6b64\u524d\u5df2\u6536\u655b K=1\uff0cGPU \u91cd\u653e\u672c\u7ec4 CPU \u8d77\u70b9\uff1b\u9010\u5f20\u91cf\u521d\u503c\u5dee\u53ca\u5206\u7c7b/\u4f3c\u7136\u5dee\u7531\u805a\u5408 Table 7 \u6838\u5bf9\u3002',
+            '- \u53ea\u6709\u4e00\u7ec4 CPU \u540e GPU \u8ba1\u65f6\uff1b\u5305\u62ec\u5b8c\u6574\u6df7\u5408\u641c\u7d22\u3001\u7cbe\u4fee\u53ca\u68c0\u67e5\u70b9\uff0c\u6392\u9664\u5171\u4eab K=1 \u62df\u5408\u548c\u8f93\u5165\u51c6\u5907\u3002\u4e0d\u80fd\u66ff\u4ee3 20 \u8d77\u70b9\u5168\u91cf\u53ef\u884c\u6027\u7528\u65f6\uff0c\u4e5f\u4e0d\u63a8\u65ad\u91cd\u590d\u8ba1\u65f6\u6ce2\u52a8\u3002','']
+    lines+=['## \u805a\u5408\u4ea7\u7269\u4e0e\u672c\u6b21\u5b9e\u9645\u7528\u65f6','',
+        '- \u8bba\u6587\u805a\u5408\u8868\uff1a`paper/tables/validation_20261005`\uff087 \u5f20\u8868\uff0c\u4e0d\u542b\u60a3\u8005\u7ea7 ID/\u540e\u9a8c\uff09\u3002',
+        '- \u4e2d\u82f1\u6b63\u6587\u4e0e\u6458\u8981\uff1a`paper/manuscript/manuscript_en_v1.md`\u3001`manuscript_zh_v1.md`\u3001`abstract_verified_20261005.md`\u3002',
+        '- 4 \u5e45\u65b0\u7248\u79d1\u5b66\u56fe\uff1a`paper/figures/validation_20261005`\uff0cSVG/PDF \u53ef\u7f16\u8f91\u6587\u5b57\uff0cPNG \u9884\u89c8\u53ca 600 dpi TIFF\uff1bQA \u5df2\u6838\u5bf9\u5d4c\u5165\u5b57\u4f53\u3001PDF \u6587\u5b57\u63d0\u53d6\u548c\u5b9e\u9645 TIFF \u5206\u8fa8\u7387\uff0cPNG \u5df2\u76ee\u89c6\u68c0\u67e5\u3002',
+        f"- \u56db\u4e2a\u5168\u91cf 20 \u8d77\u70b9\u6a21\u578b\u7528\u65f6\u4e4b\u548c\uff1a{sum(row['summary']['elapsed_sec'] for row in read(root/'full_core4_precision_progress.json',[]) if row.get('summary'))/60:.2f} \u5206\u949f\uff08\u5404\u542b K=1 \u4e0e\u68c0\u67e5\u70b9\uff09\u3002",
+        f"- \u4e5d\u4efd\u6a21\u62df\u5168\u90e8\u5019\u9009\u6df7\u5408\u641c\u7d22\u7528\u65f6\u4e4b\u548c\uff1a{sum(row.get('total_mixture_sec',0) for row in truth)/60:.2f} \u5206\u949f\uff08\u6392\u9664\u5916\u90e8 K=1 \u521d\u59cb\u5316\u3001\u8fdb\u7a0b\u51c6\u5907\u4e0e\u5bfc\u51fa\uff09\u3002",
+        '- \u4ee5\u4e0a\u662f\u672c\u8f6e\u5b9e\u6d4b\u4efb\u52a1\u8ba1\u65f6\u4e4b\u548c\uff1b\u4e0d\u662f\u5386\u53f2\u63a8\u7b97\u3001\u603b\u4f1a\u8bdd\u65f6\u957f\uff0c\u4e5f\u4e0d\u542b\u8bca\u65ad\u3001\u91cd\u590d\u4fee\u590d\u6216\u7b49\u5f85\u5185\u5b58\u3002\u6240\u6709\u76d1\u7763\u4efb\u52a1\u7684\u5b9e\u9645\u7528\u65f6\u548c\u8d44\u6e90\u53e6\u5b58 `final_resource_accounting.json`\u3002',
+        '- \u7b97\u6cd5\u63a8\u5bfc\u53ca\u6295\u7a3f\u7f3a\u53e3\uff1a`paper/manuscript/computational_algorithm_20261005.md`\u3001`submission_gaps_after_validation_20261005.md`\uff1b\u65e7 DOCX/PDF \u672a\u540c\u6b65\u3002','']
     lines+=[
-        '## 后续任务与资源情况','',
-        ('- 全量 K=2–5 已全部通过，资源汇总已保存。' if len(completed)==4 else '- 全量 K=2–5 验证尚未全部完成。'),
-        ('- core2 K=2–5 两种模式均完成，已对照冻结的 R 分类/似然；初始化逻辑相近不保证初值相同。' if len(read(root/'n50_core2_r_like_progress.json',[]))==4 and len(read(root/'n50_core2_free_progress.json',[]))==4 else '- core2 K=2–5 对照尚待完成。'),
-        '- 原 GPU 第一轮因系统可用内存 <1 GiB 被保护机制终止，并非模型异常。原 CPU 结果、失败 GPU 日志与 CPU 模拟启动保护记录均保留；恢复后计时使用新目录，避免混合内存压力前后的运行。',
-        '- 后续 GPU 模型启动前建议至少 4 GiB 可用 RAM；本机总 RAM 约 15.6 GiB。不会自动关闭其他程序。',
-        ('- 九个干净模拟的 30 个候选重放完成。' if len(truth)==9 and candidates==30 and all(row['exit_code']==0 for row in truth) else '- 九个干净模拟尚未全部完成，历史 9/9 不作为当前版本通过。'),
-        '- 根据最终验证修改论文摘要、结果与局限；不得将小型干净模拟外推为困难场景全面验证。',
-        '- 原生分钟级、困难/不等间隔模拟、跨硬件推广及多指标非线性 beta 优化仍需按最终主张补证据或缩小主张。','',
-        '## 追溯文件','',
-        f'- 完整任务目录：`{root}/jobs`。',
-        '- `oracle_manifest.json`：R 缓存来源、文件与哈希。',
-        '- `source_before_validation.zip`、`source_precision_revision.zip`：阶段源码快照；最终版本另留快照。',
-        '- `source_stationarity_revision.zip`：加入严格末端精修后的引擎/测试快照。',
-        '- `source_final_verified.zip` / `source_final_sha256.json`：最终源码与聚合证据快照；不含患者级数据，不等于已公开发布。',
-        '- `parity_progress_a.json/b.json/c.json`、`full_core4_precision_progress.json`、`truth_progress.json`：已完成结果。',
-        '- `sicdb/*/manifest.json`：输入哈希、标准化参数、模型预算；新增任务含逐文件引擎哈希与线程配置。','']
+        '## \u540e\u7eed\u4efb\u52a1\u4e0e\u8d44\u6e90\u60c5\u51b5','',
+        ('- \u5168\u91cf K=2\u20135 \u5df2\u5168\u90e8\u901a\u8fc7\uff0c\u8d44\u6e90\u6c47\u603b\u5df2\u4fdd\u5b58\u3002' if len(completed)==4 else '- \u5168\u91cf K=2\u20135 \u9a8c\u8bc1\u5c1a\u672a\u5168\u90e8\u5b8c\u6210\u3002'),
+        ('- core2 K=2\u20135 \u4e24\u79cd\u6a21\u5f0f\u5747\u5b8c\u6210\uff0c\u5df2\u5bf9\u7167\u51bb\u7ed3\u7684 R \u5206\u7c7b/\u4f3c\u7136\uff1b\u521d\u59cb\u5316\u903b\u8f91\u76f8\u8fd1\u4e0d\u4fdd\u8bc1\u521d\u503c\u76f8\u540c\u3002' if len(read(root/'n50_core2_r_like_progress.json',[]))==4 and len(read(root/'n50_core2_free_progress.json',[]))==4 else '- core2 K=2\u20135 \u5bf9\u7167\u5c1a\u5f85\u5b8c\u6210\u3002'),
+        '- \u539f GPU \u7b2c\u4e00\u8f6e\u56e0\u7cfb\u7edf\u53ef\u7528\u5185\u5b58 <1 GiB \u88ab\u4fdd\u62a4\u673a\u5236\u7ec8\u6b62\uff0c\u5e76\u975e\u6a21\u578b\u5f02\u5e38\u3002\u539f CPU \u7ed3\u679c\u3001\u5931\u8d25 GPU \u65e5\u5fd7\u4e0e CPU \u6a21\u62df\u542f\u52a8\u4fdd\u62a4\u8bb0\u5f55\u5747\u4fdd\u7559\uff1b\u6062\u590d\u540e\u8ba1\u65f6\u4f7f\u7528\u65b0\u76ee\u5f55\uff0c\u907f\u514d\u6df7\u5408\u5185\u5b58\u538b\u529b\u524d\u540e\u7684\u8fd0\u884c\u3002',
+        '- \u540e\u7eed GPU \u6a21\u578b\u542f\u52a8\u524d\u5efa\u8bae\u81f3\u5c11 4 GiB \u53ef\u7528 RAM\uff1b\u672c\u673a\u603b RAM \u7ea6 15.6 GiB\u3002\u4e0d\u4f1a\u81ea\u52a8\u5173\u95ed\u5176\u4ed6\u7a0b\u5e8f\u3002',
+        ('- \u4e5d\u4e2a\u5e72\u51c0\u6a21\u62df\u7684 30 \u4e2a\u5019\u9009\u91cd\u653e\u5b8c\u6210\u3002' if len(truth)==9 and candidates==30 and all(row['exit_code']==0 for row in truth) else '- \u4e5d\u4e2a\u5e72\u51c0\u6a21\u62df\u5c1a\u672a\u5168\u90e8\u5b8c\u6210\uff0c\u5386\u53f2 9/9 \u4e0d\u4f5c\u4e3a\u5f53\u524d\u7248\u672c\u901a\u8fc7\u3002'),
+        '- \u6839\u636e\u6700\u7ec8\u9a8c\u8bc1\u4fee\u6539\u8bba\u6587\u6458\u8981\u3001\u7ed3\u679c\u4e0e\u5c40\u9650\uff1b\u4e0d\u5f97\u5c06\u5c0f\u578b\u5e72\u51c0\u6a21\u62df\u5916\u63a8\u4e3a\u56f0\u96be\u573a\u666f\u5168\u9762\u9a8c\u8bc1\u3002',
+        '- \u539f\u751f\u5206\u949f\u7ea7\u3001\u56f0\u96be/\u4e0d\u7b49\u95f4\u9694\u6a21\u62df\u3001\u8de8\u786c\u4ef6\u63a8\u5e7f\u53ca\u591a\u6307\u6807\u975e\u7ebf\u6027 beta \u4f18\u5316\u4ecd\u9700\u6309\u6700\u7ec8\u4e3b\u5f20\u8865\u8bc1\u636e\u6216\u7f29\u5c0f\u4e3b\u5f20\u3002','',
+        '## \u8ffd\u6eaf\u6587\u4ef6','',
+        f'- \u5b8c\u6574\u4efb\u52a1\u76ee\u5f55\uff1a`{root}/jobs`\u3002',
+        '- `oracle_manifest.json`\uff1aR \u7f13\u5b58\u6765\u6e90\u3001\u6587\u4ef6\u4e0e\u54c8\u5e0c\u3002',
+        '- `source_before_validation.zip`\u3001`source_precision_revision.zip`\uff1a\u9636\u6bb5\u6e90\u7801\u5feb\u7167\uff1b\u6700\u7ec8\u7248\u672c\u53e6\u7559\u5feb\u7167\u3002',
+        '- `source_stationarity_revision.zip`\uff1a\u52a0\u5165\u4e25\u683c\u672b\u7aef\u7cbe\u4fee\u540e\u7684\u5f15\u64ce/\u6d4b\u8bd5\u5feb\u7167\u3002',
+        '- `source_final_verified.zip` / `source_final_sha256.json`\uff1a\u6700\u7ec8\u6e90\u7801\u4e0e\u805a\u5408\u8bc1\u636e\u5feb\u7167\uff1b\u4e0d\u542b\u60a3\u8005\u7ea7\u6570\u636e\uff0c\u4e0d\u7b49\u4e8e\u5df2\u516c\u5f00\u53d1\u5e03\u3002',
+        '- `parity_progress_a.json/b.json/c.json`\u3001`full_core4_precision_progress.json`\u3001`truth_progress.json`\uff1a\u5df2\u5b8c\u6210\u7ed3\u679c\u3002',
+        '- `sicdb/*/manifest.json`\uff1a\u8f93\u5165\u54c8\u5e0c\u3001\u6807\u51c6\u5316\u53c2\u6570\u3001\u6a21\u578b\u9884\u7b97\uff1b\u65b0\u589e\u4efb\u52a1\u542b\u9010\u6587\u4ef6\u5f15\u64ce\u54c8\u5e0c\u4e0e\u7ebf\u7a0b\u914d\u7f6e\u3002','']
     target=root/'RUN_REPORT.md'
     target.write_text('\n'.join(lines),encoding='utf-8')
     print(str(target))

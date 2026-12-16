@@ -1,16 +1,16 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77.0.3", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "fast-lcmm"
-version = "1.2.2"
+version = "1.2.3"
 description = "Latent class mixed models for dense longitudinal data in Python, with CPU and CUDA execution"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"
 authors = [
-  {name = "ph chen"},
+  {name = "Penghao Chen"},
 ]
 keywords = ["lcmm", "latent-class", "mixed-models", "latent-process", "longitudinal", "trajectory", "medical", "gpu", "pytorch"]
 classifiers = [

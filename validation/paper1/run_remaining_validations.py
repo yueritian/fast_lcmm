@@ -1,5 +1,6 @@
 """Advance bounded first-paper validation stages after full CUDA fits finish."""
 import argparse
+import os
 import json
 from pathlib import Path
 import subprocess
@@ -14,7 +15,7 @@ def main():
     parser.add_argument('--out',required=True)
     args=parser.parse_args()
     root=Path(args.out).resolve()
-    input_root=Path(r'C:\chenph\python\sicdb-derived\data\research\fastlcmm_multiorgan_shock_trajectories\transfer\fastlcmm_run_package_20260702\input')
+    input_root=Path(os.environ['FASTLCMM_SICDB_INPUT_DIR'])
     python=sys.executable
     script=Path(__file__).parent
     progress=[]

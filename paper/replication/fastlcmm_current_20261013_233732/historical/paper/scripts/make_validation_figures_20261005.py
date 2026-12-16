@@ -93,7 +93,7 @@ def main():
         for ax,letter in zip(axes,'abc'):
             ax.set_xticks([2,3,4,5]);ax.set_xlabel('Number of classes, K');label(ax,letter)
         save(fig,'figure4_full_sicdb',
-            'Completed four-marker fits in 6,017 ICU stays and 237,249 hourly aggregated rows. a, Wall-clock time for K=2–5, including a newly fitted K=1 initialization, multistart search, final precision polish and checkpoint logging. Each model uses 20 starts, a 50-iteration start budget, float64 and seed 20260703 on one RTX 5060 Laptop GPU. b, BIC difference relative to K=2; lower BIC within this tested range does not establish a true clinical class count. c, Smallest assigned class. Every point is one search protocol, without replicate-derived error bars. All four final fits satisfy the total-score convergence check; source data also record RAM and PyTorch allocation peaks. The figure does not demonstrate native minute-resolution fitting.',source)
+            'Completed four-marker fits in 6,017 ICU stays and 237,249 hourly aggregated rows. a, Wall-clock time for K=2\u20135, including a newly fitted K=1 initialization, multistart search, final precision polish and checkpoint logging. Each model uses 20 starts, a 50-iteration start budget, float64 and seed 20260703 on one RTX 5060 Laptop GPU. b, BIC difference relative to K=2; lower BIC within this tested range does not establish a true clinical class count. c, Smallest assigned class. Every point is one search protocol, without replicate-derived error bars. All four final fits satisfy the total-score convergence check; source data also record RAM and PyTorch allocation peaks. The figure does not demonstrate native minute-resolution fitting.',source)
     if 'devices' in selected:
         source='table5_device_pairs.csv'
         frame=pd.read_csv(tables/source)
@@ -117,12 +117,12 @@ def main():
             axes[1].set_xticks([0,1],['CPU','GPU']);axes[1].set_ylabel('Mixture search time (s)')
             axes[1].set_title('6,017 ICU stays\nOne search pair',fontsize=8)
             axes[1].set_ylim(0,max(full['cpu_mixture_sec'],full['gpu_mixture_sec'])*1.2)
-            axes[1].text(.5,.95,f"{full['cpu_over_gpu']:.2f}× CPU/GPU ratio",transform=axes[1].transAxes,ha='center',va='top')
+            axes[1].text(.5,.95,f"{full['cpu_over_gpu']:.2f}\xd7 CPU/GPU ratio",transform=axes[1].transAxes,ha='center',va='top')
         axes[-1].bar([0,1],[kernel['cpu_median_ms'],kernel['gpu_median_ms']],color=[GREY,BLUE],width=.5)
         axes[-1].set_xticks([0,1],['CPU','GPU']);axes[-1].set_ylabel('Likelihood + gradient (ms)')
         axes[-1].set_title('6,017 ICU stays\nFixed parameters',fontsize=8)
         axes[-1].set_ylim(0,max(kernel['cpu_median_ms'],kernel['gpu_median_ms'])*1.2)
-        axes[-1].text(.5,.95,f"{kernel['cpu_over_gpu']:.2f}× GPU kernel speedup",transform=axes[-1].transAxes,ha='center',va='top')
+        axes[-1].text(.5,.95,f"{kernel['cpu_over_gpu']:.2f}\xd7 GPU kernel speedup",transform=axes[-1].transAxes,ha='center',va='top')
         for ax,letter in zip(axes,'abc'): label(ax,letter)
         extra=(' The middle panel shows one full-cohort K=2 five-start pair with shared K=1 and exactly replayed CPU initial tensors, maxiter=50 and CPU then GPU order. It includes multistart search, final polishing and checkpoints, excludes shared K=1 fitting and input preparation, and has no replicate estimate of variation.' if full is not None else '')
         save(fig,'figure5_device_comparison',
@@ -148,7 +148,7 @@ def main():
         for index,name in enumerate(datasets):
             for row in frame[(frame['dataset']==name) & (frame['conv']!=1)].itertuples():
                 axes[0].scatter(int(row.K)-2,index,marker='x',s=32,color=ORANGE,lw=1)
-        axes[0].set_title('×: candidate not strictly converged',fontsize=8)
+        axes[0].set_title('\xd7: candidate not strictly converged',fontsize=8)
         for index,row in enumerate(best):
             colour='#272727' if row['conv']==1 and row['K']==row['true_K'] else ORANGE
             axes[0].scatter(int(row['K'])-2,index,marker='s',s=120,facecolors='none',edgecolors=colour,lw=1.1)

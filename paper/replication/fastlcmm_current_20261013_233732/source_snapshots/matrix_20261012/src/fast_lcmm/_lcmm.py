@@ -21,9 +21,9 @@ from ._fit    import (_prepare,
 from ._spec import validate_formula, validate_fit_controls
 
 
-# ══════════════════════════════════════════════════════════
+# ==========================================================
 # Internal implementation note
-# ══════════════════════════════════════════════════════════
+# ==========================================================
 
 class FastLCMMLink(FastLCMM):
     """FastLCMM module that applies a link function before Gaussian modeling."""
@@ -204,9 +204,9 @@ class FastLCMMLink(FastLCMM):
                                      subject_idx, N, W)
 
 
-# ══════════════════════════════════════════════════════════
+# ==========================================================
 # Internal implementation note
-# ══════════════════════════════════════════════════════════
+# ==========================================================
 
 
 from ._selection import CandidateBank, validate_selection_controls, warn_fit

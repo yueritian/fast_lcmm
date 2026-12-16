@@ -1,4 +1,4 @@
-﻿"""Small fitting smoke tests for the migrated single-outcome core."""
+"""Small fitting smoke tests for the migrated single-outcome core."""
 
 
 def test_deterministic_start_groups_allow_unequal_class_sizes():

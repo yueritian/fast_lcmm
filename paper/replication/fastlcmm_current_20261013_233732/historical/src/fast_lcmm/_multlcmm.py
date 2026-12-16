@@ -1,4 +1,4 @@
-﻿"""Common-latent-process multivariate LCMM.
+"""Common-latent-process multivariate LCMM.
 
 This module implements supported multivariate outcomes sharing one latent
 process; it is not an aggregation of independent ``hlme`` fits.

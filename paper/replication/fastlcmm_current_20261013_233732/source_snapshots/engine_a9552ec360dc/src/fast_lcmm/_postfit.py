@@ -8,9 +8,9 @@ import pandas as pd
 from ._result import FastLCMMResult
 
 
-# ═══════════════════════════════════════════════════════════
+# ===========================================================
 # summarytable()
-# ═══════════════════════════════════════════════════════════
+# ===========================================================
 
 def summarytable(*models: FastLCMMResult) -> pd.DataFrame:
     """Return a compact comparison table for fitted models."""
@@ -58,14 +58,14 @@ def summarytable(*models: FastLCMMResult) -> pd.DataFrame:
     eligible = df[(df['conv'] == 1) & np.isfinite(df['BIC'])
                   & (df['class_support_constraint_satisfied'] != False)]
     if not eligible.empty:
-        df.loc[eligible['BIC'].idxmin(), 'BIC_best'] = '← best converged'
+        df.loc[eligible['BIC'].idxmin(), 'BIC_best'] = '\u2190 best converged'
 
     return df
 
 
-# ═══════════════════════════════════════════════════════════
+# ===========================================================
 # postprob()
-# ═══════════════════════════════════════════════════════════
+# ===========================================================
 
 def postprob(model: FastLCMMResult) -> pd.DataFrame:
     """Return posterior class probabilities for a fitted model."""
@@ -80,9 +80,9 @@ def postprob(model: FastLCMMResult) -> pd.DataFrame:
     return df
 
 
-# ═══════════════════════════════════════════════════════════
+# ===========================================================
 # plot_trajectories()
-# ═══════════════════════════════════════════════════════════
+# ===========================================================
 
 def plot_trajectories(model:       FastLCMMResult,
                       data:        pd.DataFrame,
@@ -160,7 +160,7 @@ def plot_trajectories(model:       FastLCMMResult,
     axes[1].grid(True, alpha=0.3)
 
     if title is None:
-        title = (f"fastlcmm — ng={K}, "
+        title = (f"fastlcmm \u2014 ng={K}, "
                  f"BIC={model.BIC:.1f}, "
                  f"avg.pp={model.avg_postprob:.3f}")
     fig.suptitle(title, fontsize=12, fontweight="bold")
@@ -169,9 +169,9 @@ def plot_trajectories(model:       FastLCMMResult,
     return fig
 
 
-# ═══════════════════════════════════════════════════════════
+# ===========================================================
 # plot_rep_logliks()
-# ═══════════════════════════════════════════════════════════
+# ===========================================================
 
 def plot_rep_logliks(model: FastLCMMResult,
                      figsize: tuple = (8, 4)):
@@ -207,9 +207,9 @@ def plot_rep_logliks(model: FastLCMMResult,
     return fig
 
 
-# ═══════════════════════════════════════════════════════════
+# ===========================================================
 # adjusted_rand_index()
-# ═══════════════════════════════════════════════════════════
+# ===========================================================
 
 def adjusted_rand_index(labels_true: np.ndarray,
                         labels_pred: np.ndarray) -> float:
@@ -247,9 +247,9 @@ def _ari_manual(a: np.ndarray, b: np.ndarray) -> float:
     return (ab_pairs - expected) / (max_val - expected)
 
 
-# ══════════════════════════════════════════════════════════
+# ==========================================================
 # Internal implementation note
-# ══════════════════════════════════════════════════════════
+# ==========================================================
 
 def hessian_se(model_result: FastLCMMResult,
                data: "pd.DataFrame",
@@ -363,9 +363,9 @@ def wald_test(model_result: FastLCMMResult,
     return {"stat": round(stat, 4), "df": 1, "p_value": round(p_value, 4), "method": method}
 
 
-# ══════════════════════════════════════════════════════════
+# ==========================================================
 # Internal implementation note
-# ══════════════════════════════════════════════════════════
+# ==========================================================
 
 def predict_y(model_result: FastLCMMResult,
               newdata: "pd.DataFrame",

@@ -15,9 +15,9 @@ from ._result import FastLCMMResult
 from ._spec import validate_formula, validate_fit_controls
 
 
-# ══════════════════════════════════════════════════════════
+# ==========================================================
 # Internal implementation note
-# ══════════════════════════════════════════════════════════
+# ==========================================================
 
 def _resolve_single_dtype(dtype):
     """Use double precision for inferential fits unless explicitly overridden."""
@@ -95,9 +95,9 @@ def _parse_classmb_cols(classmb: str, df: pd.DataFrame) -> List[str]:
     return cols
 
 
-# ══════════════════════════════════════════════════════════
+# ==========================================================
 # Internal implementation note
-# ══════════════════════════════════════════════════════════
+# ==========================================================
 
 def _prepare(df, subject_col, time_col, outcome_col,
              degree, random_slope, classmb_cols, device,
@@ -198,9 +198,9 @@ def _score_diagnostics(model, args, score_tol=1e-4):
             "score_satisfied": finite and maximum <= score_tol}
 
 
-# ══════════════════════════════════════════════════════════
+# ==========================================================
 # Internal implementation note
-# ══════════════════════════════════════════════════════════
+# ==========================================================
 
 def _fit_one(model, tensors, max_iter, tol,
              verbose, rep_idx, n_rep, learning_rate=0.5):
@@ -290,9 +290,9 @@ def _fit_one(model, tensors, max_iter, tol,
     return final_ll, converged, it + 1
 
 
-# ══════════════════════════════════════════════════════════
+# ==========================================================
 # Internal implementation note
-# ══════════════════════════════════════════════════════════
+# ==========================================================
 
 def _cpu_random_like(param: torch.Tensor) -> torch.Tensor:
     """Draw from the shared CPU float64 stream, then transfer to `param`."""
@@ -417,9 +417,9 @@ def _init_from_prev(model: FastLCMM,
             nn.init.constant_(model.pi_logits, 0.0)
 
 
-# ══════════════════════════════════════════════════════════
+# ==========================================================
 # Internal implementation note
-# ══════════════════════════════════════════════════════════
+# ==========================================================
 
 def _destandardize(beta_s, y_mean, y_std, time_scale, degree):
     """Map standardized fixed effects back to the original data scale."""
@@ -431,9 +431,9 @@ def _destandardize(beta_s, y_mean, y_std, time_scale, degree):
     return b
 
 
-# ══════════════════════════════════════════════════════════
-# Bootstrap SE（V0.5）
-# ══════════════════════════════════════════════════════════
+# ==========================================================
+# Bootstrap SE(V0.5)
+# ==========================================================
 
 def _bootstrap_se(df, subject_col, time_col, outcome_col,
                   best_state, tensors, model_cfg,
@@ -521,9 +521,9 @@ def _bootstrap_se(df, subject_col, time_col, outcome_col,
     return np.array(boot_betas).std(axis=0, ddof=1)   # [K, p]
 
 
-# ══════════════════════════════════════════════════════════
+# ==========================================================
 # Internal implementation note
-# ══════════════════════════════════════════════════════════
+# ==========================================================
 
 def hlme(
     data:        pd.DataFrame,
@@ -748,7 +748,7 @@ def hlme(
             n_k = int((assigned==k).sum())
             print(f"   Class {k+1}: pi={pi_global[k]:.3f}  n={n_k}")
 
-    # ── Bootstrap SE ──────────────────────────────────────
+    # -- Bootstrap SE --------------------------------------
     fixef_se = None
     if n_bootstrap > 0:
         if verbose:
@@ -800,9 +800,9 @@ def hlme(
     return result
 
 
-# ══════════════════════════════════════════════════════════
+# ==========================================================
 # Spline basis handling
-# ══════════════════════════════════════════════════════════
+# ==========================================================
 
 def hlme_spline(
     data:        "pd.DataFrame",
@@ -866,7 +866,7 @@ def hlme_spline(
 
     if verbose:
         print(f"  Spline basis: {spline_spec['method'].upper()}"
-              f"(df={spline_spec['df']}) → "
+              f"(df={spline_spec['df']}) \u2192 "
               f"{X_spline.shape[1]} columns")
 
     # Formula parsing

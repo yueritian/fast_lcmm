@@ -1,4 +1,4 @@
-"""Rebuild Figures 1–7 in public-to-real order from aggregate CSVs only."""
+"""Rebuild Figures 1\u20137 in public-to-real order from aggregate CSVs only."""
 from pathlib import Path
 import argparse,hashlib,json,shutil,subprocess,sys,time
 ROOT=Path(__file__).resolve().parents[2]

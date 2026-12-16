@@ -28,9 +28,9 @@ def _r_default_range(y: np.ndarray) -> tuple[float, float]:
     return float(min2), float(max2)
 
 
-# ══════════════════════════════════════════════════════════
+# ==========================================================
 # Internal implementation note
-# ══════════════════════════════════════════════════════════
+# ==========================================================
 
 class LinkFunction(nn.Module):
     """Base class for monotone outcome link functions."""
@@ -56,9 +56,9 @@ class LinkFunction(nn.Module):
         return torch.log(grad.abs().clamp(1e-10))
 
 
-# ══════════════════════════════════════════════════════════
+# ==========================================================
 # Internal implementation note
-# ══════════════════════════════════════════════════════════
+# ==========================================================
 
 class LinearLink(LinkFunction):
     """Linear link.
@@ -335,9 +335,9 @@ class SplinesLink(LinkFunction):
         return torch.log(deriv.clamp(1e-12))
 
 
-# ══════════════════════════════════════════════════════════
+# ==========================================================
 # Ordinal threshold-link path
-# ══════════════════════════════════════════════════════════
+# ==========================================================
 
 class ThresholdsLink(LinkFunction):
     """R lcmm-style ordinal threshold link for categorical outcomes.
@@ -413,9 +413,9 @@ class ThresholdsLink(LinkFunction):
         return torch.zeros_like(y)
 
 
-# ══════════════════════════════════════════════════════════
+# ==========================================================
 # Internal implementation note
-# ══════════════════════════════════════════════════════════
+# ==========================================================
 
 def make_link(link: str,
               intnodes: int = 5,

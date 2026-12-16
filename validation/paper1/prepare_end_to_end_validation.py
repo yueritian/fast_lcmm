@@ -73,7 +73,7 @@ def main():
         'estimated_fit_minutes':35,'estimated_audit_minutes':10,'estimated_output_mib':100,
         'resource_limits':{'rss_gib':3,'min_system_available_gib':1}})
     paper_paths=[ROOT/'paper/manuscript/manuscript_zh_v2_reviewed_20261005.md',
-                 ROOT/'paper/manuscript/FastLCMM_中文论文_JSS_正式排版_20261006.docx']
+                 ROOT/'paper/manuscript/FastLCMM_\u4e2d\u6587\u8bba\u6587_JSS_\u6b63\u5f0f\u6392\u7248_20261006.docx']
     atomic_json(out/'SOURCE_MANIFEST.json',{
         'engine':{str(p.relative_to(frozen)).replace('\\','/'):sha256(p) for p in sorted(package.glob('*.py'))},
         'helpers':{str(p.relative_to(ROOT)).replace('\\','/'):sha256(p) for p in [Path(__file__),

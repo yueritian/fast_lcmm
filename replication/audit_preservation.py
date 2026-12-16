@@ -1,5 +1,6 @@
 """Check the current release, immutable historical sources and original CSVs."""
-from pathlib import Path
+from encoding_provenance import previous_bytes, check
+from hashlib import sha256
 import argparse,time
 from common import ROOT,ARCHIVE,load,sha,write,finish,fresh_out
 from release_source import manifest_path,verify_source,verify_fitting_reference
@@ -24,7 +25,12 @@ def main():
         if name.startswith('paper/tables/validation_20261013/') and name.endswith('.csv'):
             path=ROOT/name
             csv.append(dict(path=name,expected=record['sha256'],actual=sha(path),pass_=sha(path)==record['sha256']))
-    historical={name:dict(expected=h,actual=sha(ARCHIVE/name),pass_=sha(ARCHIVE/name)==h)
+    check(ROOT)
+    def original_hash(name):
+        path = ARCHIVE/name
+        data = previous_bytes(path.relative_to(ROOT).as_posix(), path.read_bytes(), ROOT)
+        return sha256(data).hexdigest()
+    historical={name:dict(expected=h,actual=original_hash(name),pass_=original_hash(name)==h)
         for name,h in load(historical_manifest)['engine_sha256'].items()}
     passed=(len(model)==len(expected) and all(r['pass_'] for r in model.values()) and
         all(r['pass_'] for r in historical.values()) and len(csv)==13 and all(r['pass_'] for r in csv))

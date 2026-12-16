@@ -60,9 +60,9 @@ class FastLCMMResult(FitDiagnosticsMixin):
     bootstrap_diagnostics: dict = field(default_factory=dict)
     fit_diagnostics: dict = field(default_factory=dict)
 
-    # ─────────────────────────────────────────────────────
+    # -----------------------------------------------------
     # Internal implementation note
-    # ─────────────────────────────────────────────────────
+    # -----------------------------------------------------
 
     def summary(self):
         W = 56

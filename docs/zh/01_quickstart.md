@@ -7,7 +7,7 @@
 ```text
 git clone https://github.com/yueritian/fast_lcmm.git
 cd fast_lcmm
-git checkout v1.2.2
+git checkout v1.2.3
 python -m venv .venv
 ```
 

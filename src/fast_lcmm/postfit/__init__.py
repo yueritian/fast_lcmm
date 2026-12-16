@@ -1,4 +1,4 @@
-﻿"""Post-fit helpers for summaries, classification, and prediction."""
+"""Post-fit helpers for summaries, classification, and prediction."""
 
 from .._postfit import (
     adjusted_rand_index,

@@ -1,5 +1,6 @@
 """Wait for the active replay, then measure identical retained initial vectors."""
 import argparse
+import os
 import json
 from pathlib import Path
 import subprocess
@@ -31,7 +32,7 @@ def main():
         atomic_json(marker,{'state':'waiting_resources','available_GiB':free,'R_execution':False})
         return 2
     atomic_json(marker,{'state':'running','started':now(),'R_execution':False})
-    source=r'C:\chenph\python\sicdb-derived\data\research\fastlcmm_multiorgan_shock_trajectories\transfer\fastlcmm_run_package_20260702\input\reference_subset_n300.csv'
+    source=os.path.join(os.environ['FASTLCMM_SICDB_INPUT_DIR'], 'reference_subset_n300.csv')
     command=[sys.executable,str(Path(__file__).with_name('run_device_comparison.py')),
         '--out',str(root),'--input',source,'--prefix','device_n300_frozen',
         '--frozen-start-prefix','device_n300_recovered','--resume']

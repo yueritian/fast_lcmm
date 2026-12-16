@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/assets/logo.png" alt="FastLCMM logo" width="520"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/yueritian/fast_lcmm/v1.2.3/docs/assets/logo.png" alt="FastLCMM logo" width="520"></p>
 
 # FastLCMM
 
@@ -7,24 +7,30 @@ Python/PyTorch, on CPU or CUDA. It provides multi-start fitting, posterior
 classification, model comparison, and observed-information standard errors
 for continuous multivariate models.
 
-[English documentation](docs/en/README.md) · [中文文档](docs/zh/README.md) ·
-[Replication](replication/README.md) · [Download 1.2.2](https://github.com/yueritian/fast_lcmm/releases/tag/v1.2.2)
+[English documentation](https://github.com/yueritian/fast_lcmm/blob/v1.2.3/docs/en/README.md) · [中文文档](https://github.com/yueritian/fast_lcmm/blob/v1.2.3/docs/zh/README.md) ·
+[Replication](https://github.com/yueritian/fast_lcmm/blob/v1.2.3/replication/README.md) · [Download 1.2.3](https://github.com/yueritian/fast_lcmm/releases/tag/v1.2.3)
 
 ## Installation
 
-Use the fixed [v1.2.2 source](https://github.com/yueritian/fast_lcmm/tree/v1.2.2)
-or the wheel on the [release page](https://github.com/yueritian/fast_lcmm/releases/tag/v1.2.2).
+Use the fixed [v1.2.3 source](https://github.com/yueritian/fast_lcmm/tree/v1.2.3)
+or the wheel on the [release page](https://github.com/yueritian/fast_lcmm/releases/tag/v1.2.3).
 Use Python 3.11 for the tested replication environment. Install a suitable
-CPU or CUDA PyTorch build, then:
+CPU or CUDA PyTorch build. In the download directory, install the wheel:
+
+```text
+python -m pip install fast_lcmm-1.2.3-py3-none-any.whl
+```
+
+For development or replication, install the tagged checkout instead:
 
 ```text
 git clone https://github.com/yueritian/fast_lcmm.git
 cd fast_lcmm
-git checkout v1.2.2
+git checkout v1.2.3
 python -m pip install ".[dev,validation]"
 ```
 
-R is needed only for R reference runs. The [replication guide](replication/README.md)
+R is needed only for R reference runs. The [replication guide](https://github.com/yueritian/fast_lcmm/blob/v1.2.3/replication/README.md)
 lists additional dependencies, tested versions and execution profiles.
 
 ## Fit a model
@@ -67,8 +73,8 @@ up to degree five. Additional trajectory covariates and partial mixtures are
 unsupported. Single-outcome class-membership covariates use `classmb`.
 
 The shared-random-intercept path uses exact aggregation. The
-[API reference](docs/en/02_api_reference.md) describes formulas, parameterization
-and supported options. The optional [R interface](r/README.md) uses reticulate.
+[API reference](https://github.com/yueritian/fast_lcmm/blob/v1.2.3/docs/en/02_api_reference.md) describes formulas, parameterization
+and supported options. The optional [R interface](https://github.com/yueritian/fast_lcmm/blob/v1.2.3/r/README.md) uses reticulate.
 
 For multivariate parameter uncertainty, supply the fitted model and original input:
 
@@ -82,8 +88,8 @@ if uncertainty.status == "ok":
 ```
 
 This computes observed information without refitting. Numerical status and
-weak-information handling are described in the [inference guide](docs/multivariate_inference.md).
-The [two-marker example](paper/examples/two_marker_example.py) generates input,
+weak-information handling are described in the [inference guide](https://github.com/yueritian/fast_lcmm/blob/v1.2.3/docs/multivariate_inference.md).
+The [two-marker example](https://github.com/yueritian/fast_lcmm/blob/v1.2.3/paper/examples/two_marker_example.py) generates input,
 fits K=1–3, saves each completed model and reports K=2 SE:
 
 ```text
@@ -102,28 +108,28 @@ python replication/run_default.py --out replication_results/default_cpu
 
 `validate_release.py` checks source identity, SE/API behavior, logging and
 recovery without fitting models or starting R. `run_default.py` performs
-representative CPU fits. The [complete protocols](replication/README.md)
+representative CPU fits. The [complete protocols](https://github.com/yueritian/fast_lcmm/blob/v1.2.3/replication/README.md)
 cover public numerical agreement, known-class recovery, nonlinear models,
-scale and CPU/GPU comparisons. [Recorded evidence](replication/evidence/)
+scale and CPU/GPU comparisons. [Recorded evidence](https://github.com/yueritian/fast_lcmm/blob/v1.2.3/replication/evidence/)
 includes input, source, seed, hardware and timing information.
 
 The hourly SICdb application uses 6,017 ICU stays, 237,249 rows and four markers.
-Authorized users can rebuild inputs with the [standalone preprocessing program](validation/benchmarks/sicdb_raw_pipeline/README.md)
+Authorized users can rebuild inputs with the [standalone preprocessing program](https://github.com/yueritian/fast_lcmm/blob/v1.2.3/validation/benchmarks/sicdb_raw_pipeline/ACCESS.md)
 after obtaining their own [SICdb 1.0.8 access](https://physionet.org/content/sicdb/1.0.8/).
 Clinical records and clinical fitted objects are not distributed.
 
 ## Documentation and checks
 
-- [English documentation](docs/en/README.md) / [中文文档](docs/zh/README.md)
-- [Parameterization](docs/en/08_parameterization.md) / [参数化](docs/zh/08_parameterization.md)
-- [Tests](tests/README.md) and [validation suites](validation/README.md)
-- [Figure sources and reference archive](paper/README.md)
-- [Source and wheel checksums](replication/RELEASE_SOURCE.json)
+- [English documentation](https://github.com/yueritian/fast_lcmm/blob/v1.2.3/docs/en/README.md) / [中文文档](https://github.com/yueritian/fast_lcmm/blob/v1.2.3/docs/zh/README.md)
+- [Parameterization](https://github.com/yueritian/fast_lcmm/blob/v1.2.3/docs/en/08_parameterization.md) / [参数化](https://github.com/yueritian/fast_lcmm/blob/v1.2.3/docs/zh/08_parameterization.md)
+- [Tests](https://github.com/yueritian/fast_lcmm/blob/v1.2.3/tests/README.md) and [validation suites](https://github.com/yueritian/fast_lcmm/blob/v1.2.3/validation/README.md)
+- [Figure sources and reference archive](https://github.com/yueritian/fast_lcmm/blob/v1.2.3/paper/README.md)
+- [Source and wheel checksums](https://github.com/yueritian/fast_lcmm/blob/v1.2.3/replication/RELEASE_SOURCE.json)
 
 ## Citation and license
 
-[CITATION.cff](CITATION.cff) identifies FastLCMM 1.2.2, including fitting and
+[CITATION.cff](https://github.com/yueritian/fast_lcmm/blob/v1.2.3/CITATION.cff) identifies FastLCMM 1.2.3, including fitting and
 multivariate inference. Use the fixed tag and source manifest when citing
 the software.
 
-FastLCMM is distributed under the [Apache License 2.0](LICENSE).
+FastLCMM is distributed under the [Apache License 2.0](https://github.com/yueritian/fast_lcmm/blob/v1.2.3/LICENSE).

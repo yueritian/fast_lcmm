@@ -1,4 +1,4 @@
-﻿"""Public API aliases for stable fast_lcmm model entry points."""
+"""Public API aliases for stable fast_lcmm model entry points."""
 
 from . import (
     FastLCMMResult,

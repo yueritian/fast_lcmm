@@ -13,7 +13,7 @@ from common import fresh_out, sha, write, finish
 
 def generate(n=6000, rows=240000, seed=20261023):
     if n < 2 or not 12 * n <= rows <= 73 * n:
-        raise ValueError('Require at least two units and 12–73 rows per unit')
+        raise ValueError('Require at least two units and 12\u201373 rows per unit')
     rng = np.random.default_rng(seed)
     counts = rng.integers(12, 74, size=n)
     while int(counts.sum()) != rows:

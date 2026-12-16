@@ -58,9 +58,9 @@ class FastLCMMResult:
     fixef_cov: Optional[np.ndarray] = None
     bootstrap_diagnostics: dict = field(default_factory=dict)
 
-    # ─────────────────────────────────────────────────────
+    # -----------------------------------------------------
     # Internal implementation note
-    # ─────────────────────────────────────────────────────
+    # -----------------------------------------------------
 
     def summary(self):
         W = 56

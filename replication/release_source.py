@@ -1,4 +1,4 @@
-"""Release-source verification and explicit metadata-only fit compatibility."""
+"""Release-source verification and checks for compatible saved fits."""
 from pathlib import Path
 import hashlib
 import json
@@ -37,7 +37,7 @@ def verify_source(root=ROOT):
 
 
 def verify_fitting_reference(expected, root=ROOT):
-    """Match saved fit hashes; only a declared version assignment may differ.
+    """Match saved fit hashes; reconstruct the exact reference before accepting a fit.
 
     New post-fit modules can be absent from old fit manifests. Every original
     fitting file must be present, and no numerical source difference is allowed.
@@ -54,18 +54,37 @@ def verify_fitting_reference(expected, root=ROOT):
         raise ValueError('Saved-source file set differs from an accepted fitting layout')
     compatibility = release.get('version_metadata_compatibility', {})
     adjusted = []
+    encoded = []
+    if 'encoding_sha256' in release:
+        if _digest((root/'replication/ENCODING.json').read_bytes()) != release['encoding_sha256']:
+            raise ValueError('Encoding map checksum differs')
+        if __package__:
+            from .encoding_provenance import previous_bytes
+        else:
+            from encoding_provenance import previous_bytes
     for name, expected_hash in expected_by_name.items():
         relative = release_files[name]
         data = (root/relative).read_bytes()
         if _digest(data) == expected_hash:
             continue
-        if (relative != compatibility.get('path') or
-                expected_hash != compatibility.get('reference_sha256')):
+        if 'encoding_sha256' in release:
+            previous = previous_bytes(relative, data, root)
+            if previous != data:
+                if relative != compatibility.get('path'):
+                    encoded.append(relative)
+                data = previous
+                if _digest(data) == expected_hash:
+                    if relative == compatibility.get('path'):
+                        adjusted.append(relative)
+                    continue
+        permitted = {compatibility.get('reference_sha256'): compatibility.get('reference_version')}
+        permitted.update(release.get('previous_entry_points', {}))
+        if relative != compatibility.get('path') or expected_hash not in permitted:
             raise ValueError('Saved fitting source differs: '+name)
-        current = ('__version__ = "'+release['version']+'"').encode()
-        reference = ('__version__ = "'+compatibility['reference_version']+'"').encode()
+        current = ('__version__ = "'+release.get('encoding_reference_version', release['version'])+'"').encode()
+        reference = ('__version__ = "'+permitted[expected_hash]+'"').encode()
         if data.count(current) != 1 or _digest(data.replace(current, reference, 1)) != expected_hash:
             raise ValueError('Difference is not limited to version metadata: '+name)
         adjusted.append(relative)
     return dict(release_version=release['version'], reference_files=len(expected),
-                metadata_only_differences=adjusted, numerical_fitting_sources_match=True)
+                encoding_differences=encoded, metadata_only_differences=adjusted, numerical_fitting_sources_match=True)

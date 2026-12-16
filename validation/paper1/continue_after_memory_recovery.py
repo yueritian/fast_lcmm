@@ -1,5 +1,6 @@
 """Resume unfinished validation without replacing completed results or logs."""
 import argparse
+import os
 import json
 from pathlib import Path
 import subprocess
@@ -23,7 +24,7 @@ def main():
         print(json.dumps(state),flush=True)
         return 2
     scripts=Path(__file__).parent
-    source=Path(r'C:\chenph\python\sicdb-derived\data\research\fastlcmm_multiorgan_shock_trajectories\transfer\fastlcmm_run_package_20260702\input\reference_subset_n300.csv')
+    source=Path(os.path.join(os.environ['FASTLCMM_SICDB_INPUT_DIR'], 'reference_subset_n300.csv'))
     # First pre-guard CPU result is a retained pilot. New timing pairs are
     # measured together after resource recovery, not combined across pressure.
     stages=[('device_pairs_recovered',[sys.executable,str(scripts/'run_device_comparison.py'),
