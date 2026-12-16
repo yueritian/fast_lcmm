@@ -1,0 +1,71 @@
+name: Publish verified distributions to PyPI
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Upload to PyPI after verification (irreversible)"
+        type: boolean
+        required: true
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: pypi-release
+  cancel-in-progress: false
+
+jobs:
+  distributions:
+    if: github.repository == 'yueritian/fast_lcmm' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: pypi
+      url: https://pypi.org/project/fast-lcmm/
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Download and verify the published release
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir dist
+          cd dist
+          base=https://github.com/yueritian/fast_lcmm/releases/download/v1.2.3
+          for file in fast_lcmm-1.2.3-py3-none-any.whl fast_lcmm-1.2.3.tar.gz; do
+            curl --proto '=https' --proto-redir '=https' -fsSL --retry 3 -o "$file" "$base/$file"
+          done
+          sha256sum --strict --check - <<'SUMS'
+          04fc19defdbaacd7164f5783196adb295ea78602ebac62e4efa2909f2c750bd1  fast_lcmm-1.2.3-py3-none-any.whl
+          6aafc0c913332a699c82e834eb0f0b9d278b5155f62b15d21170ddf3ac6c9b8c  fast_lcmm-1.2.3.tar.gz
+          SUMS
+          python - <<'PY'
+          from email.parser import BytesParser
+          from pathlib import Path
+          import tarfile
+          import zipfile
+
+          with zipfile.ZipFile(next(Path().glob("*.whl"))) as wheel, tarfile.open(next(Path().glob("*.tar.gz"))) as source:
+              metadata = wheel.read("fast_lcmm-1.2.3.dist-info/METADATA")
+              for data in (metadata, source.extractfile("fast_lcmm-1.2.3/PKG-INFO").read()):
+                  fields = BytesParser().parsebytes(data)
+                  assert fields["Name"] == "fast-lcmm"
+                  assert fields["Version"] == "1.2.3"
+                  assert fields["License-Expression"] == "Apache-2.0"
+              modules = {n for n in wheel.namelist() if n.endswith(".py")}
+              prefix = "fast_lcmm-1.2.3/src/"
+              assert modules == {n[len(prefix):] for n in source.getnames()
+                                 if n.startswith(prefix) and n.endswith(".py")}
+              assert len(modules) == 24
+              for name in modules:
+                  code = wheel.read(name)
+                  assert code.isascii()
+                  assert code == source.extractfile(prefix + name).read()
+          print("Verified package metadata and", len(modules), "Python modules")
+          PY
+
+      - name: Publish with PyPI Trusted Publishing
+        if: inputs.publish
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
